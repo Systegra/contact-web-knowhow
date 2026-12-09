@@ -97,6 +97,8 @@ Postup je ověřený v profilu DEMO. Názvy agend, nabídky číselníků a doda
 3. V samostatném panelu **Spojení u osoby** zadejte ověřený mobil, e-mail nebo jiné spojení konkrétní osoby. Obecné firemní spojení patří do panelu **Spojení u organizace**. U osoby jej použijte, pokud má záměrně sloužit i jako spojení na danou osobu.
 4. Klikněte na **Uložit** ve formuláři organizace. Na otevřené kartě firmy v panelu **Kontakty** ověřte, že je osoba v seznamu uvedena se správným jménem a funkcí.
 
+Po založení také rozbalte **Fakturační adresu** a **Dodatečná pole** a zkontrolujte hodnoty na uložené kartě. Při zkoušce v DEMO se nepřenesly textové údaje fakturační adresy a text pole **Obchodní podmínky**. Chybějící údaje lze doplnit tužkou v záhlaví příslušného panelu, uložit a znovu zkontrolovat.
+
 Související kapitola popisuje [agendu Osoby a vazby osob na firmy](06_agenda_osoby_person.md).
 
 ---
@@ -117,3 +119,21 @@ V agendě **Firmy** otevřete kartu existující firmy a rozbalte panel **Kontak
 2. V panelu **Osoba** vyberte hodnotu v povinném poli **Priorita** a vyplňte povinné **Příjmení**. Doplňte **Jméno** a podle potřeby titul, funkci nebo oddělení. V DEMO lze pro další osobu vybrat například prioritu **4-další osoba**.
 3. V panelu **Spojení u osoby** doplňte její kontaktní údaje, například e-mail. Potom klikněte na **Uložit**.
 4. Na kartě firmy v panelu **Kontakty** najděte novou osobu podle jména. Rozbalte její položku a ověřte, že se zadané spojení zobrazuje v detailu osoby.
+
+### Rozšiřující údaje a poznámka u spojení
+
+1. V dialogu **Přidat spojení** zadejte například telefon.
+2. Klikněte na **tři tečky na konci řádku Telefon**. V rozšířeném dialogu jsou v DEMO pole **Prefix**, **Telefon**, **Kategorie** a **Poznámka**.
+3. Doplňte požadované hodnoty. Pokud zadáváte mezinárodní předvolbu do pole **Prefix**, zadejte zbývající číslo do pole **Telefon**.
+4. Klikněte nejprve na **Uložit** v rozšířeném dialogu a potom znovu na **Uložit** v hlavním formuláři spojení.
+5. Na kartě firmy ověřte, že se v panelu **Kontakty** zobrazuje celé telefonní číslo spolu s kategorií a poznámkou.
+
+### Filtrování kontaktů lupou
+
+1. Klikněte na **lupu** v modré liště **Kontakty**. Otevře se pole **Vyhledat**.
+2. Zadejte část jména osoby, telefonního čísla nebo firemního e-mailu. Panel se filtruje už při psaní. V DEMO se například podle posledních čtyř číslic našlo firemní telefonní spojení. Samostatnou zkouškou se podle e-mailu uloženého pouze v rozbaleném detailu osoby tato osoba nenašla.
+3. Smažte hledaný text, aby se znovu zobrazil celý seznam. Dalším kliknutím na lupu pole zavřete.
+
+### Přechod z firmy na kartu osoby
+
+V panelu **Kontakty** na kartě firmy rozbalte osobu. Za jejím jménem klikněte na **ikonu šipky vystupující ze čtverce**. Otevře se hlavní karta osoby, kde v panelu **Kontakty** uvidíte vazbu na firmu. [Přechod zpět z karty osoby](06_agenda_osoby_person.md#5-přechod-z-osoby-na-kartu-firmy) funguje přes stejnou ikonu u názvu rozbalené firmy.
