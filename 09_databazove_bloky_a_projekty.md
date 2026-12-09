@@ -166,3 +166,30 @@ Při založení Hotline vždy vyplňte **Kategorii** (`NOTE.PRIORITY`, parametr 
 3. Pro konfiguraci `[YY][N.4]` a rozsah `NOTES_OWNER,YEAR` sestavte identifikaci ze dvou posledních číslic roku a hodnoty `LASTVALUE + 1` doplněné na čtyři číslice. Například pro rok 2026 a `LASTVALUE=353` je další identifikace `260354`. Před zápisem přes `getnote_get` s `notesowner="HOTLINE"` a kandidátem v `ident` ověřte dostupnost čísla. Při souběhu nebo nesouladu s existujícími záznamy znovu načtěte stav řady a vyřešte kolizi před zápisem.
 4. Vytvořte záznam přes `insertnote_post` s `notes_owner="HOTLINE"`, názvem, kategorií a identifikací. U již založeného případu doplňte chybějící údaje přes `editnote_get` s jeho `CPCN` a `CN`. Pomocí `getnote_get` ověřte, že identifikace patří správnému záznamu a kategorie je uložená. Při nejasné odpovědi nejdřív záznam dohledávejte podle identifikace, aby opakování nevytvořilo další Hotline.
 5. Po uložení znovu načtěte stejný čítač. Pokud je stále na původní hodnotě, pošlete přes `editlastinc_get` stejný rozsah včetně `domname=""` a do `lastvalue` zadejte text s pořadovým číslem bez prefixu roku, například `"354"`. Pokud čítač už dosáhl této hodnoty nebo vyšší, zachovejte aktuální hodnotu a ověřte, že přiřazená identifikace patří jedinému záznamu. Čítač nikdy nesnižujte. Závěrečným voláním `getlastinc_get` potvrďte uložený stav.
+
+---
+
+## 8. Práce s bloky z karty firmy
+
+**Nabídky**, **Zakázky** a **Stroje** jsou v profilu DEMO databázové bloky vytvořené při implementaci. Konkrétní názvy, pole, statusy, číselné řady a role se mohou u různých zákazníků lišit. Postup otevření bloku, založení záznamu, výběru vazeb, uložení a kontroly je společný. **Smlouvy** v DEMO jsou naproti tomu [uživatelská tabulka u firmy](03_uzivatelske_tabulky_a_master_detail.md#5-práce-s-uživatelskou-tabulkou-na-kartě-firmy).
+
+### Zakázky
+
+1. Na kartě firmy otevřete **Zakázky** a klikněte na zelené **+ Přidat**. V DEMO se předvyplnily **Číslo projektu**, **Zákazník**, počáteční status, datum začátku a zodpovědná osoba.
+2. Zadejte **Název**, podle potřeby datum konce, kontaktní osobu a údaje v panelu **Umístění**. Výběr kontaktní osoby otevřete tlačítkem na konci řádku. Dialog nabízí kontakty zákazníka.
+3. V panelu **Rozpočet** se v testovaném formuláři daly zadat **Smluvní cena projektu**, **Sazba práce** a **Ostatní náklady**. **Suma subdodávek**, **Hodiny práce z výkazů**, **Suma práce** a **Hrubý zisk** byly jen pro čtení.
+4. Po **Uložit** ověřte novou zakázku podle jejího čísla, názvu a zákazníka v seznamu na kartě firmy.
+
+### Nabídky
+
+1. Na kartě firmy otevřete **Nabídky** a klikněte na zelené **+ Přidat**. Formulář z DEMO předvyplnil **Číslo OP**, **Zákazníka**, výchozí status a kategorii.
+2. Zadejte **Název**, případně **Datum začátku**, kontaktní osobu, poznámku a údaje v panelu **Umístění**. V **Detailu poptávky** byly při zkoušce vyplněny **Nabídková cena**, **Termín realizace (plán)** a **Platnost nabídky**. Formulář obsahoval také dílčí události **Odeslání nabídky**, **Přijetí objednávky** a **Nezájem**.
+3. Pokud už máte související zakázku, tlačítkem na konci řádku **Zakázka** otevřete výběr a zvolte záznam podle identifikace. Tlačítko **+** u téhož pole otevře vložený formulář nové zakázky. Při tomto vstupu se zákazník v novém formuláři nepředvyplnil. Vyzkoušené uložení nabídky proběhlo s odkazem na již vytvořenou zakázku.
+4. Po **Uložit** ověřte nabídku v seznamu na kartě firmy podle čísla, názvu a zákazníka.
+
+### Stroje a role firmy
+
+1. Na kartě firmy otevřete **Stroje** a klikněte na zelené **+ Přidat**. Firma se v DEMO předvyplnila jako **Místo provozu**.
+2. Vyplňte **Model**, **Výrobní číslo** a provozní údaje. Vlastníka stroje lze vybrat samostatně. Panel **Parametry stroje** v DEMO obsahuje **Značku**, **Rok výroby**, **Konec záruky**, **Příští servis**, **Interní zák.číslo** a **Typ servisní sml.** U dat zkontrolujte výslednou hodnotu po opuštění pole.
+3. Klikněte na **Uložit**. V testu byla stejná firma místem provozu i vlastníkem. Mřížka proto ukázala dva řádky se stejným výrobním číslem, jeden pro každou roli.
+4. Dvojklik na řádek otevře detail stroje. Šipka za položkou **Místo provozu** nebo **Vlastník stroje** vede na kartu příslušného subjektu.
