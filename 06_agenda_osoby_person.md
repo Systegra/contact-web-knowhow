@@ -50,3 +50,24 @@ Flexibilita tabulky `PERSON` umožňuje její nasazení ve dvou odlišných obch
 * **Kontakty & Vazba na organizaci:** Zobrazuje propojenou firmu (např. `NAVY MAX s.r.o.`), adresy a strukturované komunikační kanály (telefony, e-maily s odlišením typů jako *Web - uživatel*, *fakturační*)[cite: 12].
 * **Dodatečná pole:** Obsahuje dynamická pole pro lingvistické skloňování (např. *Oslovení 5. pád* $\rightarrow$ *Karásková*, *Oslovení* $\rightarrow$ *paní*)[cite: 12].
 * **Návazné záložky a historie:** Součástí karty jsou podzáložky pro **Galerii** (fotografie/média), **Dokumenty**, **E-maily** a **Události/Aktivity** vázané přímo k dané osobě[cite: 12].
+
+---
+
+## 4. Nastavení a oprava záhlaví karty osoby
+
+V záhlaví hlavní karty osoby se zobrazují **Vlastník**, **Status** a **Kategorie**. Pokud jsou pole prázdná a záhlaví nabízí výběr, nastavte hodnoty přímo z příslušných číselníků. Po výběru zkontrolujte zobrazené hodnoty.
+
+Pro opravu již vyplněného záhlaví otevřete formulář osoby jednou z těchto cest:
+
+- Klikněte na **tužku v záhlaví vedle vlastníka, statusu a kategorie**.
+- Klikněte na modré tlačítko **Opravit** vlevo a v nabídce vyberte **Osoba**.
+
+V obou případech se otevře stejný formulář. Upravte požadované položky a klikněte na **Uložit**. Změny ověřte v záhlaví. Tlačítko **Zrušit** zavře formulář bez uložení.
+
+---
+
+## 5. Přechod z osoby na kartu firmy
+
+1. Na hlavní kartě osoby otevřete panel **Kontakty** a rozbalte položku navázané firmy.
+2. Klikněte na **ikonu šipky vystupující ze čtverce** za názvem firmy. Otevře se hlavní karta této organizace.
+3. Zpět se dostanete přes rozbalenou položku osoby na kartě firmy. [Přechod z firmy na kartu osoby](02_organizace_dodatky_a_prava.md#přechod-z-firmy-na-kartu-osoby).
