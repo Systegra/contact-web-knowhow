@@ -88,3 +88,49 @@ Diář CONTACT Web disponuje kompletní sadou standardních funkcí elektronick�
 * **E-mailová integrace:** Přímé odesílání e-mailů z detailu události.
 * **Notifikace a alarmy:** Systémové a e-mailové připomínky nadcházejících událostí.
 * **Týmové plánování a sdílení:** Přepínání náhledů mezi diáři jednotlivých kolegů či celých oddělení (např. *1. Zákaznická podpora*, *3. Vývoj*)[cite: 8].
+
+---
+
+## 6. Založení události na kartě firmy
+
+Postup je ověřený v profilu DEMO. Nabídky typů a kategorií, dodatečná pole a dostupné funkce se mohou lišit podle nastavení profilu a oprávnění uživatele.
+
+1. V agendě **Firmy** otevřete kartu požadované firmy a v panelu **Události** klikněte na zelené **+ Přidat**. Formulář nové události se otevře s předvyplněnou vazbou na firmu.
+2. V horním panelu formuláře zkontrolujte uživatele, pro kterého je událost určena. Volba **Skupiny uživatelů** zpřístupňuje nabídku skupin.
+3. Vyberte **typ události**, například **jednání**, a **kategorii**, například **on-line**. Typ určuje, která další pole formulář zobrazí.
+4. Vyplňte **Začátek**, **Od**, **Konec** a **Do** podle možností daného typu. **Trvání** se přepočítává podle času. Tlačítko předvoleb u pole **Trvání** nabízí například 5, 10, 15 a 30 minut nebo 1 a 2 hodiny. Volba **30 min** ve zkoušce upravila koncový čas.
+5. Podle potřeby nastavte **Celý den**, **Privátní** a **Splněno**. Celodenní režim skryje zadávání konkrétních časů. Při návratu z celodenního režimu znovu zkontrolujte začátek, konec i trvání.
+
+Událost lze založit i přímo v agendě **Diář** přes zelené **+ Přidat → Aktivita** nebo **Úkol**. U běžné aktivity založené přímo v Diáři lze firmu vyhledat a označit v panelu **Odkazy na organizace**.
+
+### Pole jednání a vazby
+
+- Typ **jednání** v DEMO zobrazuje **Firmu**, **Kontaktní osobu**, **Předmět jednání**, **Zápis z jednání**, **Výstup** a **Příští kontakt**. Tlačítko se třemi tečkami na konci řádku **Kontaktní osoba** otevře výběr. V něm lze zvolit osobu z kontaktů přidružené firmy.
+- **Předmět jednání** stručně popisuje téma. **Výstup** se volí z číselníku, například **další jednání**. **Příští kontakt** eviduje datum navazujícího kontaktu.
+- U výchozího typu se zobrazily samostatné panely **Odkazy na organizace** a **Odkazy na osoby**. U typu **jednání** byly firma a kontaktní osoba přímo ve formuláři.
+- **Odkazy na projekty** umožňují vyhledat projekt podle názvu. **Odkazy na dokumenty** nabízejí výběr souboru nebo přetažení. Pokud není vhodný záznam nebo soubor, ponechte vazbu prázdnou.
+
+### Horní lišta a HTML zápis
+
+| Ovládací prvek | Funkce ověřená v DEMO |
+| --- | --- |
+| **Budova, osoba, sluchátko, uživatel** | Nabídky pro vložení údajů do textu zápisu. Ověřeno vložení názvu firmy, telefonního čísla a jména uživatele. Nabídka pod ikonou osoby v testovaném stavu nevrátila položku. |
+| **Kalendář a hodiny v horní liště** | Vloží aktuální datum nebo čas do textu zápisu. Termín události se nastavuje v samostatných polích. |
+| **Tisk** | Otevře dialog tisku. |
+| **Pozvánka** | Otevře samostatný e-mailový formulář s poli **Komu**, **Kopie**, **Předmět**, **Od** a **Zobrazované jméno**. Formulář uvádí přílohu iCalendar. Pozvánka nebyla při zkoušce odeslána. |
+| **Email** | Podle nápovědy zapíná odeslání e-mailu po uložení události. Při uložení zkušebního jednání zůstal vypnutý. |
+| **Opakovat událost** | Otevře nastavení série. Po zapnutí lze nastavit sekvenci **den** nebo **týden**, interval, období **Od–Do** a dny v týdnu. Vyzkoušeno otevření a výběr týdenní sekvence. Zkušební série se neuložila. |
+
+Do editoru **Zápis z jednání** lze vložit formátovaný HTML obsah. Při zkoušce se zachovaly nadpisy, tučný text i odrážky po přepnutí panelu, po uložení i při opětovném otevření z Diáře. Lišta editoru nabízí funkce **Zpět**, **Opakovat** a formátování textu. Další možnosti, například zarovnání, číslování, odrážky, odkaz, vyčištění formátování a příkazy pro tabulky, jsou v nabídce se třemi tečkami.
+
+### Kopie události a kontrola po uložení
+
+1. Pokud chcete vytvořit ještě jednu událost, použijte pole **Kopie** a nastavte datum a čas. Tlačítko předvoleb nabízí například **za týden**, **za 2 týdny**, **za měsíc**, **za půl roku** nebo **za rok**.
+2. Klikněte na **Uložit**. Při vyplněném poli **Kopie** se ve zkoušce uložil původní záznam i druhý záznam na zvolený termín. Kopie v Diáři obsahovala poznámku **Kopie ze dne** s datem původní události a převzala také HTML zápis.
+3. V panelu **Události** na kartě firmy ověřte uložené záznamy. Pokud zakládáte pouze jednu událost, ponechte pole **Kopie** prázdné. Série více opakování se nastavuje samostatně tlačítkem **Opakovat událost**.
+
+### Otevření uložené události z Diáře
+
+1. V horní liště otevřete **Diář → Aktivity** a vyhledejte jednání v kalendáři podle data a času. Pokud jste vytvořili kopii, rozlište ji podle termínu a textu **Kopie ze dne**.
+2. Jedním kliknutím na událost zobrazíte **náhled**. Do vlastního editačního formuláře přejdete **dvojklikem na událost v kalendáři** nebo **kliknutím do textu otevřeného náhledu**. Druhý postup byl ověřen při zkoušce.
+3. Otevření formuláře poznáte podle tlačítek **Uložit** a **Zrušit**. Ověřte termín, předmět a uložený zápis. Pokud pouze kontrolujete obsah, formulář můžete zavřít přes **Zrušit**.
