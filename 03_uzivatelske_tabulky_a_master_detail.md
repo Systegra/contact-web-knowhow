@@ -75,3 +75,9 @@ Díky této architektuře je vytvořený vztah viditelný z obou stran:
 3. Klikněte na **Uložit** a zkontrolujte nový řádek přímo v tabulce. Pod záhlavím sloupců jsou filtry. Tlačítko ve tvaru přeškrtnutého osmiúhelníku slouží ke zrušení filtru.
 4. Ikona tří sloupců otevře **Výběr sloupců**. Zaškrtnutím lze zobrazit i další sloupce, například **Datum vytvoření**, **Položku vytvořil**, **Datum editace** a **Naposledy editoval**.
 5. Nabídka se třemi tečkami obsahuje **Přehled** a **Exportovat do XLS**. Export nejprve zobrazí volbu **Aktuální stránku** nebo **Všechny řádky**. Při zkoušce byla spuštěna aktuální stránka. Výsledný soubor se samostatně neověřoval.
+
+### Detail řádku a přehled napříč firmami
+
+- Dvojklikem na existující řádek ve **Smlouvách** otevřete jeho detail. Ve zkoušce u řádku se stavem **Platná** byla tlačítka pro opravu a uložení neaktivní, takže změna poznámky se nepotvrdila. Při neaktivním uložení zkontrolujte oprávnění a případné zamčení podle stavu v konfiguraci tabulky.
+- **Přehled** z nabídky se třemi tečkami otevře širší přehled tabulky se sloupcem **Firma**. Tentýž přehled byl v DEMO dostupný přes **Pohledy → Možnosti → Přehledy** dvojklikem na položku **Smlouvy**.
+- V přehledu klikněte na šipku za názvem firmy. Otevře se karta organizace, ke které řádek patří.
