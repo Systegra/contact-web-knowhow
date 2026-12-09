@@ -63,3 +63,15 @@ Pro provázání tabulkového řádku s jinou entitou (Firma, Osoba, Projekt/Sml
 Díky této architektuře je vytvořený vztah viditelný z obou stran:
 * **Z pohledu Organizace:** V detailu firmy vidím přehled všech jejích faktur a u každé faktury odkaz na příslušnou smlouvu.
 * **Z pohledu Projektu / Smlouvy:** Při otevření detailu konkrétní smlouvy systém automaticky načte a zobrazí všechny faktury, které na tuto smlouvu přes pole `CX1` odkazují.
+
+---
+
+## 5. Práce s uživatelskou tabulkou na kartě firmy
+
+**Smlouvy** v DEMO jsou uživatelská tabulka u firmy vytvořená při implementaci. Jiné profily mohou mít jiný název, sadu sloupců a číselníků. Karta tabulky pracuje s řádky navázanými na otevřenou firmu. Pro srovnání v DEMO fungují **Nabídky**, **Zakázky** a **Stroje** jako [samostatné databázové bloky](09_databazove_bloky_a_projekty.md#8-práce-s-bloky-z-karty-firmy).
+
+1. Na kartě firmy vyberte v levém menu **Smlouvy**. Kliknutím na zelené **+** v liště tabulky otevřete formulář nového řádku.
+2. V DEMO se vyplňuje **Stav**, **Typ**, **Předmět**, **Datum podpisu**, **Datum ukončení** a **Poznámka**. Ověřená zkušební kombinace byla **Platná** a **Servisní**. Formulář nabízí i pole **Dokument** s volbami výběru, náhledu a stažení. Uložení zkušebního řádku bylo ověřeno s prázdným polem Dokument.
+3. Klikněte na **Uložit** a zkontrolujte nový řádek přímo v tabulce. Pod záhlavím sloupců jsou filtry. Tlačítko ve tvaru přeškrtnutého osmiúhelníku slouží ke zrušení filtru.
+4. Ikona tří sloupců otevře **Výběr sloupců**. Zaškrtnutím lze zobrazit i další sloupce, například **Datum vytvoření**, **Položku vytvořil**, **Datum editace** a **Naposledy editoval**.
+5. Nabídka se třemi tečkami obsahuje **Přehled** a **Exportovat do XLS**. Export nejprve zobrazí volbu **Aktuální stránku** nebo **Všechny řádky**. Při zkoušce byla spuštěna aktuální stránka. Výsledný soubor se samostatně neověřoval.
