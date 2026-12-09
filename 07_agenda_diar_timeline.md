@@ -134,3 +134,12 @@ Do editoru **Zápis z jednání** lze vložit formátovaný HTML obsah. Při zko
 1. V horní liště otevřete **Diář → Aktivity** a vyhledejte jednání v kalendáři podle data a času. Pokud jste vytvořili kopii, rozlište ji podle termínu a textu **Kopie ze dne**.
 2. Jedním kliknutím na událost zobrazíte **náhled**. Do vlastního editačního formuláře přejdete **dvojklikem na událost v kalendáři** nebo **kliknutím do textu otevřeného náhledu**. Druhý postup byl ověřen při zkoušce.
 3. Otevření formuláře poznáte podle tlačítek **Uložit** a **Zrušit**. Ověřte termín, předmět a uložený zápis. Pokud pouze kontrolujete obsah, formulář můžete zavřít přes **Zrušit**.
+
+---
+
+## 7. Úkol a práce se seznamem událostí na kartě firmy
+
+1. Na kartě firmy vyberte vlevo **Přidat → Úkol**. V DEMO se předvyplnila vazba na firmu, výchozí typ **udělat** a zapnutá volba **Celý den**.
+2. Vyplňte termín a zápis úkolu. Celodenní formulář má předvolby trvání v dnech, týdnech nebo měsících. Volba **2 dny** ve zkoušce nastavila konec na následující den po začátku.
+3. Klikněte na **Uložit**. Úkol přibyl mezi **Události** firmy. Dokončení lze zaznamenat přímo v mřížce zaškrtávacím polem u řádku. Ve zkoušce byl příznak splnění potvrzen zobrazeným zaškrtnutím.
+4. V samostatné kartě **Události** se vedle zeleného **+** nachází výběr typu události a přepínače **Moje události** a **Rozbalit**. Vyzkoušený filtr **jednání** ponechal v mřížce jednání a skryl řádek úkolu typu **udělat**.
