@@ -63,3 +63,17 @@ Inspector="FIRMA","PFORMA","ULICE","MISTO","PSC","ICO","DIC","ADDG_Licence" ; Po
 Grid=SELECTION,X,FIRMA+PFORMA,ULICE,MISTO+PSC,Y              ; Sloupce přehledové mřížky
 ToolBar=TREE,SEL,FILTER,VIEWPRINTACT,CATALOG                 ; Tlačítka v nástrojové liště
 Views=96_46,96_20,96_88          ; Dostupné uživatelské pohledy
+
+---
+
+## 5. Domovská stránka uživatele
+
+Na horní liště se přepínají hlavní agendy, například **Firmy**, **Osoby** a **Diář**. V levém panelu jsou **Agendy uživatele**. Uprostřed domovské stránky je přehled úkolů, upozornění na termíny a naposledy navštívených záznamů.
+
+### Přidání tabulky na domovskou stránku
+
+1. Na hlavní **Domovské stránce** klikněte vlevo nahoře na své jméno. Otevře se stránka uživatele na kartě **Obecné**.
+2. V levém menu vyberte **Nastavení uživatele → Domovská stránka**.
+3. Klikněte na **tužku v záhlaví panelu Domovská stránka**.
+4. V seznamu **Dostupné tabulky** označte požadovanou položku, v DEMO například **Smlouvy**. Šipkou **Zvolené tabulky** ji přesuňte mezi zvolené tabulky.
+5. Klikněte na **Uložit** a vraťte se na hlavní domovskou stránku. Ověřte, že se zobrazil nový přehled. V DEMO se po přidání tabulky **Smlouvy** zobrazil přehled **Posledně vytvořené Smlouvy**.
