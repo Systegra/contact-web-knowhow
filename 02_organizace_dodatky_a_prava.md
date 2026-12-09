@@ -137,3 +137,29 @@ V agendě **Firmy** otevřete kartu existující firmy a rozbalte panel **Kontak
 ### Přechod z firmy na kartu osoby
 
 V panelu **Kontakty** na kartě firmy rozbalte osobu. Za jejím jménem klikněte na **ikonu šipky vystupující ze čtverce**. Otevře se hlavní karta osoby, kde v panelu **Kontakty** uvidíte vazbu na firmu. [Přechod zpět z karty osoby](06_agenda_osoby_person.md#5-přechod-z-osoby-na-kartu-firmy) funguje přes stejnou ikonu u názvu rozbalené firmy.
+
+---
+
+## 7. Další ovládání karty organizace
+
+Položky pod **Karty u organizace** se konfigurují při implementaci. V profilu DEMO jsou **Smlouvy** příkladem [uživatelské tabulky u firmy](03_uzivatelske_tabulky_a_master_detail.md#5-práce-s-uživatelskou-tabulkou-na-kartě-firmy). **Nabídky**, **Zakázky** a **Stroje** jsou příklady [databázových bloků](09_databazove_bloky_a_projekty.md#8-práce-s-bloky-z-karty-firmy). V dalších implementacích se mohou lišit názvy, pole a dostupné karty. Základní postup přidávání, výběru a ukládání zůstává stejný pro daný druh agendy.
+
+### Poznámka a odkazy z hlavní karty
+
+- V panelu **Poznámka** klikněte na tužku, zadejte text a klikněte na **Uložit**. Ikony kalendáře a hodin vloží do textu aktuální datum, respektive čas. Po uložení se text zobrazí přímo v panelu.
+- Kliknutím na číslo **IČO** v záhlaví otevřete nabídku odkazů na **ARES**, **Veřejný rejstřík**, **Insolvenční rejstřík**, **Živnostenský rejstřík** a **Živéfirmy.cz**. Odkazy používají IČO z otevřené karty. Ikona mapy u adresy vede na vyhledání adresy v mapě.
+- Na kartě firmy obsahuje zelené **Přidat** samostatné volby **Osoba** a **Odkaz na osobu**, stejně jako **Organizace** a **Odkaz na organizaci**. Pro prázdný formulář nové firmy začněte ze seznamu firem nebo z domovské stránky. Volba **Organizace** přímo na otevřené kartě v DEMO otevřela formulář s předvyplněnými údaji stávající firmy.
+
+### Odkaz na existující osobu nebo organizaci
+
+1. Pro přiřazení existující osoby zvolte **Přidat → Odkaz na osobu**. Vyhledejte osobu tlačítkem na konci řádku **Osoba**, zvolte povinnou **Prioritu** a podle potřeby vyberte **Funkci** a **Oddělení**. Po uložení se osoba s rolí zobrazí v **Kontaktech** firmy.
+2. Pro vazbu mezi firmami zvolte **Přidat → Odkaz na organizaci**. Formulář předvyplní **Aktuální organizaci**. Vyberte **Protějšek**, vyplňte popisek **Vztah** pro každou stranu a podle potřeby nastavte číselnou **Prioritu**.
+3. Po uložení ověřte, že se v **Kontaktech** zobrazí navázaná organizace s prioritou a popiskem vztahu k protějšku.
+
+### Zatřídění firmy do stromu
+
+1. V levém menu otevřete **Karty u organizace → Zatřídění** a klikněte na zelené **+ Přidat**.
+2. Rozbalovacím trojúhelníkem otevřete požadovanou větev. Klikněte na konkrétní uzel a zkontrolujte nadpis **Vybrané zatřídění**. V DEMO byla ověřena větev **2. Kategorie → produkt 1**.
+3. V části **Přidat následující subjekty do zatřídění** označte firmu. Dialog nabízí i navázané osoby, které lze přiřadit samostatně. Klikněte na **Uložit** a ověřte cestu k uzlu v mřížce.
+4. Tužka u řádku zatřídění otevře poznámku k této konkrétní vazbě. Po uložení se poznámka zobrazí vedle cesty k uzlu.
+5. **Lupa** otevře stromový filtr. Vyberte uzel a potvrďte **OK**. V DEMO výběr nadřazené větve nezobrazil řádek zatříděný do podřízeného uzlu. Filtr vrátíte do výchozího stavu tlačítkem s přeškrtnutým osmiúhelníkem.
