@@ -193,3 +193,9 @@ Při založení Hotline vždy vyplňte **Kategorii** (`NOTE.PRIORITY`, parametr 
 2. Vyplňte **Model**, **Výrobní číslo** a provozní údaje. Vlastníka stroje lze vybrat samostatně. Panel **Parametry stroje** v DEMO obsahuje **Značku**, **Rok výroby**, **Konec záruky**, **Příští servis**, **Interní zák.číslo** a **Typ servisní sml.** U dat zkontrolujte výslednou hodnotu po opuštění pole.
 3. Klikněte na **Uložit**. V testu byla stejná firma místem provozu i vlastníkem. Mřížka proto ukázala dva řádky se stejným výrobním číslem, jeden pro každou roli.
 4. Dvojklik na řádek otevře detail stroje. Šipka za položkou **Místo provozu** nebo **Vlastník stroje** vede na kartu příslušného subjektu.
+
+### Dílčí událost v detailu nabídky
+
+Dvojklik na řádek v **Nabídkách** firmy otevře detail záznamu. V DEMO se v něm zobrazila vazba na dříve vybranou zakázku. Šipka u položky **Zákazník** vede zpět na kartu firmy.
+
+V panelu **Detail poptávky** otevřete úpravu tužkou. Dílčí událost **Odeslání nabídky** má vlastní typ, termín, příznak splnění a uživatele. Ikona **Dnes** doplnila termín a změna zůstala v panelu po uložení. Šlo o uložení termínu v evidenci. Během zkoušky se žádná nabídka e-mailem neposílala. Lupa u této položky bez nastaveného termínu otevřela prázdný překryv. Po zavření překryvu se dalo pokračovat v úpravě nabídky.
