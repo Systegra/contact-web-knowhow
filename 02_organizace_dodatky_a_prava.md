@@ -68,3 +68,33 @@ Dodatky představují custom doplňková pole pro různé agendy.
 1. **Uživatelská viditelnost:** V nastavení uživatele (`USERSET`) lze definovat, které konkrétní dodatky se danému uživateli zobrazují na hlavní kartě adresáře.
 2. **Seskupení do Akordeonů:** Dodatky lze řadit do skupin (definovaných v tabulce kategorií), které v UI tvoří samostatné rozbalovací panely (akordeony).
 3. **Výchozí panel „Dodatečná pole“:** Pokud dodatek není zařazen do žádné vlastní skupiny, systém jej automaticky vykreslí ve výchozím panelu s názvem **Dodatečná pole** (např. *Dodatečná pole (7/15)*).
+
+---
+
+## 5. Založení organizace a kontaktní osoby v CONTACT Web
+
+Postup je ověřený v profilu DEMO. Názvy agend, nabídky číselníků a dodatečná pole se mohou lišit podle nastavení profilu.
+
+### Otevření formuláře a doplnění údajů podle IČO
+
+1. Na horní liště otevřete **Firmy** a zůstaňte v seznamu firem. Pokud máte otevřenou kartu konkrétní firmy, vraťte se nejprve do seznamu. Vlevo klikněte na zelené **+ Přidat** a vyberte **Organizace**. Stejný formulář otevřete stejnou volbou přímo z hlavní **Domovské stránky**.
+2. Pokud IČO znáte, zadejte ho do pole **IČO**. Pokud ho neznáte, zadejte do pole **Firma** obchodní název a klikněte na lupu na konci řádku. Aplikace otevře výsledky vyhledávání v ARES v další záložce. Ověřte správný subjekt podle názvu a sídla a přeneste jeho IČO do formuláře.
+3. Klikněte na tlačítko na konci řádku **IČO**. V DEMO má nápovědu **Přepsat informace o organizaci z Zivefirmy.cz**. Zkontrolujte doplněný název a adresní údaje.
+4. Pokud doplněný název obsahuje právní formu, vyberte odpovídající položku v poli **Právní forma** pod názvem a právní formu z pole **Firma** odstraňte. Například zadejte **Ukázková firma** do pole **Firma** a vyberte **s. r. o.** v číselníku právních forem. Aplikace z obou polí sestaví zobrazovaný název.
+5. Podle potřeby vyberte **Vlastník**, **Status** a **Kategorie**.
+
+### Spojení, dodatečná pole a fakturační adresa
+
+- V panelu **Spojení u organizace** vyplňte ověřené firemní údaje. V DEMO jsou k dispozici **Mobil**, **Telefon**, **E-mail**, **Web** a **Datová schránka**.
+- V panelu **Dodatečná pole** vyplňte údaje podle konfigurace profilu. V DEMO jsou například **Potenciál**, **Obor činnosti**, **Smlouva**, **Obchodní podmínky** a **Příští kontakt**.
+- Pokud chcete vyplnit samostatné fakturační údaje, rozbalte panel **Fakturační adresa** a zaškrtněte **Fakturační adresa**. Doplňte **Název dle OR**, **Ulice FA**, **Město FA** a **PSČ FA**. Pole **Poznámka FA** použijte podle potřeby.
+- Při doplňování z webu ověřte zdroj podle IČO nebo sídla. Nedohledané údaje ponechte prázdné.
+
+### Kontaktní osoba a ověření po uložení
+
+1. Ve spodní části téhož formuláře rozbalte panel začínající **Příjmení Jméno**. Po otevření má nadpis **Osoba**.
+2. Vyplňte povinná pole **Priorita** a **Příjmení**. Pro běžnou kontaktní osobu v DEMO vyberte **1-kontaktní osoba**. Doplňte **Jméno**, případně titul, oddělení a funkci.
+3. V samostatném panelu **Spojení u osoby** zadejte ověřený mobil, e-mail nebo jiné spojení konkrétní osoby. Obecné firemní spojení patří do panelu **Spojení u organizace**. U osoby jej použijte, pokud má záměrně sloužit i jako spojení na danou osobu.
+4. Klikněte na **Uložit** ve formuláři organizace. Na otevřené kartě firmy v panelu **Kontakty** ověřte, že je osoba v seznamu uvedena se správným jménem a funkcí.
+
+Související kapitola popisuje [agendu Osoby a vazby osob na firmy](06_agenda_osoby_person.md).
