@@ -98,3 +98,22 @@ Postup je ověřený v profilu DEMO. Názvy agend, nabídky číselníků a doda
 4. Klikněte na **Uložit** ve formuláři organizace. Na otevřené kartě firmy v panelu **Kontakty** ověřte, že je osoba v seznamu uvedena se správným jménem a funkcí.
 
 Související kapitola popisuje [agendu Osoby a vazby osob na firmy](06_agenda_osoby_person.md).
+
+---
+
+## 6. Přidání spojení a kontaktní osoby z karty firmy
+
+V agendě **Firmy** otevřete kartu existující firmy a rozbalte panel **Kontakty**. V jeho modré liště jsou dvě tlačítka se znaménkem plus. Telefon se znaménkem plus přidává spojení přímo k firmě. Silueta osoby se znaménkem plus zakládá novou kontaktní osobu a rovnou ji přiřadí k otevřené firmě.
+
+### Přidání dalšího spojení na firmu
+
+1. V modré liště **Kontakty** klikněte na ikonu **telefonu se znaménkem plus**.
+2. Zkontrolujte název firmy ve formuláři a vyplňte požadované pole. V DEMO jsou k dispozici **Mobil**, **Telefon**, **E-mail**, **Web** a **Datová schránka**. Pokud přidáváte například druhý firemní e-mail, stačí vyplnit **E-mail**.
+3. Klikněte na **Uložit**. V panelu **Kontakty** zkontrolujte, že nové spojení přibylo mezi firemními spojeními vedle těch dosavadních.
+
+### Přidání další kontaktní osoby
+
+1. V modré liště **Kontakty** klikněte na ikonu **osoby se znaménkem plus**.
+2. V panelu **Osoba** vyberte hodnotu v povinném poli **Priorita** a vyplňte povinné **Příjmení**. Doplňte **Jméno** a podle potřeby titul, funkci nebo oddělení. V DEMO lze pro další osobu vybrat například prioritu **4-další osoba**.
+3. V panelu **Spojení u osoby** doplňte její kontaktní údaje, například e-mail. Potom klikněte na **Uložit**.
+4. Na kartě firmy v panelu **Kontakty** najděte novou osobu podle jména. Rozbalte její položku a ověřte, že se zadané spojení zobrazuje v detailu osoby.
