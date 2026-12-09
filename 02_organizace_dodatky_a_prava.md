@@ -163,3 +163,19 @@ Položky pod **Karty u organizace** se konfigurují při implementaci. V profilu
 3. V části **Přidat následující subjekty do zatřídění** označte firmu. Dialog nabízí i navázané osoby, které lze přiřadit samostatně. Klikněte na **Uložit** a ověřte cestu k uzlu v mřížce.
 4. Tužka u řádku zatřídění otevře poznámku k této konkrétní vazbě. Po uložení se poznámka zobrazí vedle cesty k uzlu.
 5. **Lupa** otevře stromový filtr. Vyberte uzel a potvrďte **OK**. V DEMO výběr nadřazené větve nezobrazil řádek zatříděný do podřízeného uzlu. Filtr vrátíte do výchozího stavu tlačítkem s přeškrtnutým osmiúhelníkem.
+
+### Oprava záhlaví, existujícího spojení a kopírování
+
+- Tužka v záhlaví firmy otevře formulář organizace s uloženými hodnotami. V DEMO byla ověřena změna **Statusu** a jeho zobrazení v záhlaví po uložení. Modré tlačítko **Opravit** na kartě nabízí položky **Organizace**, **Poznámka**, **Spojení** a **Dodatečná pole**.
+- Chcete-li upravit konkrétní existující spojení, rozbalte jeho řádek v **Kontaktech** a použijte tužku u spojení. Otevře se formulář s poli **Prefix**, **Spojení**, **Kategorie** a **Poznámka**. Po uložení zkontrolujte hodnotu přímo na řádku. Při zkoušce úpravy webového spojení se delší kategorie zkrátila na 10 znaků. Krátký popisek se uložil celý.
+- Ikona schránky v rozbaleném řádku zkopíruje hodnotu spojení. Po akci se v DEMO zobrazilo **Zkopírováno do schránky**.
+- Volba **Opravit → Spojení** v DEMO otevřela formulář s prázdnými poli. Uložený zkušební web se přidal jako další spojení a původní web zůstal v seznamu.
+- Boční nabídka **Akce** zobrazila volby **Převzít vlastníka** a **Uvolnit vlastníka**. Samotné změny vlastnictví těmito příkazy se při zkoušce neprováděly.
+
+### Pohledy a přehledy z levého menu
+
+1. V levém menu vyberte **Pohledy → Možnosti**. Stránka ukáže seznam **Pohledy** a seznam **Přehledy**. Existující pohled v levém menu lze otevřít kliknutím na jeho název.
+2. Pro nový pohled klikněte na zelené **+** u seznamu **Pohledy** a zadejte **Název pohledu**. Návrhář v DEMO rozděluje dostupná pole do skupin **Firmy**, **Dodatečná pole** a **Spojení**.
+3. Zaškrtněte požadované sloupce. Pokud potřebujete přednastavený filtr, zadejte hodnotu u příslušného pole a potvrďte ji Enterem. Ve zkoušce byly zvoleny sloupce **Firma** a **IČO** a použit filtr na konkrétní IČO.
+4. Klikněte na **Uložit**. Dvojklikem v seznamu pohled otevřete a zkontrolujte sloupce a výsledky filtru. Zkušební pohled zobrazil jedinou odpovídající firmu.
+5. Seznam **Přehledy** nabízí i přehledy uživatelských tabulek. Dvojklik na **Smlouvy** otevřel přehled s údaji o firmách. [Postup práce se Smlouvami](03_uzivatelske_tabulky_a_master_detail.md#5-práce-s-uživatelskou-tabulkou-na-kartě-firmy).
