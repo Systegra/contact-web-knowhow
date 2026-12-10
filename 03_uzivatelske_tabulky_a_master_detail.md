@@ -71,13 +71,20 @@ Díky této architektuře je vytvořený vztah viditelný z obou stran:
 **Smlouvy** v DEMO jsou uživatelská tabulka u firmy vytvořená při implementaci. Jiné profily mohou mít jiný název, sadu sloupců a číselníků. Karta tabulky pracuje s řádky navázanými na otevřenou firmu. Pro srovnání v DEMO fungují **Nabídky**, **Zakázky** a **Stroje** jako [samostatné databázové bloky](09_databazove_bloky_a_projekty.md#8-práce-s-bloky-z-karty-firmy).
 
 1. Na kartě firmy vyberte v levém menu **Smlouvy**. Kliknutím na zelené **+** v liště tabulky otevřete formulář nového řádku.
-2. V DEMO se vyplňuje **Stav**, **Typ**, **Předmět**, **Datum podpisu**, **Datum ukončení** a **Poznámka**. Ověřená zkušební kombinace byla **Platná** a **Servisní**. Formulář nabízí i pole **Dokument** s volbami výběru, náhledu a stažení. Uložení zkušebního řádku bylo ověřeno s prázdným polem Dokument.
+2. V DEMO se vyplňuje **Stav**, **Typ**, **Předmět**, **Datum podpisu**, **Datum ukončení** a **Poznámka**. Ověřená zkušební kombinace byla **Platná** a **Servisní**. Přílohu lze přidat do pole **Dokument** i po založení řádku.
 3. Klikněte na **Uložit** a zkontrolujte nový řádek přímo v tabulce. Pod záhlavím sloupců jsou filtry. Tlačítko ve tvaru přeškrtnutého osmiúhelníku slouží ke zrušení filtru.
 4. Ikona tří sloupců otevře **Výběr sloupců**. Zaškrtnutím lze zobrazit i další sloupce, například **Datum vytvoření**, **Položku vytvořil**, **Datum editace** a **Naposledy editoval**.
-5. Nabídka se třemi tečkami obsahuje **Přehled** a **Exportovat do XLS**. Export nejprve zobrazí volbu **Aktuální stránku** nebo **Všechny řádky**. Při zkoušce byla spuštěna aktuální stránka. Výsledný soubor se samostatně neověřoval.
+5. Nabídka se třemi tečkami obsahuje **Přehled** a **Exportovat do XLS**. Export nabídne **Aktuální stránku** nebo **Všechny řádky**. Volba **Aktuální stránku** při zkoušce vytvořila sešit `Smlouvy.xlsx` s listem `CONTACT Web`.
 
-### Detail řádku a přehled napříč firmami
+### Příloha na existujícím řádku
 
-- Dvojklikem na existující řádek ve **Smlouvách** otevřete jeho detail. Ve zkoušce u řádku se stavem **Platná** byla tlačítka pro opravu a uložení neaktivní, takže změna poznámky se nepotvrdila. Při neaktivním uložení zkontrolujte oprávnění a případné zamčení podle stavu v konfiguraci tabulky.
+1. Na kartě firmy v levém panelu **Karty u organizace** klikněte na název **Smlouvy** a dvojklikem otevřete příslušný řádek.
+2. V poli **Dokument** klikněte na tři tečky (**Přidat**), vyberte soubor a zkontrolujte, že formulář ukazuje jeho název. Klikněte na **Uložit** a ověřte, že se název souboru zobrazí ve sloupci **Dokument**. Pokud uložení v otevřeném formuláři není dostupné, znovu otevřete řádek z karty firmy a zkontrolujte stav tlačítka.
+3. Dalekohled **Zobrazit** ve sloupci **Dokument** otevřel uložené PDF na samostatné kartě v Chromu. Pro stažení znovu otevřete detail řádku a v poli **Dokument** klikněte na ikonu šipky dolů.
+4. Pro kontrolu exportu zvolte v liště tabulky **⋯ → Exportovat do XLS → Aktuální stránku**. V sešitu najděte záznam podle sloupce **Předmět** a zkontrolujte název souboru ve sloupci **Dokument**.
+
+Ověřeno 10. 12. 2026 v profilu DEMO na kartě firmy **Práce Liberec**. Na existujícím řádku **DEMO – test evidence smlouvy** zůstala po opětovném otevření příloha `DEMO-zkusebni-dokument.pdf`. Chrome zobrazil její jedinou stránku s testovacím identifikátorem. PDF stažené z uloženého řádku mělo shodný otisk SHA-256 s výchozím souborem. Po uložení obsahoval export `Smlouvy.xlsx` na listu `CONTACT Web` zkušební řádek i název PDF ve sloupci **Dokument**.
+
+### Přehled napříč firmami
 - **Přehled** z nabídky se třemi tečkami otevře širší přehled tabulky se sloupcem **Firma**. Tentýž přehled byl v DEMO dostupný přes **Pohledy → Možnosti → Přehledy** dvojklikem na položku **Smlouvy**.
 - V přehledu klikněte na šipku za názvem firmy. Otevře se karta organizace, ke které řádek patří.
