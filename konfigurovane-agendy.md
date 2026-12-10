@@ -81,3 +81,33 @@ Domovská stránka zobrazuje poslední objednávky a odkaz **Objednávky SketchU
 - Formulář **Požadavky** v levé skupině **Agendy uživatele** obsahuje uživatele, stav, číslo požadavku, datum zadání, předmět, popis a příznak důležitosti.
 - Formulář **Kurzy** obsahuje uživatele, datum, měnu, kurz a druh. Vliv kurzů na objednávky nebo fakturaci nebyl při prohlížení ověřen.
 - Ve skupině **Reporty** byly dostupné **Obchodní případy** a **Prezentace**. Přehled prezentací zobrazuje volbu období a mřížku s uživatelem, obdobím a počtem prezentací.
+
+## Implementace s technikou, pronájmem a servisem
+
+Průzkum v dalším profilu zahrnoval otevření prázdných formulářů, karet existujících záznamů a jejich souvisejících tabulek. Žádné hodnoty jsem nezadával ani neukládal. Exporty, odeslání, generování dokladů a účetní přenosy jsem nespouštěl.
+
+### Jak jsou agendy propojené
+
+| Výchozí záznam | Ověřené vazby v rozhraní |
+| --- | --- |
+| **Stroje a zařízení** | Sdílený blok ve skupinách **Nová technika**, **Bazar**, **Půjčovna** a **Servis**. Rozlišuje majitele stroje, zákazníka jako centrálu a místo provozu. Šipka od centrály otevřela kartu příslušné firmy. Karty stroje zahrnují smlouvy, servisní smlouvy, servisní a nájemní zakázky, náhradní díly, motohodiny a převodky. **Motohodiny** zobrazují také typ a název související zakázky. |
+| **Prodej – zakázky** | Formulář má zákazníka, místo provozu a výrobní číslo stroje. V detailu jsou karty **Stroje a zařízení**, **Servis - zakázky**, **Objednávky příslušenství** a **Smluvní ceny**. Formulář objednávky rozlišuje výrobní číslo a příslušenství a zobrazuje termín dodání. |
+| **Nájem - zakázky** | Formulář propojuje nájemce, místo provozu, kontakt a stroj. Eviduje termíny, sazbu a účtované období, dopravu a počáteční a koncový stav motohodin. V detailu jsem otevřel karty **Stroje a zařízení** a **Fakturace**. Fakturace zobrazuje čísla smlouvy a objednávky, data dokladu, částku a údaje o záloze. |
+| **Servis - smlouvy** | Formulář obsahuje zákazníka, výrobní číslo stroje, termíny a podmínky full servisu včetně limitů motohodin. Detail má karty **Stroje a zařízení** a **Předpisy faktury LTR**. Formulář předpisu obsahuje subjekt, vozík, smlouvu, období, nájemní dny, sazbu, částku a měnu. |
+| **Servis - zakázky** | Formulář obsahuje výrobní číslo, zákazníka, místo provozu, stav motohodin, technika, způsob platby a údaje k pojištění. Na kartě zakázky jsem otevřel **Servisní výkaz** a **Objednávky dílů**. Výkaz eviduje technika, stroj, motohodiny, provedené práce, převzetí, způsob platby a část **Vyúčtování**. Formulář objednávky dílů je dostupný i z domovské stránky a má pole **Servisní zakázka** a **Číslo vozíku**. |
+| **Servisní požadavky** | Samostatný vstup s identifikací požadavku, daty nahlášení a vyřízení, technikem a kontaktními údaji. V detailu jsou **Aktivity** a **Úkoly**. Automatické předání do servisní zakázky jsem prohlížením nepotvrdil. |
+
+### Další ověřené formuláře
+
+- **Stroje a zařízení** mají odlišnou konfiguraci od strojů v DEMO. Formulář obsahuje plánované a provedené kontroly, motohodiny, monitoring, bezpečnostní systém, záruky, leasing a údaje o servisu.
+- **Příslušenství** je samostatný databázový blok v **Bazaru**, **Půjčovně** a **Servisu**. Má výrobní a evidenční číslo, místo provozu, skladovou pozici, revizi nebo kontrolu a samostatné panely záruk. V navigaci je také přehled **Příslušenství stroje**.
+- **Odprodej - zakázky** evidují zákazníka, stroj, předání, platbu, majetek a záruku. **Odkup - zakázky** mají vlastní číslo odkupu, zákazníka, stroj, termín odkupu, zůstatkovou hodnotu a dopravu zpět.
+- **Výběrová řízení** mají vlastní formulář se zákazníkem, obchodníkem, termíny, způsobem pořízení, počty podle kategorií a pravděpodobností.
+- **Nabídky strojů** mají panely **Podrobnosti** a **Statusy**. Formulář obsahuje organizaci, kontaktní osobu, termíny, pravděpodobnost a dokument nabídky. **Nabídky pro zákazníka** mají vazby na stroj, centrálu, odběratele a kontaktní osobu a panel **Jednání** s událostí nabídky.
+
+### Karta firmy, kontrakty a účetní přehledy
+
+- **Firemní flotila** je tabulka u organizace. Eviduje mimo jiné třídu, pohon, nosnost, počet, způsob pořízení, konec nájmu a poskytovatele servisu. Samostatná karta **Stroje a zařízení** na firmě zpřístupňuje evidenci konkrétních strojů.
+- **Kontrakty STR** a **Kontrakty LTR** jsou oddělené tabulky na kartě firmy. Ověřené formuláře obsahují číslo kontraktu, číslo smlouvy a objednávky, období, dodací adresu, částku a údaje pro fakturaci. Souhrnné pohledy **Položky kontraktů STR** a **Položky kontraktů LTR** zobrazují firmu, stroj, smlouvu, období, nájemní dny a sazbu. **Položky fakturace STR** mají sloupec **Smlouva** a údaje o výdeji, množství a jednotkové ceně.
+- Na firmě jsou samostatně **Fakturace**, **Pohledávky** a **Slevy**. Formulář fakturace ukazuje odkaz na smlouvu i identifikátor POHODA. Tabulka pohledávek ukazuje číslo faktury, splatnost a zbývající částku. Uživatel má z domovské stránky navíc přehled **POHODA Komunikace** se stavem, přenosem, časy a sloupcem **Log**, a samostatný přehled **Slevy-import**. Přenos dokladů ani import slev nebyly součástí ověření.
+- V **Reportech** byly otevřeny servisní služby a oba reporty jednání. Mají volbu období a další výběrová pole. Nabídka tabulkového exportu byla viditelná.
