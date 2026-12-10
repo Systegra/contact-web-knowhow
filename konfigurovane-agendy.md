@@ -39,7 +39,7 @@ Tyto agendy jsou dostupné v levé navigaci domovské stránky v části **Agend
 
 ## Přehledy, reporty a Sklady
 
-- V **Přehledech** byly dostupné **Obchodní případy**, **Provozní služby** a **Faktury DUEL**. U obchodních případů a faktur byla ověřena rozšířená mřížka napříč firmami. Obsah přehledu **Provozní služby** jsem v této relaci nepotvrdil. Formulář a rozpis služeb byly ověřeny na kartě firmy.
+- V **Přehledech** byly dostupné **Obchodní případy**, **Provozní služby** a **Faktury DUEL**. Přehledy zobrazují mřížky napříč firmami. U **Provozních služeb** byly ověřeny sloupce **Firma**, **Období**, **Typ**, **Zahájení**, **Cena** a **Cena za období**. Formulář a rozpis služeb byly ověřeny na kartě firmy.
 - V **Reportech** byly otevřeny obrazovky **Fakturace**, **Hotline**, **Náklady**, **Obchodní případy**, **Obrat** a **Události**. Zobrazují filtry období a výběrová pole pro skupiny, uživatele a další kritéria. U reportu Události byla vidět ikona tabulkového souboru.
 - **Sklady → Katalog → Přidat → Produkt** otevře formulář s povinným názvem, katalogovým číslem a druhem. Ověřený formulář měl také typ, skupinu, jednotku, ceny v české měně a v eurech, marži, platnost, dodatečná pole a popis. Pod skupinou **Sklady** byla dostupná také samostatná skladová evidence s katalogovým číslem, názvem, množstvím skladem a jednotkou.
 
