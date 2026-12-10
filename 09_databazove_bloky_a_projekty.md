@@ -186,10 +186,13 @@ Ověřeno 10. 12. 2026 u firmy **Práce Liberec** na zakázce **26-0005**. Po pr
 
 ### Nabídky
 
-1. Na kartě firmy otevřete **Nabídky** a klikněte na zelené **+ Přidat**. Formulář z DEMO předvyplnil **Číslo OP**, **Zákazníka**, výchozí status a kategorii.
-2. Zadejte **Název**, případně **Datum začátku**, kontaktní osobu, poznámku a údaje v panelu **Umístění**. V **Detailu poptávky** byly při zkoušce vyplněny **Nabídková cena**, **Termín realizace (plán)** a **Platnost nabídky**. Formulář obsahoval také dílčí události **Odeslání nabídky**, **Přijetí objednávky** a **Nezájem**.
-3. Pokud už máte související zakázku, tlačítkem na konci řádku **Zakázka** otevřete výběr a zvolte záznam podle identifikace. Tlačítko **+** u téhož pole otevře vložený formulář nové zakázky. Při tomto vstupu se zákazník v novém formuláři nepředvyplnil. Vyzkoušené uložení nabídky proběhlo s odkazem na již vytvořenou zakázku.
-4. Po **Uložit** ověřte nabídku v seznamu na kartě firmy podle čísla, názvu a zákazníka.
+1. Na kartě firmy v levém panelu **Karty u organizace** otevřete **Nabídky** a u nadpisu klikněte na zelené **+ Přidat**. V DEMO se předvyplnily **Číslo OP**, **Zákazník**, status **poptávka**, kategorie **rozpracováno** a zodpovědná osoba. Obnovovací šipka vedle **Čísla OP** znovu nabídla stejné číslo.
+2. Vyplňte **Název** a **Datum začátku**. Z nabídek **Výběr** lze zvolit status, kategorii a zodpovědnou osobu. Tři tečky u pole **Kontaktní osoba** otevřou výběr kontaktů zákazníka. Dvojklik potvrdí vybranou osobu.
+3. Pro vazbu na existující zakázku klikněte na tři tečky (**Vybrat**) v poli **Zakázka**. V mřížce vyhledejte správné číslo projektu a řádek potvrďte dvojklikem. Formulář nabídky pak v poli ukáže číslo a název zakázky. Tlačítko **+** ve stejném poli otevírá formulář nové zakázky. V DEMO se v něm zákazník nepředvyplnil. Vložený formulář byl při zkoušce zavřen tlačítkem **Zrušit**.
+4. V **Detailu poptávky** lze vyplnit **Nabídkovou cenu**, **Termín realizace (plán)** a **Platnost nabídky**. Tlačítko **Dnes** doplní aktuální datum, tlačítko **Výběr** otevře kalendář a datum lze zadat i ručně. Formulář obsahuje dílčí události **Odeslání nabídky**, **Přijetí objednávky** a **Nezájem**. **Umístění** obsahuje ulici, město, PSČ a poznámku k místu. Samostatná **Poznámka** je pod panely.
+5. Klikněte na **Uložit** a v seznamu na kartě firmy vyhledejte nabídku podle čísla OP. Dvojklik otevře detail. V poli **Zakázka** ověřte číslo projektu. Šipka vedle pole otevře přímo kartu propojené zakázky.
+
+Ověřeno 10. 12. 2026 u firmy **Práce Liberec** na nabídce **26-N0002**. Po opětovném otevření zůstala uložená vazba na zakázku **26-0005** a šipka otevřela její detail. V nabídce zůstala cena **24 900 Kč**, plán realizace **18. 12. 2026**, platnost do **16. 12. 2026**, údaje o umístění a poznámka. U položky **Odeslání nabídky** se uložil zkušební termín v evidenci.
 
 ### Stroje a role firmy
 
@@ -200,6 +203,16 @@ Ověřeno 10. 12. 2026 u firmy **Práce Liberec** na zakázce **26-0005**. Po pr
 5. Klikněte na **Uložit** a dohledávejte záznam podle výrobního čísla. Pokud je stejná firma místem provozu i vlastníkem, zobrazí se v jejím seznamu dva řádky s různými hodnotami ve sloupci **Role**. Dvojklik na kterýkoli z nich v testu otevřel detail stejného stroje. Šipka u **Místa provozu** v detailu vedla zpět na kartu firmy.
 
 Ověřeno 10. 12. 2026 u firmy **Práce Liberec** na stroji **DEMO – manipulační vozík** s výrobním číslem `DEMO-PL-20261210-01`. Po opětovném otevření zůstaly uložené obě role firmy, status **mimo provoz**, kategorie **cizí stroj**, identifikace, provozní údaje, všech šest parametrů a poznámka. V detailu byl ověřen poslední servis **10. 12. 2026**, v kalendáři zvolený příští servis **18. 12. 2026** a konec záruky **5. 1. 2028**.
+
+### Příslušenství v detailu stroje
+
+**Příslušenství** je uživatelská tabulka navázaná na konkrétní stroj. Při implementaci se konfiguruje podle zadání zákazníka, takže v jiném profilu mohou být odlišné sloupce, stavy i podmínky zobrazení polí. Ovládání vychází z [uživatelských tabulek](03_uzivatelske_tabulky_a_master_detail.md#5-práce-s-uživatelskou-tabulkou-na-kartě-firmy).
+
+1. Na kartě firmy otevřete **Stroje** a dvojklikem vyberte stroj. Na jeho hlavní kartě najděte tabulku **Příslušenství** a klikněte na zelené **+ Přidat řádek** u jejího nadpisu.
+2. V DEMO formulář nabízí **Stav**, **Název příslušenství**, **Výrobní číslo**, **Poznámku** a **Datum instalace**. Nový řádek měl stav **na stroji**. Po volbě **demontováno** se zobrazilo i **Datum demontáže**. Obě data lze kontrolovat ve sloupcích tabulky.
+3. Po **Uložit** ověřte příslušenství v mřížce podle výrobního čísla. Dvojklikem otevřete řádek, kde lze údaje zkontrolovat nebo upravit a znovu uložit.
+
+Ověřeno 10. 12. 2026 na stroji `DEMO-PL-20261210-01`. Řádek **DEMO – ochranná mřížka** s číslem `DEMO-PRISL-20261210-01` se po opětovném otevření zobrazil se stavem **demontováno**, datem instalace **9. 12. 2026** a datem demontáže **10. 12. 2026**.
 
 ### Dílčí událost v detailu nabídky
 
