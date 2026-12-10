@@ -111,3 +111,27 @@ Průzkum v dalším profilu zahrnoval otevření prázdných formulářů, karet
 - **Kontrakty STR** a **Kontrakty LTR** jsou oddělené tabulky na kartě firmy. Ověřené formuláře obsahují číslo kontraktu, číslo smlouvy a objednávky, období, dodací adresu, částku a údaje pro fakturaci. Souhrnné pohledy **Položky kontraktů STR** a **Položky kontraktů LTR** zobrazují firmu, stroj, smlouvu, období, nájemní dny a sazbu. **Položky fakturace STR** mají sloupec **Smlouva** a údaje o výdeji, množství a jednotkové ceně.
 - Na firmě jsou samostatně **Fakturace**, **Pohledávky** a **Slevy**. Formulář fakturace ukazuje odkaz na smlouvu i identifikátor POHODA. Tabulka pohledávek ukazuje číslo faktury, splatnost a zbývající částku. Uživatel má z domovské stránky navíc přehled **POHODA Komunikace** se stavem, přenosem, časy a sloupcem **Log**, a samostatný přehled **Slevy-import**. Přenos dokladů ani import slev nebyly součástí ověření.
 - V **Reportech** byly otevřeny servisní služby a oba reporty jednání. Mají volbu období a další výběrová pole. Nabídka tabulkového exportu byla viditelná.
+
+## Implementace s hlavními zakázkami, dopravou a půjčovnou
+
+V horní liště jsou samostatné vstupy **Fakturace**, **Doprava**, **Půjčovna**, **Zakázky**, **Obchod** a **Sklady**. Levé menu v jednotlivých agendách rozlišuje bloky, jejich souhrnné **Přehledy** a uložené **Pohledy**. Pod konkrétním záznamem se navíc zobrazí **Karty**, které zpřístupňují související evidenci.
+
+### Hlavní zakázka, zakázka a fakturace
+
+- V agendě **Zakázky** otevřete blok **Hlavní zakázky** a dvojklikem na název přejděte na detail. Formulář hlavní zakázky obsahuje **Identifikaci**, **Název**, **Zákazníka** a panel **Souhrn zakázky**. Tabulka **Zakázky** na hlavní kartě obsahuje podřízené zakázky. Dvojklikem na název v této tabulce lze otevřít detail konkrétní zakázky.
+- Na hlavní kartě konkrétní zakázky je pole **Nadřízená zakázka**, panel **Vyúčtování** a tabulky **Objednávky vydané** a **Objednávky OSVČ**. U vydané objednávky jsou například dodavatel, kontaktní osoba, předmět, forma úhrady, termín dodání a splatnost. Přehled objednávek OSVČ zobrazuje mimo jiné firmu, číslo a název zakázky, hodiny a datum vyúčtování.
+- V levém menu zakázky jsou samostatné karty **Přijaté objednávky**, **Faktury přijaté**, **Faktury vydané**, **Zálohové přijaté**, **Zálohové vydané**, **Rozpis OSVČ**, **Hlavní zakázky** a **Obchod**. Stejné typy dokladů, vydané objednávky a evidence OSVČ jsou dostupné v souhrnných přehledech pod skupinou **Zakázky**, a to ze vstupů **Zakázky** i **Fakturace**.
+- Na kartě organizace jsou rovněž přístupné karty **Zakázky**, **Zatřídění**, přijaté a vydané faktury a zálohy, vydané objednávky, objednávky OSVČ a rozpis OSVČ. Na hlavní kartě organizace je vidět také **Obchod**.
+
+### Doprava, půjčovna, obchod a sklady
+
+| Agenda | Ověřené formuláře a vazby v rozhraní |
+| --- | --- |
+| **Vozový park** | Karta vozidla obsahuje SPZ, interní číslo, správce, technické údaje, rozměry, STK a pojištění, dálniční známky a ceník pronájmu. Na hlavní kartě jsou tabulky **Pneumatiky** a **Povolenky**. Formulář povolenky obsahuje druh, platnost, trasu, cenu, měnu, dokument a pole **Úkol**. |
+| **Mechanizace** | Karta stroje má evidenční číslo, uvedení do provozu, plánovanou TK, revize, technické údaje a ceník pronájmu. Na hlavní kartě jsou **Pneumatiky** a **Příslušenství**. U pneumatik se eviduje druh, rozměr, stav v milimetrech, pořízení, vyřazení a dodavatel. Formulář příslušenství obsahuje stav, typ, hmotnost, datum vložení a návod. Vozový park i Mechanizace zpřístupňují kartu a souhrnný přehled **Nabídky na dopravu**. Přehled je dostupný i z domovské stránky a ukazuje odběratele, kontakt, typ stroje, místo a termín pronájmu, cenu a PDF nabídky. |
+| **Zápůjčky** | Karta zápůjčky spojuje zákazníka a kontaktní osobu s časy převzetí a vrácení, umístěním nářadí a půjčovným. **Zapůjčené nářadí** a **Příslušenství zápůjčky** jsou dvě tabulky na hlavní kartě a současně samostatné souhrnné přehledy ve skupině **Zápůjčky**. V tabulce příslušenství jsou například katalogové číslo, množství, jednotka a sloupce **Před** a **Po**. |
+| **Pronájmy** | Samostatný blok ve skupině **Půjčovna**. Karta obsahuje číslo pronájmu, výrobní číslo stroje, nájemce, kontaktní osobu, místo provozu, období, počet dnů, měnu, parametry nájmu a dokumenty. |
+| **Obchod** | Karta obchodu eviduje zákazníka, kontakt, projektového manažera, datum poptávky, plánované odevzdání a stav. Na hlavní kartě i v levém menu je **CN CENTRAL**. Formulář cenové nabídky má nabídkové číslo, stav, termíny, platnost, kurz, částky v EUR a Kč, odpovědnou osobu, hodiny a upozornění. **CN Central** je dostupný také z domovské stránky mezi reporty. |
+| **Sklady** | V **Katalogu** jsou katalogové číslo, název, množství skladem a jednotka. Dvojklik na název otevře kartu produktu. Prohlédnutá karta nářadí obsahovala také druh, typ, skupinu, nákupní cenu, marži, prodejní ceny, typ ceny a platnost. Katalogové číslo se zobrazuje i u příslušenství zápůjčky. Výběr položky z katalogu ani změna skladového množství při zápůjčce nebyly ověřeny. |
+
+Na domovské stránce jsem otevřel také **OSVČ - Souhrn** s uživatelem, obdobím, odpracovanou dobou a fakturací, **Kurzy** s datem a měnou a **Certifikáty** s uživatelem, typem certifikátu a datem. Ověření proběhlo prohlížením karet, přehledů a dostupných prázdných formulářů. Automatické převody mezi agendami, výpočty a změny stavů nebyly ověřeny.
