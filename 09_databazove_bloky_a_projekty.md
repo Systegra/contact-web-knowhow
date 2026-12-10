@@ -193,10 +193,13 @@ Ověřeno 10. 12. 2026 u firmy **Práce Liberec** na zakázce **26-0005**. Po pr
 
 ### Stroje a role firmy
 
-1. Na kartě firmy otevřete **Stroje** a klikněte na zelené **+ Přidat**. Firma se v DEMO předvyplnila jako **Místo provozu**.
-2. Vyplňte **Model**, **Výrobní číslo** a provozní údaje. Vlastníka stroje lze vybrat samostatně. Panel **Parametry stroje** v DEMO obsahuje **Značku**, **Rok výroby**, **Konec záruky**, **Příští servis**, **Interní zák.číslo** a **Typ servisní sml.** U dat zkontrolujte výslednou hodnotu po opuštění pole.
-3. Klikněte na **Uložit**. V testu byla stejná firma místem provozu i vlastníkem. Mřížka proto ukázala dva řádky se stejným výrobním číslem, jeden pro každou roli.
-4. Dvojklik na řádek otevře detail stroje. Šipka za položkou **Místo provozu** nebo **Vlastník stroje** vede na kartu příslušného subjektu.
+1. Na kartě firmy v levém panelu **Karty u organizace** vyberte **Stroje** a u nadpisu stiskněte zelené **+ Přidat**. V DEMO se předvyplnila otevřená firma jako **Místo provozu**, status **v provozu**, kategorie **náš stroj** a aktuální uživatel jako **Technik**. **Vlastník stroje** byl při otevření prázdný.
+2. Vyplňte **Model** a **Výrobní číslo**. Tři tečky u polí **Místo provozu** a **Vlastník stroje** otevřou výběr firem. Dvojklik potvrdí vybranou firmu. Křížek u vlastníka vymaže výběr. Tlačítko **+** u místa provozu otevřelo formulář nové firmy, který byl při zkoušce zavřen tlačítkem **Zrušit**.
+3. Přes **Výběr** nastavte **Status**, **kategorii** a **Technika**. V DEMO byly dostupné stavy **v provozu**, **mimo provoz** a **zrušeno** a kategorie **náš stroj** a **cizí stroj**. Vyplňte data **Uvedení do provozu** a **Poslední servis**. Ikona **Dnes** doplnila aktuální datum, tlačítko **Výběr** otevřelo kalendář s výběrem dne. Datum šlo zadat i ručně.
+4. V panelu **Parametry stroje** vyberte **Značku** kliknutím do pole s číselníkem. Tlačítko se třemi tečkami bylo v DEMO neaktivní. Doplňte **Rok výroby**, **Konec záruky**, **Příští servis**, **Interní zák.číslo** a **Typ servisní sml.** Pod panelem je **Poznámka** k celému stroji.
+5. Klikněte na **Uložit** a dohledávejte záznam podle výrobního čísla. Pokud je stejná firma místem provozu i vlastníkem, zobrazí se v jejím seznamu dva řádky s různými hodnotami ve sloupci **Role**. Dvojklik na kterýkoli z nich v testu otevřel detail stejného stroje. Šipka u **Místa provozu** v detailu vedla zpět na kartu firmy.
+
+Ověřeno 10. 12. 2026 u firmy **Práce Liberec** na stroji **DEMO – manipulační vozík** s výrobním číslem `DEMO-PL-20261210-01`. Po opětovném otevření zůstaly uložené obě role firmy, status **mimo provoz**, kategorie **cizí stroj**, identifikace, provozní údaje, všech šest parametrů a poznámka. V detailu byl ověřen poslední servis **10. 12. 2026**, v kalendáři zvolený příští servis **18. 12. 2026** a konec záruky **5. 1. 2028**.
 
 ### Dílčí událost v detailu nabídky
 
