@@ -50,3 +50,11 @@ V detailu uloženého e-mailu otevřete **Akce → Odeslat testovací email**, d
 Dne 10. 12. 2026 CONTACT Web v profilu DEMO zobrazil potvrzení o odeslání na jedinou zadanou adresu. Ve schránce Outlooku se zpráva při kontrole neobjevila ani v nevyžádané poště. Potvrzení v aplikaci tedy samo o sobě neověřuje doručení.
 
 Podle upřesnění uživatele není v DEMO nakonfigurovaný **MailSender.exe** se serverem SMTP. Toto omezení brání zneužití demoverze k rozesílání spamu. Uživatel potvrdil, že se mu HTML e-mail při jeho vlastní zkoušce zobrazil správně. Vzhled byl také samostatně ověřen místním otevřením souboru `.eml` v Outlooku pro macOS.
+
+## Trasování otevření a odhlášení z HTML
+
+V ručním editoru **Přidat odkaz na odhlášení newsletteru** vloží odkaz s nastaveným zobrazovaným textem. V ukázce **Ukázka 1** jsem ověřil i systémový obrázek pro trasování otevření o velikosti 1 × 1 px.
+
+Při přípravě externího HTML použijte prvky z daného profilu. Odhlašovací odkaz vede na `newsletter.contactweb.cz/unsubscribe`, obrázek pro trasování na `track.contactweb.cz/email`. Oba používají zástupné hodnoty `<!--MailSource.ID-->` a `<!--MailSource.TEMPLATE_ID-->` a identifikátor profilu. V atributu HTML se znaky `<` a `>` zapisují jako `&lt;` a `&gt;` a oddělovače parametrů jako `&amp;`, stejně jako ve zdroji ručního editoru.
+
+Oba prvky jsem vložil do patičky e-mailu **DEMO – Prosincový servisní přehled z HTML** a po uložení a novém načtení ověřil jejich zachování. V DEMO jsem ověřil import a uložení HTML. Vyhodnocení otevření a změna odběru při skutečné rozesílce se tímto testem neověřovaly. [Nový e-mail v manuálu](https://docs.contactweb.cz/marketing/nov-e-mail) · [Načítání obrázků u příjemce](https://docs.contactweb.cz/marketing/co-vidi-pijemce).
