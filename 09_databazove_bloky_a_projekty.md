@@ -175,10 +175,14 @@ Při založení Hotline vždy vyplňte **Kategorii** (`NOTE.PRIORITY`, parametr 
 
 ### Zakázky
 
-1. Na kartě firmy otevřete **Zakázky** a klikněte na zelené **+ Přidat**. V DEMO se předvyplnily **Číslo projektu**, **Zákazník**, počáteční status, datum začátku a zodpovědná osoba.
-2. Zadejte **Název**, podle potřeby datum konce, kontaktní osobu a údaje v panelu **Umístění**. Výběr kontaktní osoby otevřete tlačítkem na konci řádku. Dialog nabízí kontakty zákazníka.
-3. V panelu **Rozpočet** se v testovaném formuláři daly zadat **Smluvní cena projektu**, **Sazba práce** a **Ostatní náklady**. **Suma subdodávek**, **Hodiny práce z výkazů**, **Suma práce** a **Hrubý zisk** byly jen pro čtení.
-4. Po **Uložit** ověřte novou zakázku podle jejího čísla, názvu a zákazníka v seznamu na kartě firmy.
+1. Na kartě firmy v levém panelu **Karty u organizace** klikněte na název **Zakázky**. Zelené **+ Přidat** u nadpisu zakázek otevře formulář nového záznamu. V DEMO se předvyplnily **Číslo projektu**, **Zákazník**, status **příprava**, datum začátku a zodpovědná osoba. **Číslo projektu** a **Název** jsou označené jako povinné. Obnovovací šipka vedle čísla při zkoušce znovu nabídla stejné číslo.
+2. Vyplňte **Název**. Nabídka **Výběr** u polí **Status** a **Zodpovědná osoba** zobrazí dostupné hodnoty. U data tlačítko **Dnes** doplní aktuální datum, tlačítko **Výběr** otevře kalendář a datum lze zadat i ručně. Po opuštění pole zkontrolujte zobrazenou hodnotu.
+3. Tři tečky (**Vybrat**) u zákazníka otevřou výběr firem. U kontaktní osoby otevřou dialog s kontakty zákazníka v části **Odkazy na osoby**. V obou dialozích dvojklik vybere řádek. Křížek u kontaktní osoby vymaže výběr. Tlačítka **+** u zákazníka a kontaktní osoby otevřela formulář nové firmy, respektive nové osoby. Oba vložené formuláře byly při zkoušce zavřeny přes **Zrušit**.
+4. V **Umístění** jsou pole **Ulice**, **Město**, **PSČ** a **Poznámka k umístění**. V **Rozpočtu** lze zadat **Smluvní cenu projektu**, **Sazbu práce** a **Ostatní náklady**. **Suma subdodávek**, **Hodiny práce z výkazů**, **Suma práce** a **Hrubý zisk** byly v testu jen pro čtení. Dole ve formuláři je **Poznámka** k celé zakázce.
+5. Klikněte na **Uložit** a v mřížce na kartě firmy najděte zakázku podle čísla. Dvojklik na řádek otevře samostatnou kartu zakázky. Šipka u položky **Zákazník** v detailu otevře kartu firmy, odkud lze zakázku znovu najít a otevřít.
+6. V otevřené zakázce ověřte **Detail**, **Umístění**, **Rozpočet** i **Poznámku**. Pokud některý údaj po založení chybí, otevřete odpovídající panel jeho tužkou a uložte změnu v samostatném formuláři. Čísla u názvů **Umístění** a **Rozpočet** ukazují, kolik polí je vyplněných.
+
+Ověřeno 10. 12. 2026 u firmy **Práce Liberec** na zakázce **26-0005**. Po prvním uložení se v otevřené zakázce zobrazil status **realizace**, datum konce **18. 12. 2026**, vybraná kontaktní osoba a zadané částky. Umístění a poznámka se při první kontrole nezobrazily. Po uložení přes samostatné tužky a opětovném otevření ze seznamu byla ověřena všechna čtyři pole umístění i text poznámky. V rozpočtu zůstala smluvní cena **24 800 Kč**, sazba práce **850 Kč** a ostatní náklady **1 250 Kč**.
 
 ### Nabídky
 
