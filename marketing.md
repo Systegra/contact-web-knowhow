@@ -34,3 +34,11 @@ Postupy ověřené 10. 12. 2026 v profilu **DEMO Obchod**. Na úvodní stránce 
 - Stránka **Automatické šablony** zobrazuje dva oddělené přehledy. **Přidat → Automatická šablona** otevře formulář s povinným názvem a předmětem a volbami **Editor** a **Soubor**. Zkušební šablonu jsem uložil z editoru. Po dvojkliku byly v detailu vidět parametry a uložený text. **Opravit → Automatická šablona** otevřelo formulář, ve kterém se zobrazilo také pole **Kopie**.
 - **Přidat → Hromadná šablona** v testu otevřelo formulář s názvem, předmětem a výběrem souboru. Zkušební soubor HTML se zobrazil před uložením i po opětovném otevření šablony.
 - V agendě **Emaily → Přidat → Z hromadné šablony** vyberte položku z nabídky hromadných šablon. Po převzetí byly v novém e-mailu vyplněny předmět a tělo. Formulář vyžadoval doplnění názvu, adresy a jména odesílatele a času **Odesílat od**. Rozpracovaný e-mail jsem zavřel bez uložení.
+
+## Nový e-mail z vlastního HTML souboru
+
+1. Připravte samostatný soubor `.html` v UTF-8 s úplným dokumentem od deklarace `<!doctype html>` přes sekci `head` po `body`. Pro kompatibilitu s klasickým Outlookem pro Windows použijte jednosloupcové tabulkové rozvržení, klíčové styly přímo v prvcích a odsazení buněk `td`. Ukázka má maximální šířku 600 px a pro Outlook používá podmíněnou tabulku s pevnou šířkou. [Doporučení Microsoftu k vykreslování e-mailů](https://learn.microsoft.com/en-us/dynamics365/customer-insights/journeys/email-troubleshoot-rendering).
+2. V **Marketing → Emaily** zvolte **Přidat → Email**, ve formuláři přepněte na **Soubor** a klikněte na **Vyberte soubor**. Po načtení zkontrolujte náhled. Vyplňte parametry e-mailu a klikněte na **Uložit**.
+3. Dvojklikem otevřete nový záznam ze seznamu a zkontrolujte panel **Tělo**. V DEMO zůstalo po uložení zachované české kódování, tabulkové rozvržení, vložené styly i podmínky MSO.
+
+Ověřeno na záznamu **DEMO – Prosincový servisní přehled z HTML**. Stejné HTML jsem vizuálně zkontroloval také v Outlooku pro macOS otevřením místního souboru `.eml`. Záznam v CONTACT Web zůstal **Neodeslaná**. Vykreslení v klasickém Outlooku pro Windows nebylo ověřeno.
