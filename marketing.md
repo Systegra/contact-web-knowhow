@@ -21,7 +21,7 @@ Postupy ověřené 10. 12. 2026 v profilu **DEMO Obchod**. Na úvodní stránce 
 - V detailu e-mailu otevřete **Příjemci → Přidat → Příjemci z emailového seznamu**. Zaškrtněte požadovaný seznam a uložte výběr. Adresa ze zkušebního seznamu se zobrazila v mřížce příjemců.
 - **Přidat → Příjemce** otevírá výběr jednotlivé osoby. **Přidat → Příjemci z výběru** otevřelo strom výběrů uživatele a veřejných výběrů. Tyto dva dialogy jsem otevřel a zavřel bez změny příjemců.
 - Filtr pod sloupcem **E-mail** zúží mřížku podle zadaného textu. Ve sloupci **Odesláno** se eviduje výsledek rozesílky. Zkušební e-mail po ověření zůstal ve stavu **Neodeslaná**.
-- Nabídka **Akce** obsahuje **Odeslat testovací email** a **Odeslat šablonu**. Obě volby byly ověřeny v nabídce, samotné odeslání jsem nespustil.
+- Nabídka **Akce** obsahuje **Odeslat testovací email** a **Odeslat šablonu**. Testovací volba otevře dialog s povinným polem **Komu**, do kterého pro jednotlivý test zadejte jedinou adresu. Ověření doručení a omezení profilu DEMO popisuje [Testovací odeslání HTML e-mailu](#testovací-odeslání-html-e-mailu).
 
 ## Galerie
 
@@ -42,3 +42,11 @@ Postupy ověřené 10. 12. 2026 v profilu **DEMO Obchod**. Na úvodní stránce 
 3. Dvojklikem otevřete nový záznam ze seznamu a zkontrolujte panel **Tělo**. V DEMO zůstalo po uložení zachované české kódování, tabulkové rozvržení, vložené styly i podmínky MSO.
 
 Ověřeno na záznamu **DEMO – Prosincový servisní přehled z HTML**. Stejné HTML jsem vizuálně zkontroloval také v Outlooku pro macOS otevřením místního souboru `.eml`. Záznam v CONTACT Web zůstal **Neodeslaná**. Vykreslení v klasickém Outlooku pro Windows nebylo ověřeno.
+
+## Testovací odeslání HTML e-mailu
+
+V detailu uloženého e-mailu otevřete **Akce → Odeslat testovací email**, do pole **Komu** zadejte testovací adresu a klikněte na **Odeslat**.
+
+Dne 10. 12. 2026 CONTACT Web v profilu DEMO zobrazil potvrzení o odeslání na jedinou zadanou adresu. Ve schránce Outlooku se zpráva při kontrole neobjevila ani v nevyžádané poště. Potvrzení v aplikaci tedy samo o sobě neověřuje doručení.
+
+Podle upřesnění uživatele není v DEMO nakonfigurovaný **MailSender.exe** se serverem SMTP. Toto omezení brání zneužití demoverze k rozesílání spamu. Uživatel potvrdil, že se mu HTML e-mail při jeho vlastní zkoušce zobrazil správně. Vzhled byl také samostatně ověřen místním otevřením souboru `.eml` v Outlooku pro macOS.
