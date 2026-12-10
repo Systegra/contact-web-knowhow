@@ -48,3 +48,36 @@ Tyto agendy jsou dostupné v levé navigaci domovské stránky v části **Agend
 Je-li pro roli dostupné **Nastavení profilu**, levé menu zpřístupňuje obecné nastavení, nastavení firem a osob, uživatelských agend a jednotlivých bloků. V nastavení bloků byl vidět panel **Kategorie**. **Nastavení uživatelů → Skupiny uživatelů** otevřelo přehled skupin.
 
 U uvedených formulářů jsem ověřil otevření a rozložení. Výsledky akcí, scénáře jiných rolí, podmíněné varianty a nové formuláře v přehledech, ve kterých se vstup k formuláři nezobrazil, ověřené nejsou. Dříve popsané běžné operace s firmami, osobami, Diářem a Marketingem zde nejsou opakovány.
+
+## Implementace s produkty, licencemi a objednávkami
+
+V dalším profilu jsem ověřil odlišné formuláře a jejich vazby pouze prohlížením. Přehledy a formuláře byly otevřeny bez zadávání hodnot, výběru položek, uložení a spuštění zpracovacích akcí.
+
+### Obchodní případy a produkty
+
+- **Obchodní případy** jsou v tomto profilu samostatný databázový blok v horní navigaci. Stejná agenda je dostupná i na kartě organizace. Prázdný formulář obsahuje identifikaci, zákazníka, název, vlastníka, status a stav, termíny a odkaz na zakázkový list. Fáze jsou v samostatných panelech od zjištění potřeb a prezentace přes zápůjčku a nabídku až po objednávku, smlouvu, fakturaci a ztrátu případu. V ověřených panelech byly například kontakty k prezentaci, hodnota nabídky, následná kontrola doručení nabídky a číslo faktury.
+- V detailu případu jsou dostupné karty **Produkty a služby**, **Objednávky**, **Dodací listy**, **Aktivity**, **Úkoly** a **Dokumenty**. Hlavní karta zobrazila také panely souvisejících produktů, objednávek a událostí. Ve výběru produktů se zobrazily části **Produkty z ceníku** a **Produkt mimo ceník**.
+- **Produkty a služby** lze otevřít i jako vlastní blok. Formulář má název, zákazníka, status, termíny, vlastníka a pole **Další krok**. V jeho navigaci byl dostupný také plán prodeje. Běžný katalog produktů v agendě **Sklady** má vlastní vstup.
+- V mřížce **Objednávky** na kartě firmy je sloupec **Obchodní případ**. Mřížka dále zobrazuje kontaktní osobu, termíny objednávky a dodání, platební údaje a související dokumenty včetně nabídky a dodacího listu. Založení ani vznik dodacího listu jsem neověřoval.
+
+### Licence, podpora a postprocesory
+
+| Karta u organizace | Ověřené údaje a vazby |
+| --- | --- |
+| **Licence** | Skupina, produkt, počet, typ licence, licenční číslo, konec AUC a uživatel licence. Nový formulář nabízí varianty licence v záhlaví. |
+| **Support** | Pole **Licence** i **Produkt** mají vlastní výběr. Formulář dále obsahuje kontakt, typ a téma podpory, popis zadání a řešení a souhrn s číslem hlášení a dobou řešení. |
+| **Postprocesory** | Formulář obsahuje údaje o AUC, řídicím systému, CNC stroji a CAM systému, informace k postprocesoru, termíny, kontakt a protokol. |
+
+### Promo a kontakty kampaní
+
+V bloku **Promo** je na kartě kampaně tabulka **Kampaně kontakty**. Formulář řádku má pole **Firma**, **Kontaktní osoba**, **Obchodní případ**, datum vložení do kampaně a výsledek. Pole **Obchodní případ** má tlačítko pro výběr. Karta **Kampaně kontakty** je dostupná také na organizaci.
+
+### Objednávky SketchUp na domovské stránce a u osoby
+
+Domovská stránka zobrazuje poslední objednávky a odkaz **Objednávky SketchUp** otevře samostatnou mřížku. Formulář nové objednávky má povinný **Subjekt**, identifikaci objednávky, měnu, částku, stav, termíny licence a oddělené části pro dodací a fakturační adresu. Šipka ve sloupci **Osoba** otevře kartu příslušné osoby. Na ní je samostatná karta **Objednávky SketchUp**. Karta **Bloky** u osoby zobrazuje také typ a roli souvisejícího záznamu.
+
+### Uživatelské tabulky a reporty
+
+- Formulář **Požadavky** v levé skupině **Agendy uživatele** obsahuje uživatele, stav, číslo požadavku, datum zadání, předmět, popis a příznak důležitosti.
+- Formulář **Kurzy** obsahuje uživatele, datum, měnu, kurz a druh. Vliv kurzů na objednávky nebo fakturaci nebyl při prohlížení ověřen.
+- Ve skupině **Reporty** byly dostupné **Obchodní případy** a **Prezentace**. Přehled prezentací zobrazuje volbu období a mřížku s uživatelem, obdobím a počtem prezentací.
