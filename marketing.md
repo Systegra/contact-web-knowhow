@@ -1,6 +1,6 @@
 # Marketing v CONTACT Web
 
-Postupy ověřené 10. 12. 2026 v profilu **DEMO Obchod**. Na úvodní stránce **Marketing** jsou odkazy na **Emailové seznamy** a **Emaily** a přehledy naposledy navštívených seznamů a šablon. Levé menu dále obsahuje **Galerii** a **Automatické šablony**.
+Základní postupy byly ověřeny 10. 12. 2026 v profilu **DEMO Obchod**. Úprava newsletteru a testovací doručení do Outlooku byly ověřeny 11. 12. 2026 v provozním profilu. Na úvodní stránce **Marketing** jsou odkazy na **Emailové seznamy** a **Emaily** a přehledy naposledy navštívených seznamů a šablon. Levé menu dále obsahuje **Galerii** a **Automatické šablony**.
 
 ## Emailové seznamy
 
@@ -43,6 +43,14 @@ Postupy ověřené 10. 12. 2026 v profilu **DEMO Obchod**. Na úvodní stránce 
 
 Ověřeno na záznamu **DEMO – Prosincový servisní přehled z HTML**. Stejné HTML jsem vizuálně zkontroloval také v Outlooku pro macOS otevřením místního souboru `.eml`. Záznam v CONTACT Web zůstal **Neodeslaná**. Vykreslení v klasickém Outlooku pro Windows nebylo ověřeno.
 
+## Úprava existujícího newsletteru z HTML
+
+Pro založení samostatného newsletteru podle staršího e-mailu otevřete přehled **Marketing → Emaily** a na řádku předlohy zvolte **Kopírovat**. Kopie předvyplní předmět a tělo. Pro změnu již uloženého konceptu otevřete jeho detail a zvolte **Opravit → Email**. V režimu **Soubor** použijte **Vyberte soubor**, načtěte aktualizované HTML v UTF-8 a uložte. V úzkém okně se k akcím dostanete přes tlačítko se třemi tečkami vlevo nahoře, které otevře postranní panel.
+
+Po novém načtení detailu ověřte v panelu **Tělo**, že se HTML vykresluje, tlačítko má správnou cílovou adresu a patička obsahuje odhlášení i obrázek pro trasování. Pokud má tlačítko samostatnou variantu VML pro Outlook, upravte adresu a text v HTML odkazu i ve variantě VML.
+
+Při jednom založení šablony přes API se v náhledu zobrazily řetězce jako `?003C` místo vykresleného HTML, i když server vrátil ID záznamu. Nahrání původního souboru v režimu **Soubor** do stejného záznamu problém odstranilo. Uložení ověřte otevřením náhledu.
+
 ## Testovací odeslání HTML e-mailu
 
 V detailu uloženého e-mailu otevřete **Akce → Odeslat testovací email**, do pole **Komu** zadejte testovací adresu a klikněte na **Odeslat**.
@@ -51,10 +59,18 @@ Dne 10. 12. 2026 CONTACT Web v profilu DEMO zobrazil potvrzení o odeslání na 
 
 Podle upřesnění uživatele není v DEMO nakonfigurovaný **MailSender.exe** se serverem SMTP. Toto omezení brání zneužití demoverze k rozesílání spamu. Uživatel potvrdil, že se mu HTML e-mail při jeho vlastní zkoušce zobrazil správně. Vzhled byl také samostatně ověřen místním otevřením souboru `.eml` v Outlooku pro macOS.
 
+Dne 11. 12. 2026 jsem v provozním profilu ověřil test na jedinou adresu. Po potvrzení v CONTACT Web se zásilka objevila ve frontě e-mailů. Záznam ve frontě pak získal čas odeslání a doručená zpráva se objevila v Outlooku. Zákaznická šablona po tomto testu zůstala ve stavu **Neodeslaná**. Pro ověření doručení vyhledejte zprávu podle předmětu v cílové schránce.
+
 ## Trasování otevření a odhlášení z HTML
 
 V ručním editoru **Přidat odkaz na odhlášení newsletteru** vloží odkaz s nastaveným zobrazovaným textem. V ukázce **Ukázka 1** jsem ověřil i systémový obrázek pro trasování otevření o velikosti 1 × 1 px.
 
 Při přípravě externího HTML použijte prvky z daného profilu. Odhlašovací odkaz vede na `newsletter.contactweb.cz/unsubscribe`, obrázek pro trasování na `track.contactweb.cz/email`. Oba používají zástupné hodnoty `<!--MailSource.ID-->` a `<!--MailSource.TEMPLATE_ID-->` a identifikátor profilu. V atributu HTML se znaky `<` a `>` zapisují jako `&lt;` a `&gt;` a oddělovače parametrů jako `&amp;`, stejně jako ve zdroji ručního editoru.
 
+Při importu v provozním profilu jsem ověřil rozdílné názvy parametrů identifikátoru profilu. Odhlašovací odkaz z editoru obsahoval `uid`, `campaignid`, `campaignName` a `firmId`. Obrázek pro trasování obsahoval `uid`, `campaignid` a `firmid`. U odhlašovacího odkazu použijte hodnotu `campaignName` odpovídající předmětu nové šablony a při vložení do URL ji zakódujte. Po uložení a novém načtení jsem v náhledu ověřil přítomnost obou prvků.
+
 Oba prvky jsem vložil do patičky e-mailu **DEMO – Prosincový servisní přehled z HTML** a po uložení a novém načtení ověřil jejich zachování. V DEMO jsem ověřil import a uložení HTML. Vyhodnocení otevření a změna odběru při skutečné rozesílce se tímto testem neověřovaly. [Nový e-mail v manuálu](https://docs.contactweb.cz/marketing/nov-e-mail) · [Načítání obrázků u příjemce](https://docs.contactweb.cz/marketing/co-vidi-pijemce).
+
+## Oznámení o pluginu pro ChatGPT
+
+Volba **Viditelné v adresáři pracovního prostoru** zpřístupňuje plugin oprávněným členům daného pracovního prostoru v ChatGPT. Pro zákazníky mimo pracovní prostor se veřejný plugin publikuje samostatně po schválení OpenAI. Před oznámením dostupnosti ověřte instalaci z účtu mimo vlastní pracovní prostor. [Sdílení pluginů v ChatGPT](https://help.openai.com/en/articles/20001256-plugins-in-chatgpt) · [Veřejné publikování pluginu](https://developers.openai.com/plugins/deploy/submission).
