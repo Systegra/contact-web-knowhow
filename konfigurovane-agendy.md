@@ -47,6 +47,15 @@ Tyto agendy jsou dostupné v levé navigaci domovské stránky v části **Agend
 
 Při společné práci na projektu v interním CRM založte po dokončení práce záznam **1-Denní výkaz** u správného projektu s kategorií **1-zakázka**. Použijte skutečné datum, začátek a konec práce a krátký popis. Pokud čas nelze spolehlivě zjistit, vyžádejte si jej před uložením. **Hotline** je samostatný typ záznamu pro provedenou podporu po telefonickém nebo písemném požadavku.
 
+### Součty hodin a dní v pracovních výkazech
+
+1. Na domovské stránce otevřete **Agendy uživatele → Pracovní výkazy**. Nahoře vyberte měsíc a rok. Je-li aktivní filtr skupiny nebo uživatele, zkontrolujte, že zahrnuje hledaný výkaz.
+2. Dvojklikem na jméno otevřete existující výkaz. Ve formuláři ověřte **Uživatele** a **Období** a přejděte na záložku **1-Denní výkaz**. Počkejte na načtení položek a zkontrolujte, že máte k dispozici celý seznam za vybrané období.
+3. Pro součet hodin sečtěte hodnoty ve sloupci **Doba** u záznamů vykázané práce. Zachovejte desetinná místa. Pro součet dní spočítejte jedinečná data ve sloupci **Den**. Pokud má jedno datum více pracovních záznamů, sečtěte jejich hodiny a datum započítejte jednou. V ověřených případech byly pracovními kategoriemi **1-zakázka** a **2-konzultace**.
+4. Výsledky zapište do polí **Odpracované hodiny** a **Odpracované dny** a klikněte na **Uložit**. V přehledu ověřte jméno, období a obě uložené hodnoty. Stejný postup opakujte pro každého uživatele a měsíc.
+
+Tlačítko **Načíst** při ověřené zkoušce hodnoty do těchto dvou polí nedoplnilo. Výpočet z denních záznamů a ruční uložení byly ověřeny na dvou uživatelích za tři měsíce.
+
 ## Přehledy, reporty a Sklady
 
 - V **Přehledech** byly dostupné **Obchodní případy**, **Provozní služby** a **Faktury DUEL**. Přehledy zobrazují mřížky napříč firmami. U **Provozních služeb** byly ověřeny sloupce **Firma**, **Období**, **Typ**, **Zahájení**, **Cena** a **Cena za období**. Formulář a rozpis služeb byly ověřeny na kartě firmy.
