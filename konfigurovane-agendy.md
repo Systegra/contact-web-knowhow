@@ -37,6 +37,16 @@ Tyto agendy jsou dostupné v levé navigaci domovské stránky v části **Agend
 | **Kniha jízd** | Formulář s uživatelem, povinným obdobím, vozidlem a souhrny kilometrů a tankování. V části **Jízdy** jsou ovladače pro nový řádek a práci s tabulkovým souborem. |
 | **Náklady** | Formulář s uživatelem, typem, datem, poznámkou, částkou a polem **Doklad**. |
 
+### Založení denního výkazu z karty projektu
+
+1. Otevřete **Projekty** a dvojklikem na název přejděte na **Hlavní kartu** příslušného projektu.
+2. V modré liště tabulky **1-Denní výkaz** klikněte na zelené tlačítko **Přidat řádek**. Zkontrolujte předvyplněného uživatele a pole **Zakázka**. Při založení z karty se do zakázky přenese otevřený projekt.
+3. Pro práci na projektu vyberte **1-zakázka** pomocí tlačítka v horní části formuláře. Ověřte, že se hodnota zobrazuje v poli **Kategorie**.
+4. Zadejte **Den**, **Začátek** a **Konec**. Po opuštění časových polí se dopočítá **Doba**. Popis práce vyplňte do **Poznámky** po výběru kategorie a před uložením zkontrolujte, že zůstal ve formuláři.
+5. Klikněte na **Uložit** a ověřte nový řádek přímo v projektové tabulce. Zkouška potvrdila, že lze uložit i druhý řádek se stejnou kategorií, datem a časy. Před běžným vykázáním proto zkontrolujte, zda stejná práce už není vykázaná.
+
+Při společné práci na projektu v interním CRM založte po dokončení práce záznam **1-Denní výkaz** u správného projektu s kategorií **1-zakázka**. Použijte skutečné datum, začátek a konec práce a krátký popis. Pokud čas nelze spolehlivě zjistit, vyžádejte si jej před uložením. **Hotline** je samostatný typ záznamu pro provedenou podporu po telefonickém nebo písemném požadavku.
+
 ## Přehledy, reporty a Sklady
 
 - V **Přehledech** byly dostupné **Obchodní případy**, **Provozní služby** a **Faktury DUEL**. Přehledy zobrazují mřížky napříč firmami. U **Provozních služeb** byly ověřeny sloupce **Firma**, **Období**, **Typ**, **Zahájení**, **Cena** a **Cena za období**. Formulář a rozpis služeb byly ověřeny na kartě firmy.
@@ -47,7 +57,7 @@ Tyto agendy jsou dostupné v levé navigaci domovské stránky v části **Agend
 
 Je-li pro roli dostupné **Nastavení profilu**, levé menu zpřístupňuje obecné nastavení, nastavení firem a osob, uživatelských agend a jednotlivých bloků. V nastavení bloků byl vidět panel **Kategorie**. **Nastavení uživatelů → Skupiny uživatelů** otevřelo přehled skupin.
 
-U uvedených formulářů jsem ověřil otevření a rozložení. Výsledky akcí, scénáře jiných rolí, podmíněné varianty a nové formuláře v přehledech, ve kterých se vstup k formuláři nezobrazil, ověřené nejsou. Dříve popsané běžné operace s firmami, osobami, Diářem a Marketingem zde nejsou opakovány.
+U uvedených formulářů jsem ověřil otevření a rozložení. U denního výkazu z karty projektu jsem ověřil také uložení a zobrazení nového řádku. Scénáře jiných rolí, podmíněné varianty a nové formuláře v přehledech bez vstupu k formuláři zůstávají neověřené. Dříve popsané běžné operace s firmami, osobami, Diářem a Marketingem zde nejsou opakovány.
 
 ## Implementace s produkty, licencemi a objednávkami
 
