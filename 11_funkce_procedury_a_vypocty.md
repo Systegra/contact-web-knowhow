@@ -42,6 +42,14 @@ Ve značkách `ADD_CPCM_CM` a `TABDATA_CPCM_CM` je `CPCM` číslo profilu dodatk
 
 SQL ukázka `Fce_Firma_Mesto` deklaruje `NOTE_CX1`, zatímco v seznamu parametrů projektu pro `AfterPost` je uvedeno `NOTE_C1`. Přesná dostupnost obou značek v jednotlivých kontextech zbývá ověřit. Zápis `FIRM_REGIOn` je převzatý z dodaného seznamu. Samostatná ukázka `Fce_SYST_projDur` deklaruje `LINK_CPCN` a `LINK_CN` pro identifikaci projektu.
 
+## Výchozí hodnota podle navázaného projektu
+
+U řádku uživatelské tabulky s `TABROW.ID = 7` určuje vlastníka dvojice `CPCX = 0` a `CX = USERSET.USERCOLOR`. Pro výpočet výchozí hodnoty podle pole **Subjekt** použijte druhou vazbu řádku. Typ cílového záznamu určuje `ID1`, jeho klíč tvoří `CPCX1` a `CX1`. Podrobnosti popisuje [kapitola 3](03_uzivatelske_tabulky_a_master_detail.md).
+
+Pokud Subjekt odkazuje na projekt (`ID1 = 4`), odpovídá `CPCX1` poli `NOTE.CPCN` a `CX1` poli `NOTE.CN`. Při založení řádku může funkce podle obou částí klíče načíst kategorii projektu z `NOTE.PRIORITY` a pomocí `CASE` ji převést na výchozí hodnotu pole. Význam čísel kategorií závisí na konfiguraci dané agendy.
+
+Pro tento způsob předvyplnění je doložena deklarace `(SUBJEKT1 varchar(100), CPCX1 int, CX1 int)`. K vyhledání projektu stačí oba číselné parametry. V této deklaraci mají názvy `CPCX1` a `CX1` bez předpony `TABLE_`.
+
 ## Výpočty více polí na jednom řádku
 
 V `TABDEF.BASE_SET` přiřaďte každému výslednému poli vlastní funkci přes `[STORED_FUNCTION]` a klíč `Name`. Pro vzájemně související výsledky používejte stejné vstupní parametry a shodné zaokrouhlování mezivýsledků. Funkce pak mohou běžet v libovolném pořadí. V ověřené konfiguraci byl původní výraz odstraněn a v sekci `[EXTENDED]` bylo nastaveno `AutoCalc=0`.
