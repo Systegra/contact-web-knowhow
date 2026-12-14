@@ -2,6 +2,17 @@
 
 Znalostní databáze popisuje konfiguraci výchozích hodnot, výpočtů polí, událostí `AfterPost` a akcí nad záznamy. Vychází z popisu a ukázek SQL dodaných pro Databox CONTACT Web.
 
+## Pravidla pro doplňování kapitoly
+
+Z dalších vláken do této kapitoly doplňujeme pouze obecná pravidla pro tvorbu databázových funkcí a procedur a jejich konfiguraci v INI. Zapisujeme zejména:
+
+- kdy se funkce nebo procedura spouští a která nastavení její spuštění řídí
+- které parametry ServerIS v daném kontextu předává, jak se jmenují a jaké mají datové typy
+- jak funkce vrací výsledek nebo zapisuje změny do databáze
+- které klíče, hodnoty a oddělovače patří do příslušných sekcí INI
+
+Konkrétní případy, kompletní SQL a konfigurace jednotlivých agend řešíme v samostatných vláknech. Pokud krátká ukázka pomáhá vysvětlit obecné pravidlo, uvádíme jen část potřebnou k jeho pochopení.
+
 ## Konfigurace v BASE_SET
 
 Standardní dodatky (`ADDSET`) a tabulkové dodatky (`TABSET` / `TABDEF`) používají stejný princip. Pole `BASE_SET` obsahuje text ve formátu INI. V sekci `[STORED_FUNCTION]` určuje klíč `Name` funkci nebo proceduru.
