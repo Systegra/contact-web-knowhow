@@ -1,0 +1,72 @@
+# Funkce, procedury a výpočty v Databox CONTACT Web
+
+Znalostní databáze popisuje konfiguraci výchozích hodnot, výpočtů polí, událostí `AfterPost` a akcí nad záznamy. Vychází z popisu a ukázek SQL dodaných pro Databox CONTACT Web.
+
+## Konfigurace v BASE_SET
+
+Standardní dodatky (`ADDSET`) a tabulkové dodatky (`TABSET` / `TABDEF`) používají stejný princip. Pole `BASE_SET` obsahuje text ve formátu INI. V sekci `[STORED_FUNCTION]` určuje klíč `Name` funkci nebo proceduru.
+
+```ini
+[STORED_FUNCTION]
+Name=Fce_SYST_MesickyVykaz_Soucet
+```
+
+V příkladech se používá také `Name=IPC_odpracovaneDny`. V obecném popisu je uveden tvar `Name=nexusdb@nazevProcedury`. Podmínky použití prefixu `nexusdb@` zbývá ověřit.
+
+Funkce se volají například pro výpočet výchozí hodnoty nebo při události `AfterPost`. Z ukázek známe konkrétní okamžik volání u `Fce_SYST_projDur`, která se spouští po uložení projektu. U databázových bloků lze webovou funkci po uložení nastavit klíčem `WEB_AfterPost` v sekci `[BASE]`. Viz [nastavení databázových bloků a projektů](09_databazove_bloky_a_projekty.md). Pravidla přiřazení návratových hodnot jednotlivým polím zbývá doplnit.
+
+## Jak ServerIS doplňuje parametry
+
+Při deklaraci parametrů funkce se používají značky polí z Databox CONTACT Web. ServerIS podle nich předává hodnoty při volání funkce. Název parametru a datový typ musí odpovídat údajům, které funkce potřebuje.
+
+| Oblast | Značky |
+|---|---|
+| Firmy (`FIRM`) | `FIRM_CPCF`, `FIRM_CF`, `FIRM_FIRMA`, `FIRM_PFORMA`, `FIRM_ULICE`, `FIRM_ULICE2`, `FIRM_MISTO`, `FIRM_PSC`, `FIRM_REGIOn`, `FIRM_STAT`, `FIRM_CS`, `FIRM_ICO`, `FIRM_SKUPINA`, `FIRM_X`, `FIRM_Y` |
+| Projekty (`NOTE`) | `NOTE_IDENT`, `NOTE_NAZEV`, `NOTE_SUBJECT1` |
+| Projekty při `AfterPost` | `NOTE_CPCN`, `NOTE_CN`, `NOTE_IDENT`, `NOTE_NAZEV`, `NOTE_ICONTYPE`, `NOTE_PRIORITY`, `NOTE_MEMOOWNER`, `NOTE_NOTES_OWNER`, `NOTE_ID1`, `NOTE_CPCX1`, `NOTE_C1` |
+| Standardní dodatky | `ADD_CPCM_CM` |
+| Tabulkové dodatky | `TABDATA_CPCM_CM`, `NUMBER1`, `NUMBER2`, `TEXT1`, `TEXT2`, `DATE1`, `DATE2`, `LOGGEDUSER_DOMNAME varchar(100)`, `TABLE_CPCR int`, `TABLE_CR int`, `TABLE_CPCX int`, `TABLE_CX int`, `TABLE_ID1 int`, `TABLE_CPCX1 int`, `TABLE_CX1 int` |
+
+Ve značkách `ADD_CPCM_CM` a `TABDATA_CPCM_CM` je `CPCM` číslo profilu dodatku a `CM` číslo dodatku v tomto profilu. Například `TABDATA_10_187` označuje dodatek `187` v profilu `10`.
+
+SQL ukázka `Fce_Firma_Mesto` deklaruje `NOTE_CX1`, zatímco v seznamu parametrů projektu pro `AfterPost` je uvedeno `NOTE_C1`. Přesná dostupnost obou značek v jednotlivých kontextech zbývá ověřit. Zápis `FIRM_REGIOn` je převzatý z dodaného seznamu. Samostatná ukázka `Fce_SYST_projDur` deklaruje `LINK_CPCN` a `LINK_CN` pro identifikaci projektu.
+
+## Součty a maxima z podtabulky
+
+Pro výpočet hlavičkové hodnoty z řádků podtabulky jsou k dispozici funkce `SUM` a `MAX`. `SUM` sečte hodnoty a `MAX` z nich vybere nejvyšší.
+
+```ini
+[STORED_FUNCTION]
+Sum=1.96.20/TABDATA_96_242/
+```
+
+| Část zápisu | Význam |
+|---|---|
+| `1` | `TABROW.ID` pro tabulku u firmy |
+| `96.20` | Dvojice `CPCT.CT` z `TABSET`, která určuje podtabulku |
+| `TABDATA_96_242` | Sčítaný tabulkový dodatek `242` v profilu `96` |
+
+Ukázka zachovává koncové lomítko. Konkrétní konfigurační zápis pro `MAX` zatím nebyl doložen.
+
+## SQL příklady
+
+| Příklad | Vstupy a chování |
+|---|---|
+| [Měsíční výkaz hodin](priklady/procedury/Fce_SYST_MesickyVykaz_Soucet.sql) | `NUMBER1` je první den, `TABDATA_10_187` až `TABDATA_10_216` reprezentují dny 2–31. Funkce sčítá všech 31 hodnot typu `double precision`. Na ukázkovém formuláři je deset dnů po osmi hodinách a ostatní hodnoty jsou nulové. Pole **Celkem** zobrazuje 80 hodin. |
+| [Celková cena položky](priklady/procedury/Fce_SYST_PolozkyF_Celkem.sql) | Vynásobí množství `NUMBER2` jednotkovou cenou `NUMBER1`. |
+| [Firma a místo u projektu](priklady/procedury/Fce_Firma_Mesto.sql) | Podle `NOTE_CPCX1` a `NOTE_CX1` vyhledá firmu přes `FIRM.CPCF` a `FIRM.CF`. Vrací `FIRMA + ' - ' + MISTO` jako `varchar(100)`. Parametr `NOTE_NAZEV` je deklarovaný a tělo funkce jej nepoužívá. |
+| [Přepočet hodin projektu po uložení](priklady/procedury/Fce_SYST_projDur.sql) | Pro projekt vybere vazby `LINK.ID = 24`, dohledá události v `TIMELINE` a sečte `DURATION` po převodu na hodiny. Součet zapíše jako `varchar(20)` do `ADDITION.VALUE` pro `CPCM = 96` a `CM = 48`. Návratový dotaz vrací `1 AS result`. |
+| [Fakturace při ukončení nájmu](priklady/procedury/YALE_WEB_AKCE_FakturaKon.sql) | Vytvoří hlavičku, položky a tabulkové dodatky, aktualizuje čítač faktur a nastaví stav zakázky. Podrobnosti jsou v následující části. |
+
+Ukázky deklarují `RETURNS table`. Výpočty hodnot zpravidla vracejí `SELECT TOP 1 result FROM "profilset"`. Akce měnící uložená data deklarují také `MODIFIES SQL DATA` a ve zde doložených příkladech používají jako návratovou hodnotu konstantu `1` nebo `true`.
+
+## Fakturace při ukončení nájmu
+
+1. `YALE_WEB_AKCE_FakturaKon` přijímá `NOTE_CPCN` a `NOTE_CN` a načte zakázku z `NOTE` s vlastníkem `NAJEMNIZAKAZKY`. Z dodatků profilu `1000` načte stroj (`57`), měnu (`10`), sazbu (`93`), účtované období (`163`) a zpětnou dopravu (`145`). Stroj dohledá v `04_STROJEAZARIZENI`.
+2. Do `#faktury` uloží podklady včetně počtu účtovaných dnů, který bere z čísla dne v `ENDDATE`. Denní sazbu použije přímo. Měsíční sazbu vydělí počtem kalendářních dnů v měsíci ukončení. Výslednou denní sazbu vynásobí počtem účtovaných dnů.
+3. Existenci faktury kontroluje podle data vystavení, identifikátoru smlouvy a dvojice `CPCX` / `CX`. Při shodě provede `SELECT` se stavem `Řádek je již vložen`. Jinak vytvoří hlavičku v `TABROW` (`CPCT = 1000`, `CT = 41`) a vloží či aktualizuje roční čítač `TAB_1000_41` v `LASTINC`. Číslo dokladu tvoří poslední dvě číslice roku, `DFA` a čtyřmístné pořadové číslo.
+4. Do `TABDATA` zapíše dodatky hlavičky pro prodejce (`554`, hodnota z `MEMOOWNER`), splatnost (`566`, 14 dní) a měnu (`578`).
+5. Do podtabulky `TABROW` (`CT = 42`) přidá pronájem stroje a zpětnou dopravu. Na hlavičku odkazuje přes `PARENT_CPCR` / `PARENT_CR` a pro obě položky zapisuje dodatek **Celkem** (`1000` / `567`). Při vložení používá `SYSTEM_ROW#` a následným `UPDATE` doplňuje `CR` nebo `CD`.
+6. Po větvi pro založení či nalezení faktury nastaví u zakázky `NOTE.ICONTYPE = 8` (**Vyúčtovaná**). Návratový dotaz vybírá `true` z `profilset`.
+
+SQL příklady dokumentují dodanou konfiguraci. Ukázky nebyly spuštěny proti databázi.

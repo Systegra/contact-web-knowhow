@@ -1,0 +1,15 @@
+DROP ROUTINE IF EXISTS "Fce_Firma_Mesto";
+
+CREATE FUNCTION "Fce_Firma_Mesto"
+(NOTE_CPCX1 int, NOTE_CX1 int, NOTE_NAZEV varchar(100))
+RETURNS table
+READS SQL DATA
+BEGIN
+    DECLARE result varchar(100);
+    SET result = (
+        (SELECT FIRMA FROM FIRM WHERE CPCF = NOTE_CPCX1 AND CF = NOTE_CX1)
+        + ' - ' +
+        (SELECT MISTO FROM FIRM WHERE CPCF = NOTE_CPCX1 AND CF = NOTE_CX1)
+    );
+    RETURN SELECT TOP 1 result FROM "profilset";
+END

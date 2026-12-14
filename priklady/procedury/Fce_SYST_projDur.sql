@@ -1,0 +1,22 @@
+DROP ROUTINE IF EXISTS "Fce_SYST_projDur";
+
+CREATE FUNCTION "Fce_SYST_projDur"
+(LINK_CPCN int, LINK_CN int)
+RETURNS table
+READS SQL DATA
+MODIFIES SQL DATA
+BEGIN
+    UPDATE ADDITION
+    SET VALUE = (
+        SELECT CAST(SUM(CAST(CAST(DURATION AS time) AS double precision) * 24) AS varchar(20))
+        FROM TIMELINE t
+        JOIN (
+            SELECT CPCX, CX, CPCY, CY
+            FROM LINK
+            WHERE CPCY = LINK_CPCN AND CY = LINK_CN AND ID = 24
+        ) l ON CPCE = CPCX AND CE = CX
+    )
+    WHERE CPCM = 96 AND CM = 48 AND CPCX = LINK_CPCN AND CX = LINK_CN;
+
+    RETURN SELECT TOP 1 1 AS result FROM "profilset";
+END
