@@ -219,3 +219,7 @@ Ověřeno 10. 12. 2026 na stroji `DEMO-PL-20261210-01`. Řádek **DEMO – ochra
 Dvojklik na řádek v **Nabídkách** firmy otevře detail záznamu. V DEMO se v něm zobrazila vazba na dříve vybranou zakázku. Šipka u položky **Zákazník** vede zpět na kartu firmy.
 
 V panelu **Detail poptávky** otevřete úpravu tužkou. Dílčí událost **Odeslání nabídky** má vlastní typ, termín, příznak splnění a uživatele. Ikona **Dnes** doplnila termín a změna zůstala v panelu po uložení. Šlo o uložení termínu v evidenci. Během zkoušky se žádná nabídka e-mailem neposílala. Lupa u této položky bez nastaveného termínu otevřela prázdný překryv. Po zavření překryvu se dalo pokračovat v úpravě nabídky.
+
+## Událost při změně tabulky u projektu
+
+Uložení projektu a uložení řádku jeho uživatelské tabulky jsou dvě různé události. Pro první se `WEB_AfterPost` nastavuje v `NOTEBLOCK`, pro druhou v `TABSET.BASE_SET` v sekci `[BASE]`. Při zápisu do dodatku rozlišujte ID definice pole v ADDSET a ID uložené hodnoty v ADDITION. [Příklad pro Subdodávky](priklady/procedury/Fce_DEMO_SubdodavkyDPH.md) popisuje přepočet pouze pro příslušnou zakázku.

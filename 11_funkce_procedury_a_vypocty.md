@@ -59,6 +59,21 @@ Sum=1.96.20/TABDATA_96_242/
 
 Ukázka zachovává koncové lomítko. Konkrétní konfigurační zápis pro `MAX` zatím nebyl doložen.
 
+## Přepočet dodatku vlastníka po uložení řádku tabulky
+
+Pokud se řádky ukládají nezávisle na formuláři vlastníka, nastavte událost na zdrojové tabulce. ServerIS po uložení řádku použije klíč v `TABSET.BASE_SET`.
+
+```ini
+[BASE]
+WEB_AfterPost=NazevFunkce
+```
+
+Pro tabulku u projektu se osvědčily parametry `TABLE_CPCX int`, `TABLE_CX int` a `LOGGEDUSER_DOMNAME varchar(100)`. První dva určují vlastníka. Odpovídají `TABROW.CPCX/CX` a `NOTE.CPCN/CN`. Parametry `TABLE_CPCR/TABLE_CR` označují jednotlivý řádek. Při součtu za celý projekt filtrujte podle vlastníka i definice tabulky.
+
+Funkce s `MODIFIES SQL DATA` uloží výsledek do `ADDITION.VALUE`. Vyhledejte dodatek podle `ID, CPCX, CX, CPCM, CM`. Existující řádek aktualizujte, chybějící založte podle pravidel profilu. Uložení na webu ověřte čtením dodatku i zobrazením na kartě vlastníka. Stejnou zapisující funkci nepřiřazujte zároveň přes `[STORED_FUNCTION] Name` cílového pole. Událost po smazání ověřte zvlášť.
+
+[Ověřený příklad pro DEMO včetně SQL a testu](priklady/procedury/Fce_DEMO_SubdodavkyDPH.md)
+
 ## Ruční spuštění procedury tlačítkem Akce
 
 Žluté tlačítko **Akce** na kartě projektu otevře nabídku, ze které může uživatel spustit proceduru. Webové akce se nastavují v INI konfiguraci databázového bloku v `NOTEBLOCK`.
@@ -126,4 +141,4 @@ Ukázky deklarují `RETURNS table`. Výpočty hodnot zpravidla vracejí `SELECT 
 5. Do podtabulky `TABROW` (`CT = 42`) přidá pronájem stroje a zpětnou dopravu. Na hlavičku odkazuje přes `PARENT_CPCR` / `PARENT_CR` a pro obě položky zapisuje dodatek **Celkem** (`1000` / `567`). Při vložení používá `SYSTEM_ROW#` a následným `UPDATE` doplňuje `CR` nebo `CD`.
 6. Po větvi pro založení či nalezení faktury nastaví u zakázky `NOTE.ICONTYPE = 8` (**Vyúčtovaná**). Návratový dotaz vybírá `true` z `profilset`.
 
-SQL příklady dokumentují dodanou konfiguraci. Ukázky nebyly spuštěny proti databázi.
+Ukázky v tabulce dokumentují dodanou konfiguraci a nebyly spuštěny proti databázi. Samostatný příklad pro DEMO uvádí vlastní výsledky testů.

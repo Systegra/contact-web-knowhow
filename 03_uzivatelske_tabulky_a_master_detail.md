@@ -88,3 +88,7 @@ Ověřeno 10. 12. 2026 v profilu DEMO na kartě firmy **Práce Liberec**. Na exi
 ### Přehled napříč firmami
 - **Přehled** z nabídky se třemi tečkami otevře širší přehled tabulky se sloupcem **Firma**. Tentýž přehled byl v DEMO dostupný přes **Pohledy → Možnosti → Přehledy** dvojklikem na položku **Smlouvy**.
 - V přehledu klikněte na šipku za názvem firmy. Otevře se karta organizace, ke které řádek patří.
+
+## 6. Přepočet součtu u vlastníka po uložení řádku
+
+V `TABSET.BASE_SET` lze v sekci `[BASE]` nastavit `WEB_AfterPost`. Pro součet za zakázku omezte `TABROW` podle `ID, CPCT, CT, CPCX, CX`. Sloupec s vyplněným `TABDEF.FIELDNAME` může ležet přímo v `TABROW`. Hodnoty z `TABDATA` připojte přes `CPCR, CR` a vyberte správný dodatek. [Příklad zápisu do rozpočtu zakázky](priklady/procedury/Fce_DEMO_SubdodavkyDPH.md) ukazuje obě větve zápisu do `ADDITION`.

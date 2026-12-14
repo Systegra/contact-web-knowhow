@@ -1,0 +1,42 @@
+-- DEMO, NexusDB. Pred nasazenim overte klice profilu a ulozte puvodni definici.
+DROP ROUTINE IF EXISTS "Fce_DEMO_SubdodavkyDPH";
+
+CREATE FUNCTION "Fce_DEMO_SubdodavkyDPH"
+(TABLE_CPCX int, TABLE_CX int, LOGGEDUSER_DOMNAME varchar(100))
+RETURNS TABLE
+READS SQL DATA
+MODIFIES SQL DATA
+BEGIN
+    DECLARE amount varchar(50);
+    DECLARE nextcd int;
+    IF EXISTS (SELECT 1 FROM NOTE WHERE CPCN=TABLE_CPCX AND CN=TABLE_CX
+               AND NOTES_OWNER='02_PROJEKTY') THEN
+        SET amount = (
+            SELECT StringReplace(CAST(COALESCE(SUM(CAST(
+                NULLIF(StringReplace(TRIM(d.VALUE),',','.'),'') AS numeric(18,2)
+            )),0) AS varchar(50)),'.',',')
+            FROM TABROW r JOIN TABDATA d ON r.CPCR=d.CPCR AND r.CR=d.CR
+            WHERE r.ID=4 AND r.CPCT=26001 AND r.CT=4
+              AND d.ID=4 AND d.CPCM=6060 AND d.CM=41
+              AND r.CPCX=TABLE_CPCX AND r.CX=TABLE_CX
+        );
+        IF EXISTS (SELECT 1 FROM ADDITION WHERE ID=34 AND CPCM=6060 AND CM=54
+                   AND CPCX=TABLE_CPCX AND CX=TABLE_CX) THEN
+            UPDATE ADDITION
+            SET "VALUE"=amount, LASTEDIT=LOGGEDUSER_DOMNAME,
+                EDDATE=CURRENT_TIMESTAMP, SYNDATE=CURRENT_TIMESTAMP
+            WHERE ID=34 AND CPCM=6060 AND CM=54
+              AND CPCX=TABLE_CPCX AND CX=TABLE_CX;
+        ELSE
+            SET nextcd=(SELECT COALESCE(MAX(CD),0)+1 FROM ADDITION WHERE CPCD=6060);
+            INSERT INTO ADDITION
+                (ID,CPCD,CD,CPCX,CX,CPCM,CM,TYP,"VALUE",
+                 CREATOR,LASTEDIT,CRDATE,EDDATE,SYNDATE)
+            VALUES
+                (34,6060,nextcd,TABLE_CPCX,TABLE_CX,6060,54,40,amount,
+                 LOGGEDUSER_DOMNAME,LOGGEDUSER_DOMNAME,
+                 CURRENT_TIMESTAMP,CURRENT_TIMESTAMP,CURRENT_TIMESTAMP);
+        END IF;
+    END IF;
+    RETURN SELECT TOP 1 1 AS result FROM PROFILSET;
+END
