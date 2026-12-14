@@ -80,6 +80,17 @@ Při kontrole měnových polí porovnejte výsledek SQL, zobrazení ve formulá�
 
 [Příklad výpočtu základu, DPH a konečné ceny včetně kontrolních dotazů](priklady/procedury/DEMO_Sub_Vypocty.md)
 
+## Návaznost hodnot mezi řádky podtabulky
+
+Pokud počáteční stav řádku navazuje na konečný stav předchozího řádku, lze při přidání na konec převzít aktuální konečný stav z hlavičky. Při zpětném vložení je rozhodující pozice nového řádku v pořadí záznamů. Funkce, která pouze sečte dvě hodnoty aktuálního řádku, sama návaznost dalších řádků nezajistí.
+
+### Postup přepočtu
+
+1. Vyberte řádky stejné podtabulky patřící k jedné hlavičce. Určete jednoznačné pořadí včetně pravidla pro více záznamů se stejným datem.
+2. První řádek začíná počátečním stavem hlavičky. Každý další řádek přebírá konečný stav bezprostředně předcházejícího řádku.
+3. Po vložení, opravě nebo smazání přepočítejte stavy od první dotčené pozice do konce. Při změně pořadí začněte na dřívější z původní a nové pozice. Vycházejte vždy z uložených přírůstků, aby opakovaný přepočet dal stejný výsledek.
+4. Do hlavičky přeneste konečný stav posledního řádku. Pokud po smazání nezůstane žádný řádek, u čistě přírůstkového výpočtu odpovídá konečný stav počátečnímu stavu hlavičky.
+
 ## Součty a maxima z podtabulky
 
 Pro výpočet hlavičkové hodnoty z řádků podtabulky jsou k dispozici funkce `SUM` a `MAX`. `SUM` sečte hodnoty a `MAX` z nich vybere nejvyšší.
