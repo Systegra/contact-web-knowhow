@@ -117,6 +117,12 @@ Pokud se řádky ukládají nezávisle na formuláři vlastníka, nastavte udál
 WEB_AfterPost=NazevFunkce
 ```
 
+V jednom klíči `WEB_AfterPost` lze uvést více názvů funkcí oddělených čárkou, například `WEB_AfterPost=FunkceA,FunkceB`. Při doplnění další funkce zkontrolujte, ke které tabulce patří stávající obsluhy.
+
+Parametry `TABLE_CPCR` a `TABLE_CR` označují uložený řádek. Při volání z podtabulky dohledáte klíč hlavičky v jeho polích `PARENT_CPCR` a `PARENT_CR`. Při volání z hlavičky lze její klíč použít přímo k výběru podřízených řádků. Také význam `TABLE_CPCX1` a `TABLE_CX1` závisí na poli Subjekt dané tabulky. Hlavička a podtabulka mohou odkazovat na různé subjekty.
+
+Pokud funkce čte uložený souhrn z hlavičky, ověřte, kdy se po přímé změně řádků v SQL obnoví příslušný součet nebo maximum. Při testu porovnejte souhrn s uloženými řádky ještě před jeho přenosem do dalšího záznamu.
+
 Pro tabulku u projektu se osvědčily parametry `TABLE_CPCX int`, `TABLE_CX int` a `LOGGEDUSER_DOMNAME varchar(100)`. První dva určují vlastníka. Odpovídají `TABROW.CPCX/CX` a `NOTE.CPCN/CN`. Parametry `TABLE_CPCR/TABLE_CR` označují jednotlivý řádek. Při součtu za celý projekt filtrujte podle vlastníka i definice tabulky.
 
 Funkce s `MODIFIES SQL DATA` uloží výsledek do `ADDITION.VALUE`. Vyhledejte dodatek podle `ID, CPCX, CX, CPCM, CM`. Existující řádek aktualizujte, chybějící založte podle pravidel profilu. Uložení na webu ověřte čtením dodatku i zobrazením na kartě vlastníka. Stejnou zapisující funkci nepřiřazujte zároveň přes `[STORED_FUNCTION] Name` cílového pole. Událost po smazání ověřte zvlášť.
