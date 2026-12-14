@@ -50,6 +50,28 @@ Pokud Subjekt odkazuje na projekt (`ID1 = 4`), odpovídá `CPCX1` poli `NOTE.CPC
 
 Pro tento způsob předvyplnění je doložena deklarace `(SUBJEKT1 varchar(100), CPCX1 int, CX1 int)`. K vyhledání projektu stačí oba číselné parametry. V této deklaraci mají názvy `CPCX1` a `CX1` bez předpony `TABLE_`.
 
+## Výchozí hodnoty z dodatků uživatele a projektu
+
+Při výběru z `ADDITION` rozlišujte vlastníka řádku a subjekt, na který řádek odkazuje. Pro uživatelskou tabulku s `TABROW.ID = 7` platí následující vazby.
+
+| Zdroj hodnoty | Parametry funkce | Výběr v `ADDITION` |
+|---|---|---|
+| Dodatek uživatele, kterému řádek patří | `CX int` | `ID = 37`, sloupec `CX` odpovídá předanému `USERSET.USERCOLOR` |
+| Dodatek projektu vybraného v poli Subjekt | `CPCX1 int`, `CX1 int` | `ID = 34`, sloupce `CPCX` a `CX` odpovídají parametrům `CPCX1` a `CX1` |
+
+Konkrétní dodatek určuje dvojice `CPCM` a `CM`. Pokud se parametr jmenuje stejně jako sloupec, lze jej před dotazem uložit do jednoznačně pojmenované lokální proměnné. Například po `SET v_user_cx = CX` lze použít podmínku `ad.CX = v_user_cx`.
+
+Pokud `ADDITION.VALUE` obsahuje složený klíč firmy, obě jeho části použijte pro spojení s tabulkou `FIRM`.
+
+```sql
+JOIN FIRM f ON f.CPCF = SplitToCPCX(ad.VALUE)
+           AND f.CF = SplitToCX(ad.VALUE)
+```
+
+Z navázaného záznamu lze vrátit například `f.FIRMA`. Pro chybějící název lze pomocí `CASE` vrátit prázdný řetězec.
+
+Před číselným porovnáním převeďte textovou hodnotu dodatku na odpovídající číselný typ. Pokud má mít přednost pouze kladná hodnota, použijte `CASE WHEN hlavni_hodnota > 0 THEN hlavni_hodnota ELSE nahradni_hodnota END`. Při nule, záporné hodnotě nebo `NULL` se použije náhradní hodnota.
+
 ## Výpočty více polí na jednom řádku
 
 V `TABDEF.BASE_SET` přiřaďte každému výslednému poli vlastní funkci přes `[STORED_FUNCTION]` a klíč `Name`. Pro vzájemně související výsledky používejte stejné vstupní parametry a shodné zaokrouhlování mezivýsledků. Funkce pak mohou běžet v libovolném pořadí. V ověřené konfiguraci byl původní výraz odstraněn a v sekci `[EXTENDED]` bylo nastaveno `AutoCalc=0`.
