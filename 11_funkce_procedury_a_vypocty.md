@@ -83,6 +83,17 @@ OBECNÉ=Nová verze;Vytvořit adresář
 
 Pro stav `56` se ve skupině **AKCE** zobrazí **WEB Faktura Začátek**, **WEB Kontrakt**, **WEB Vrácen** a **WEB Příslušenství**. Výběr **WEB Vrácen** zavolá `YALE_WEB_AKCE_Vracen`. Pro stav `53` je v nabídce **WEB Faktura Konec**, která volá `YALE_WEB_AKCE_FakturaKon` popsanou v části [Fakturace při ukončení nájmu](#fakturace-při-ukončení-nájmu).
 
+### Co provede WEB Vrácen
+
+[Funkce `YALE_WEB_AKCE_Vracen`](priklady/procedury/YALE_WEB_AKCE_Vracen.sql) přijímá identifikátory zakázky `NOTE_CPCN` a `NOTE_CN` a parametr `LOGGEDUSER_DOMNAME`.
+
+1. Na nájemní zakázce v `NOTE` nastaví stav `ICONTYPE = 53`. V ukázkové konfiguraci se pro tento stav zobrazí mimo jiné **WEB Faktura Konec**.
+2. V `ADDITION` načte identifikátor stroje z dodatku `ID = 34`, `CPCM = 1000`, `CM = 57` u zakázky. Kartu stroje v `NOTE` dohledá pomocí `MergeCPCX_CX` a nastaví `ID1 = 1`, `CPCX1 = 1360`, `CX1 = 4`, `SORT1 = 'YALE'` a `ICONTYPE = 34`.
+3. Na kartě stroje vyprázdní hodnoty existujících dodatků **Místo provozu** (`CM = 33`) a **Termín nájmu** (`CM = 139`). Oba dodatky vybírá podle `ID = 34` a `CPCM = 1000`.
+4. U každého upraveného řádku uloží `LASTEDIT = '1_1SPRÁVCE'` a aktuální čas do `EDDATE` a `SYNDATE`. Návratový dotaz vybírá `true` z `profilset`.
+
+Blok **Ukončení kontraktu**, označený v SQL jako zrušený 15. 10. 2026, je v komentáři. `LOGGEDUSER_DOMNAME` se používá pouze v tomto zakomentovaném bloku.
+
 ## SQL příklady
 
 | Příklad | Vstupy a chování |
