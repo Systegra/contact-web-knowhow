@@ -48,6 +48,41 @@ Sum=1.96.20/TABDATA_96_242/
 
 Ukázka zachovává koncové lomítko. Konkrétní konfigurační zápis pro `MAX` zatím nebyl doložen.
 
+## Ruční spuštění procedury tlačítkem Akce
+
+Žluté tlačítko **Akce** na kartě projektu otevře nabídku, ze které může uživatel spustit proceduru. Webové akce se nastavují v INI konfiguraci databázového bloku v `NOTEBLOCK`.
+
+| Sekce | Účel |
+|---|---|
+| `[WEB_ACTIONS]` | Mapuje uživatelský název akce na název procedury. Například `Vrácen=YALE_WEB_AKCE_Vracen` přiřadí akci **Vrácen** proceduru `YALE_WEB_AKCE_Vracen`. |
+| `[WEB_ACTIONS_SETTINGS]` | Určuje, které akce se zobrazí pro konkrétní stav projektu. Klíč má tvar `StatusAction_<číslo_stavu>`. Hodnota obsahuje názvy akcí bez předpony `WEB `, oddělené čárkami. |
+| `[ACTIONS_GROUPS]` | Rozděluje položky nabídky do skupin. Položky se oddělují středníkem. U webových akcí se zde používají názvy s předponou `WEB `, například `WEB Vrácen`. |
+
+### Příklad konfigurace nájemních zakázek
+
+```ini
+[WEB_ACTIONS]
+Faktura Začátek=YALE_WEB_AKCE_FakturaZac
+Faktura Konec=YALE_WEB_AKCE_FakturaKon
+Kontrakt=YALE_WEB_AKCE_Kontrakt
+Nájem=YALE_WEB_AKCE_Najem
+Vrácen=YALE_WEB_AKCE_Vracen
+Příslušenství=YALE_WEB_AKCE_Prislusenstvi
+
+[WEB_ACTIONS_SETTINGS]
+StatusAction_3=Nájem,Příslušenství
+StatusAction_63=Nájem,Příslušenství
+StatusAction_56=Vrácen,Faktura Začátek,Kontrakt,Příslušenství
+StatusAction_53=Faktura Začátek,Kontrakt,Faktura Konec,Příslušenství
+
+[ACTIONS_GROUPS]
+AKCE=WEB Nájem;WEB Faktura Začátek;WEB Kontrakt;WEB Vrácen;WEB Faktura Konec;WEB Příslušenství
+TISK=Nabídka pronájmu;Nájemní smlouva;Nájemní ZDARMA;Nájemní PLACENÁ;Předávací protokol;Výstupní kontrola;Vratka;Nájemní smlouva ZDARMA;Nájemní smlouva PLACENÁ
+OBECNÉ=Nová verze;Vytvořit adresář
+```
+
+Pro stav `56` se ve skupině **AKCE** zobrazí **WEB Faktura Začátek**, **WEB Kontrakt**, **WEB Vrácen** a **WEB Příslušenství**. Výběr **WEB Vrácen** zavolá `YALE_WEB_AKCE_Vracen`. Pro stav `53` je v nabídce **WEB Faktura Konec**, která volá `YALE_WEB_AKCE_FakturaKon` popsanou v části [Fakturace při ukončení nájmu](#fakturace-při-ukončení-nájmu).
+
 ## SQL příklady
 
 | Příklad | Vstupy a chování |
