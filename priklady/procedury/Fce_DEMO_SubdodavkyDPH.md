@@ -2,6 +2,8 @@
 
 Po uložení řádku Subdodávek zapíše [funkce Fce_DEMO_SubdodavkyDPH](Fce_DEMO_SubdodavkyDPH.sql) do Rozpočtu součet sloupce **Celkem s DPH** za aktuální zakázku. Částka už obsahuje DPH. Znovu ji nenásobíme počtem.
 
+Výpočet částky na každém řádku popisují [výpočty Subdodávek včetně DPH](DEMO_Sub_Vypocty.md). Najdete tam i konfiguraci polí a kontrolní SQL.
+
 ## Nastavení v NXManageru
 
 V profilu DEMO patří do existující sekce `[BASE]` v `TABSET.BASE_SET` pro `CPCT=26001, CT=4, ID=4` tento klíč.

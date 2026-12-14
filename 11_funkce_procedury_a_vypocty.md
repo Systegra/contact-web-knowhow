@@ -42,6 +42,14 @@ Ve značkách `ADD_CPCM_CM` a `TABDATA_CPCM_CM` je `CPCM` číslo profilu dodatk
 
 SQL ukázka `Fce_Firma_Mesto` deklaruje `NOTE_CX1`, zatímco v seznamu parametrů projektu pro `AfterPost` je uvedeno `NOTE_C1`. Přesná dostupnost obou značek v jednotlivých kontextech zbývá ověřit. Zápis `FIRM_REGIOn` je převzatý z dodaného seznamu. Samostatná ukázka `Fce_SYST_projDur` deklaruje `LINK_CPCN` a `LINK_CN` pro identifikaci projektu.
 
+## Výpočty více polí na jednom řádku
+
+V `TABDEF.BASE_SET` přiřaďte každému výslednému poli vlastní funkci přes `[STORED_FUNCTION]` a klíč `Name`. Pro vzájemně související výsledky používejte stejné vstupní parametry a shodné zaokrouhlování mezivýsledků. Funkce pak mohou běžet v libovolném pořadí. V ověřené konfiguraci byl původní výraz odstraněn a v sekci `[EXTENDED]` bylo nastaveno `AutoCalc=0`.
+
+Při kontrole měnových polí porovnejte výsledek SQL, zobrazení ve formuláři a hodnotu po uložení. Počet zobrazovaných desetinných míst určuje `PocetDes` v sekci `[BASE]`. Zápis souhrnu do nadřazeného záznamu řeší samostatná událost po uložení řádku.
+
+[Příklad výpočtu základu, DPH a konečné ceny včetně kontrolních dotazů](priklady/procedury/DEMO_Sub_Vypocty.md)
+
 ## Součty a maxima z podtabulky
 
 Pro výpočet hlavičkové hodnoty z řádků podtabulky jsou k dispozici funkce `SUM` a `MAX`. `SUM` sečte hodnoty a `MAX` z nich vybere nejvyšší.
