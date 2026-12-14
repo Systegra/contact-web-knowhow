@@ -1,0 +1,123 @@
+# Doklady zakázky v CP6
+
+Referenční konfigurace z 14. 12. 2026 • `TABSET.BASE_SET` • CPCT=1620, CT=2, ID=4
+
+V pořadí INI je zde **23 sekcí ACTION a 17 sekcí ACTIONSQL**. Výpis shrnuje čtený kód. Není exportem zdrojového textu. Přiřazení k typu dokladu je samostatně v TABDEF, pole 1620/6. Při převodu je nutné číst obě tabulky.
+
+## Předmět nájmu 6060/2 • potvrzená pravidla referenčního profilu
+
+Upřesněno provozovatelem 14. 12. 2026. Následující pravidla určují očekávaný výsledek pro web. Výpis kódu níže zachycuje jednotlivé kroky CP6, které se od výsledného stavu mohou lišit.
+
+**Pravidlo referenčního profilu pro web.** Počítají se oba krajní kalendářní dny. Pro platné období platí `Dny = Datum do − Datum od + 1`. Při průběžném vyúčtování patří poslední účtovaný den do uzavřeného úseku. Pokračování začíná `Vyúčtování do + 1 kalendářní den` a vzniká jen tehdy, když nájem dále trvá.
+
+| Situace | Co se má stát |
+|---|---|
+| Technik přebírá artikl | V mobilní aplikaci označí konkrétní artikl na DL nebo průběžném DL jako vrácený. Stav **vrácen P** (12566463) znamená **průběžně vrácen**. |
+| Kancelář vystavuje vratku po označení technikem | Převzít skutečný den vrácení daného artiklu ze zdrojového dokladu. Pozdější vystavení vratky nesmí prodloužit nájem. |
+| Účtování vráceného artiklu | Akce **Účtování** převede vrácenou položku do vyúčtování. Původní datum vrácení zůstává koncem nájmu. Nevzniká pokračující řádek. |
+| Průběžné účtování dosud dodaného artiklu | Jen pokud je stále dodán, bez vratky a Datum do přesahuje Vyúčtování do. Stávající řádek ukončit jako vyúčtovaný k Vyúčtování do. Založit nový řádek **dodán** od následujícího kalendářního dne do konce nájmu. Zachovat identitu kusu a návaznost na původní dodávku. |
+| Soupis | Pro zákazníka, pojišťovnu nebo stavební firmu vytvořit PDF s úplným rozpisem zařízení vrácených k danému okamžiku. |
+| Průběžka | Pracovní dodací list s poznámkou Průběžka. Navázat všechny dosud dodané artikly ze všech částečně vyřízených DL téže zakázky. Technik je v mobilní aplikaci najde na jednom dokladu. Samotné seskupení nezakládá nové účtované období. |
+
+### Kontrolní případy pro převod
+
+1. Technik označí dva kusy 9. a 11. prosince. Vratka vystavená 14. prosince musí zachovat dva různé konce nájmu. Ani jeden kus se při účtování nesmí znovu založit jako dodaný.
+2. U dodaného kusu od 23. 11. do 4. 12. při sazbě 300 Kč a účtování do 30. 11. vznikne 8 vyúčtovaných dní (23.–30. 11.) za 2 400 Kč a 4 zbývající dny (1.–4. 12.) za 1 200 Kč. Celkem 12 dní za 3 600 Kč. Hranice se započítá jen jednou. Pokud se konec nájmu shoduje s posledním účtovaným dnem, pokračování nevznikne.
+3. Na dvou částečně vyřízených DL zbývá po jednom dodaném kusu. Průběžka má obsahovat oba kusy právě jednou. Ověřit následné označení v mobilní aplikaci, přenos data na vratku a samostatný výstup PDF soupisu.
+4. Zapůjčení i vrácení 1. 11. při sazbě 300 Kč za den znamená 1 den za 300 Kč. Při nájmu 1.–2. 11. a vyúčtování do 1. 11. je druhý řádek 2.–2. 11., také za 300 Kč.
+
+**K ověření v implementaci.** V přečteném kroku ACTION_Účtování je vidět přiřazení 8421504 a v ACTION_Soupis přiřazení 6869368. Dohledat úplnou posloupnost ukládání a vazeb mezi řádky, než se přechody převedou do NexusDB. U mobilní vratky dohledat konkrétní zdrojové pole data vrácení. Význam stavů potvrdil provozovatel, technické pořadí zápisů zatím nebylo otestováno.
+
+## Seznam ACTION
+
+K názvu v tabulce patří předpona `ACTION_`. INSPECTOR pracuje ve formuláři, VIEW nad přehledem, SYS je systémová akce. Webový formulář nabídky zpřístupnil v rozhraní názvy všech 23 akcí včetně SYS. Funkčnost procedur tím není ověřena.
+
+| # | Název | Kontext | Co dělá podle CP6 |
+|---:|---|---|---|
+| 1 | Soupis | INSPECTOR | Hlavička 6869368. Přes LoadPol-předměty-dodak načte stav 8421504 i dvě další pevné hodnoty. Služby vybere přes LoadPol-nákladyF pro 16711680. Obě skupiny přepne na 6869368 a přepočte. |
+| 2 | Dodák | INSPECTOR | Hlavička 16711680. U předmětů doplní č. DL z 1620/9, od z 25000/24 a do z dodatku zakázky 25000/2. U služeb nastaví číslo a datum dodání. |
+| 3 | Vratka | INSPECTOR | Hlavička a předměty 8421504. Z dodaných řádků nastaví Datum do na termín dodávky dokladu. Služby dostanou 16711680, číslo a datum. |
+| 4 | Měření | INSPECTOR | Nastaví typ 10698588. Samostatný výpočet vlhkosti v této akci není. |
+| 5 | Účtování | INSPECTOR | Hlavička 13627352. Dodané předměty přepne na 8421504 a ukončí datem Vyúčtování do (25000/4). Ve výběru služeb je i 10658279. |
+| 6 | Navýšení | INSPECTOR | Hlavička 13229215. Dodané předměty ponechá v 16711680 a změní Datum do na Konec nájmu (1620/11). Načte a přepočítá také služby. |
+| 7 | Vratka-AfterPost | SYS | Definována. Počítá staré minus nové Dny (25/1), ale seskupuje součet množství 6060/20. Služby používají 25000/14. Zbytky ukládá bez rodiče jako dodané. U stavu Vratka není v přečteném AfterPost přiřazena. |
+| 8 | Dodak-AfterPost | SYS | Kladný zbytek množství 6060/20 seskupí přes TEXT2 a IDENT, služby 25000/14 přes TEXT1 a IDENT. Zapíše nové řádky s nulovým rodičem do 65535. |
+| 9 | Ucto-AfterPost | SYS | Pro kladný zbytek dnů zakládá dodanou položku bez rodiče s počátkem převzatým z Vyúčtování do. Oproti tomuto zápisu CP6 vyžaduje referenční profil ve webu začátek o den později. |
+| 10 | Oprava | INSPECTOR | Načte Depo z ADDITION 25200/1 do 25000/44, nastaví 10698588 jako Měření a načte všechny předměty i náklady zakázky. Ověřit záměr sdíleného kódu. |
+| 11 | Storno | INSPECTOR | Nastaví typ 2431681. Zavření formuláře bez zápisu má vlastní ovládací prvek Zrušit. |
+| 12 | H.Tisk | VIEW | Vyžaduje označené řádky a volá PrintMulti s parametry 25000_2 a 0. |
+| 13 | SmazatPol-AfterPost | SYS | Volá SQL SmazatPol pro předměty. |
+| 14 | SmazatVed-AfterPost | SYS | Volá SQL SmazatVed pro služby. |
+| 15 | VolnePolNab-AfterPost | SYS | Volá VolnePolNab. Nenalezeno v přiřazení typu dokladu. |
+| 16 | VolneVedNab-AfterPost | SYS | Volá VolneVedNab. Nenalezeno v přiřazení typu dokladu. |
+| 17 | VolnePolDod-AfterPost | SYS | Volá VolnePolDod pro volné předměty po vratce. |
+| 18 | VolneVedDod-AfterPost | SYS | Volá VolneVedDod pro volné služby po vratce. |
+| 19 | DenníSazbaAP | SYS | Podle CPCR/CR aktuálního dokladu volá DenniSazba. Přenáší cenu z řádku na přístroj. |
+| 20 | Nabídka | INSPECTOR | Nastaví 65535. |
+| 21 | Průběžka | INSPECTOR | Hlavička DL 16711680, TEXT2=Průběžka a 251/7=x. Načítá dodané předměty přes rozšířený filtr a služby přes LoadPol-nákladyD. V této akci nepřepisuje číslo zdrojového DL a období jako Dodák. |
+| 22 | Vratka P | INSPECTOR | Vybere předměty a služby 12566463. Předměty dá do 8421504, služby do 16711680 s číslem dokladu a pevnou hodnotou sazby 21. |
+| 23 | Uzavřít | INSPECTOR | Nastaví 15251357 a volá Program=OK. Jde o zápis a zavření. |
+
+## Události a nabídka podle TABDEF
+
+Pořadí je převzaté z ColorAction. Poslední dva názvy u DL a vratky odkazují na stejně pojmenované akce bloku ZAK. Způsob vyhledání napříč sekcemi musí potvrdit běhový test.
+
+| Typ | Po zápisu v pořadí INI |
+|---|---|
+| Dodací list 16711680, včetně průběžky podle typu | Dodak-AfterPost → DenníSazbaAP → Nájem → Re-Kalk |
+| Vratka 8421504 | VolnePolDod-AfterPost → VolneVedDod-AfterPost → Uvolnění → Re-Kalk |
+| Nabídka 65535 | SmazatPol-AfterPost → SmazatVed-AfterPost |
+| Storno 2431681 | SmazatPol-AfterPost → SmazatVed-AfterPost |
+| Vyúčtování 13627352 | Ucto-AfterPost |
+
+V poli Stav předmětu nájmu (6060/13) je navíc pro 16711680 AfterPost Nájem. Ověřit souběh s hlavičkou, zejména při uložení více řádků.
+
+| Kontext ColorActions | Příkazy v pořadí INI |
+|---|---|
+| 0 | Soupis, Dodák, Vratka, Měření, Účtování, Navýšení, Oprava |
+| 16711680 | Storno, Uzavřít |
+| 8421504 | Storno |
+| 394758 Nájem | Soupis, Dodák, Vratka, Měření, Účtování, Navýšení, Nabídka, Průběžka, Vratka P |
+
+Další typy tvoří uzavřená nabídka 9501436, uzavřený DL 15251357 a uzavřená vratka 12566463. LOCK a LOCKPRINT mají podmínku pro poslední dvě hodnoty. Ověřit reálný účinek zámku i na tisku. Pro uzavřenou nabídku stejná podmínka v poli typu uvedena není.
+
+## Katalog ACTIONSQL
+
+Vždy rozlišit vlastníka sekce. Například SmazatPol v NOTEBLOCK nabídky má jiný účinek než SmazatPol v TABSET.
+
+| # | Název za ACTIONSQL_ | Výběr či účinek |
+|---:|---|---|
+| 1 | Depo | ADDITION 25200/1 pro projekt. |
+| 2 | LoadPol-předměty-dodak | TABROW 6060/2 pro projekt a COLOR z parametru **nebo** 13229215 **nebo** 16777215. Poslední kód chybí v seznamu sedmi stavů předmětu. |
+| 3 | LoadPol-předměty | 6060/2 pro projekt a dvě zadané barvy alternativně. |
+| 4 | LoadPol-nákladyD | 25000/1 pro projekt, tři alternativní barvy. |
+| 5 | LoadPol-nákladyV | Obdobný dotaz, hodnoty předává volající akce. |
+| 6 | LoadPol-náklady | Všechny služby projektu. |
+| 7 | LoadPol-nákladyF | Služby projektu pro jedinou barvu. |
+| 8 | Navy | Počet hlaviček 1620/2 ve dvou stavech plus jedna. Přímé volání v akci Navýšení nenalezeno. |
+| 9 | LoadPol-předměty-all | Všechny předměty projektu. |
+| 10 | LoadPol-předměty-navyseni | Parametr nebo 65535 či 13229215. Akce Navýšení přímo načítá LoadPol-předměty. |
+| 11 | SmazatPol | Předměty 65535 nebo 8421504 → 10658279. |
+| 12 | SmazatVed | Služby 65535 nebo 8421504 → 10658279. |
+| 13 | VolnePolNab | Předměty 16711680 → 65535. |
+| 14 | VolneVedNab | Služby 16711680 → 65535. |
+| 15 | VolnePolDod | Předměty 8421504 → 16711680. |
+| 16 | VolneVedDod | Služby 16711680 → 65535. Jde o jiný přechod než u předmětů. |
+| 17 | DenniSazba | Pro děti dokladu s nenulovým CPCX1 i CX1 načte TABDATA 251/2, aktualizuje nebo doplní ADDITION 251/22 pro ID 34. Používá MergeCPCX_CX a dočasná data. |
+
+Dotazy 11–16 vybírají podle projektu, tabulky a **obou nulových rodičovských klíčů** PARENT_CPCR a PARENT_CR. Mění stav, EDDATE a SYNDATE. Nejde o fyzické mazání. Změna může zasáhnout i jiné volné řádky téže zakázky. Při převodu otestovat dvě rozpracované dodávky současně.
+
+## Vazby tiskových šablon
+
+| Typ | ColorTemplates |
+|---|---|
+| Nabídka | 25000_7, 25000_1, 251_8, 251_9, 251_3, 251_2 |
+| Navýšení | 25000_5 |
+| DL | 25000_3, 251_5 |
+| Soupis | 251_5, 251_1, 251_4, 251_10 |
+| Vratka | 251_5, 25000_6 |
+| Měření | 251_5 |
+| Vyúčtování | 251_1, 251_4 |
+| Uzavřený DL | prázdné přiřazení |
+
+Šablony jsou odkazy z konfigurace. Obsah a výstup konkrétních souborů nebyl porovnán.
