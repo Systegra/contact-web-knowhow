@@ -1,0 +1,339 @@
+# Tisk a PDF – rejstřík značek z 11 šablon
+
+[Konfigurace a výklad značek](12_tisk_pdf.md)
+
+Každý přehled uvádí unikátní zápisy z jedné šablony včetně mezer a velikosti písmen. Řazení je abecední. Pro rozmístění a pořadí sloupců použijte příklady v hlavní kapitole. Čísla patří ke konkrétním konfiguracím. Všechny příklady kromě servisního protokolu pocházejí z DOCX.
+
+## Tabulky u projektů
+
+### Servisní výkaz
+
+```text
+<!-- COLUMN_1000_5_NUMBER2 -->
+<!-- COLUMN_1000_5_TABDATA_1000_157 -->
+<!-- COLUMN_1000_5_TEXT2 -->
+<!-- COLUMN_1000_6_DATE1 -->
+<!-- COLUMN_1000_6_NUMBER2 -->
+<!-- COLUMN_1000_6_TABDATA_1000_155 -->
+<!-- COLUMN_1000_6_TEXT2 -->
+<!-- DATE1 -->
+<!-- IDENT -->
+<!-- LOGGEDUSER.SIGNATURE_70 -->
+<!-- NUMBER2 -->
+<!--LOGGEDUSER.FULLNAME-->
+<!--LOGGEDUSER.MOBIL-->
+<!--SIGNATURE_70-->
+<!--SUBJEKT.ADD_1000_2-->
+<!--SUBJEKT.ADD_1000_31-->
+<!--SUBJEKT.ADD_1000_33.FIRMA-->
+<!--SUBJEKT.ADD_1000_33.MISTO-->
+<!--SUBJEKT.ADD_1000_33.PFORMA-->
+<!--SUBJEKT.ADD_1000_33.ULICE-->
+<!--SUBJEKT.ADD_1000_49-->
+<!--SUBJEKT.ADD_1000_57.IDENT-->
+<!--SUBJEKT.ADD_1000_57.NAZEV-->
+<!--SUBJEKT.ADD_1360_1-->
+<!--SUBJEKT.CUSTOMER.FIRMA-->
+<!--SUBJEKT.CUSTOMER.MISTO-->
+<!--SUBJEKT.CUSTOMER.PFORMA-->
+<!--SUBJEKT.CUSTOMER.PSC-->
+<!--SUBJEKT.CUSTOMER.ULICE-->
+<!--SUBJEKT1.FNAME -->
+<!--SUBJEKT1.SNAME -->
+<!--TABDATA_1000_148.FULLNAME-->
+<!--TABDATA_1000_217-->
+<!--TABDATA_1000_439-->
+<!--TABDATA_11629_82-->
+<!--TABLE_1000_5_V2 -->
+<!--TABLE_1000_6_V2 -->
+```
+
+### Nájemní smlouva
+
+```text
+<!-- IDENT -->
+<!-- SUBJEKT.ADD_11629_20 -->
+<!-- SUBJEKT.ADD_11629_21 -->
+<!-- TABDATA_11629_352-->
+<!-- TABDATA_18925_14.EMAIL-->
+<!-- TABDATA_18925_14.FNAME-->
+<!-- TABDATA_18925_14.SNAME-->
+<!--NUMBER1-->
+<!--NUMBER2-->
+<!--SUBJEKT.CUSTOMER.ADD_11629_70-->
+<!--SUBJEKT.CUSTOMER.ADD_18926_1-->
+<!--SUBJEKT.CUSTOMER.ADD_18926_4-->
+<!--SUBJEKT.CUSTOMER.DIC -->
+<!--SUBJEKT.CUSTOMER.FIRMA-->
+<!--SUBJEKT.CUSTOMER.ICO -->
+<!--SUBJEKT.CUSTOMER.MISTO -->
+<!--SUBJEKT.CUSTOMER.PFORMA-->
+<!--SUBJEKT.CUSTOMER.PSC -->
+<!--SUBJEKT.CUSTOMER.ULICE -->
+<!--SUBJEKT.MEMO-->
+<!--SUBJEKT.NAZEV-->
+<!--SUBJEKT1.EMAIL-->
+<!--SUBJEKT1.FNAME-->
+<!--SUBJEKT1.FTITUL-->
+<!--SUBJEKT1.MOBIL-->
+<!--SUBJEKT1.SNAME-->
+```
+
+### Servisní smlouva
+
+```text
+<!-- SUBJEKT.ADD_11629_20 -->
+<!-- SUBJEKT.ADD_11629_21 -->
+<!-- TABDATA_11629_354-->
+<!-- TABDATA_18925_14.EMAIL-->
+<!-- TABLE_11629_10_V2 -->
+<!--COLUMN_11629_10_TABDATA_11629_133-->
+<!--COLUMN_11629_10_TEXT1-->
+<!--IDENT-->
+<!--NUMBER2-->
+<!--SUBJEKT.CUSTOMER.ADD_11629_70-->
+<!--SUBJEKT.CUSTOMER.ADD_18926_4-->
+<!--SUBJEKT.CUSTOMER.DIC -->
+<!--SUBJEKT.CUSTOMER.FIRMA-->
+<!--SUBJEKT.CUSTOMER.ICO -->
+<!--SUBJEKT.CUSTOMER.MISTO -->
+<!--SUBJEKT.CUSTOMER.PFORMA-->
+<!--SUBJEKT.CUSTOMER.PSC -->
+<!--SUBJEKT.CUSTOMER.ULICE -->
+<!--SUBJEKT.IDENT-->
+<!--SUBJEKT.NAZEV-->
+<!--SUBJEKT1.EMAIL-->
+<!--SUBJEKT1.FNAME-->
+<!--SUBJEKT1.FTITUL-->
+<!--SUBJEKT1.MOBIL-->
+<!--SUBJEKT1.SNAME-->
+```
+
+## Projekty přes Akce
+
+### Výstupní kontrola
+
+```text
+<!-- COLUMN_1000_36_IDENT -->
+<!-- COLUMN_1000_36_TEXT1_w320-->
+<!-- COLUMN_1000_36_TEXT2 -->
+<!-- IDENT -->
+<!--ADD_1000_33.MISTO-->
+<!--ADD_1000_33.PSC-->
+<!--ADD_1000_33.ULICE-->
+<!--ADD_1000_57.ADD_1000_224-->
+<!--ADD_1000_57.ADD_1000_6-->
+<!--ADD_1000_57.ADD_1000_70-->
+<!--ADD_1000_57.ADD_1000_72-->
+<!--ADD_1000_57.ADD_1000_73-->
+<!--ADD_1000_57.ADD_1000_74-->
+<!--ADD_1000_57.ADD_1000_75-->
+<!--ADD_1000_57.ADD_1000_76-->
+<!--ADD_1000_57.ADD_1000_80-->
+<!--ADD_1000_57.IDENT-->
+<!--ADD_1000_57.NAZEV-->
+<!--ENDDATE-->
+<!--LOGGEDUSER.FULLNAME-->
+<!--STARTDATE-->
+<!--SUBJECT1-->
+<!--TABLE_1000_36_V3 -->
+```
+
+### Kupní smlouva
+
+```text
+<!-- IDENT -->
+<!--ADD_10000_8-->
+<!--ADD_1000_20.FNAME-->
+<!--ADD_1000_20.FTITUL-->
+<!--ADD_1000_20.MOBIL-->
+<!--ADD_1000_20.SNAME-->
+<!--ADD_1000_49-->
+<!--ADD_1000_57.ADD_1000_171-->
+<!--ADD_1000_57.ADD_1000_6-->
+<!--ADD_1000_57.ADD_1000_79-->
+<!--ADD_1000_57.ADD_6060_43-->
+<!--ADD_1000_57.IDENT-->
+<!--ADD_1000_57.NAZEV-->
+<!--ADD_26001_11-->
+<!--CUSTOMER.ICO -->
+<!--CUSTOMER.MISTO -->
+<!--CUSTOMER.PSC -->
+<!--CUSTOMER.ULICE -->
+<!--ENDDATE-->
+<!--SUBJECT1-->
+```
+
+### Servisní protokol (DOC)
+
+```text
+<!-- IDENT -->
+<!-- PRIORITY -->
+<!--ADD_19999_14-->
+<!--ADD_19999_32-->
+<!--ADD_23516_33-->
+<!--ADD_23516_38-->
+<!--ADD_3337_51.ADD_23516_28-->
+<!--ADD_3337_51.ADD_23516_6-->
+<!--ADD_3337_51.IDENT-->
+<!--ADD_3337_51.NAZEV-->
+<!--ADD_3337_77.FNAME-->
+<!--ADD_3337_77.FTITUL-->
+<!--ADD_3337_77.SNAME-->
+<!--CUSTOMER.MISTO -->
+<!--CUSTOMER.PSC -->
+<!--CUSTOMER.ULICE -->
+<!--NAZEV-->
+<!--SUBJECT1-->
+```
+
+## Tabulky uživatelů (ID = 7)
+
+### Kniha jízd a cestovní příkaz
+
+```text
+<!-- COLUMN_25577_15_DATE1_w135 -->
+<!-- COLUMN_25577_15_NUMBER1_w260 -->
+<!-- COLUMN_25577_15_NUMBER2 -->
+<!-- COLUMN_25577_15_TABDATA_25577_191_w300-->
+<!-- COLUMN_25577_15_TABDATA_25577_192_w370-->
+<!-- COLUMN_25577_15_TABDATA_25577_195_w260 -->
+<!-- COLUMN_25577_8_DATE1_w135 -->
+<!-- COLUMN_25577_8_IDENT_w300-->
+<!-- COLUMN_25577_8_NUMBER2_w130-->
+<!-- COLUMN_25577_8_SUBJEKT1_w260-->
+<!-- COLUMN_25577_8_TABDATA_25577_193_w100-->
+<!-- COLUMN_25577_8_TABDATA_25577_83-->
+<!-- COLUMN_25577_8_TEXT1_w370-->
+<!-- COLUMN_25577_8_TEXT2_w260-->
+<!--DATE1-->
+<!--DATE2-->
+<!--IDENT-->
+<!--NUMBER1-->
+<!--NUMBER2-->
+<!--SUBJEKT1.ADD_25577_56-->
+<!--SUBJEKT1.ADD_25577_64-->
+<!--SUBJEKT1.IDENT-->
+<!--SUBJEKT1.NAZEV-->
+<!--TABDATA_25577_197-->
+<!--TABDATA_25577_201-->
+<!--TABDATA_25577_202-->
+<!--TABLE_25577_15_V4-->
+<!--TABLE_25577_8_V4-->
+<!--TEXT2-->
+<!--USER.ADD_25577_26-->
+<!--USER.ADD_25577_27-->
+<!--USER.ADD_25577_28-->
+<!--USER.ADD_25577_29-->
+<!--USER.EMAILNAME-->
+```
+
+### Výkaz výdajů
+
+```text
+<!-- COLUMN_25577_6_DATE1 -->
+<!-- COLUMN_25577_6_IDENT-->
+<!-- COLUMN_25577_6_NUMBER1_w150-->
+<!-- COLUMN_25577_6_SUBJEKT1_w260-->
+<!-- COLUMN_25577_6_TEXT1_w600-->
+<!--COLUMN_25577_6_PORADI-->
+<!--DATE1-->
+<!--NUMBER1-->
+<!--NUMBER2-->
+<!--TABDATA_25577_171-->
+<!--TABLE_25577_6_V3-->
+<!--TEXT1-->
+<!--USER.ADD_25577_26-->
+<!--USER.ADD_25577_28-->
+<!--USER.ADD_25577_29-->
+<!--USER.EMAILNAME-->
+```
+
+### Nabídka pronájmu
+
+```text
+<!-- COLUMN_12012_20_NUMBER2 -->
+<!-- COLUMN_12012_20_TABDATA_12012_242-->
+<!-- COLUMN_12012_20_TABDATA_12012_265-->
+<!-- COLUMN_12012_20_TEXT1 -->
+<!-- COLUMN_12012_20_TEXT2 -->
+<!-- TABDATA_12012_229.DIC-->
+<!-- TABDATA_12012_229.FIRMA -->
+<!-- TABDATA_12012_229.ICO-->
+<!-- TABDATA_12012_229.MISTO -->
+<!-- TABDATA_12012_229.ULICE -->
+<!-- TABDATA_12012_240-->
+<!-- TABLE_12012_20_V2 -->
+<!--DATE2-->
+<!--IDENT-->
+<!--LOGGEDUSER.FULLNAME-->
+<!--LOGGEDUSER.MOBIL-->
+<!--NUMBER1-->
+<!--NUMBER2-->
+<!--SUBJEKT1.ADD_12012_12-->
+<!--SUBJEKT1.ADD_12012_13-->
+<!--SUBJEKT1.ADD_12012_14-->
+<!--SUBJEKT1.ADD_12012_15-->
+<!--SUBJEKT1.ADD_12012_17-->
+<!--SUBJEKT1.ADD_12012_55-->
+<!--SUBJEKT1.ADD_12012_73-->
+<!--SUBJEKT1.ADD_12012_86-->
+<!--SUBJEKT1.ADD_12012_87-->
+<!--SUBJEKT1.ADD_12012_88-->
+<!--SUBJEKT1.ADD_12012_89-->
+<!--SUBJEKT1.ADD_12012_90-->
+<!--SUBJEKT1.IDENT-->
+<!--SUBJEKT1.IMAGE_150-->
+<!--SUBJEKT1.NAZEV-->
+<!--TEXT1-->
+```
+
+## Osoby
+
+### Karta osoby
+
+```text
+<!-- COLUMN_18014_1_COLOR -->
+<!-- COLUMN_18014_1_TEXT1 -->
+<!-- COLUMN_18014_1_TEXT2 -->
+<!-- LINKEDEVENTS -->
+<!-- LINKEDPERSONS -->
+<!-- SNAME-->
+<!-- TABLE_18014_1 -->
+<!--ADD_18014_1-->
+<!--ADD_18014_11-->
+<!--ADD_18014_21-->
+<!--ADD_18014_23-->
+<!--ADD_18014_24-->
+<!--ADD_18014_25-->
+<!--ADD_18014_5-->
+<!--ADD_18014_8-->
+<!--ADD_18014_9-->
+<!--FNAME-->
+<!--FTITUL-->
+<!--MISTO-->
+<!--PSC-->
+<!--ULICE-->
+```
+
+## Firmy
+
+### Karta firmy
+
+```text
+<!-- DIC -->
+<!-- EMAILY -->
+<!-- FIRMA -->
+<!-- ICO -->
+<!-- LINKEDEVENTS -->
+<!-- LINKEDPERSONS -->
+<!-- MISTO -->
+<!-- MOBILY -->
+<!-- PFORMA -->
+<!-- POZN -->
+<!-- PSC -->
+<!-- TELEFONY -->
+<!-- ULICE -->
+<!-- Y -->
+<!--X-->
+```
