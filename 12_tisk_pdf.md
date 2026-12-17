@@ -2,7 +2,7 @@
 
 Z dat v systému lze podle šablony Wordu sestavit doklad, smlouvu, výkaz nebo podklady k tisku. Nejprve určete, odkud uživatel tisk spustí. Stejná značka `<!--IDENT-->` může označovat číslo projektu, číslo servisního výkazu nebo číslo knihy jízd.
 
-[Rejstřík značek ze všech 11 šablon](12_tisk_pdf_znacky.md)
+[Rejstřík značek ze všech 13 šablon](12_tisk_pdf_znacky.md)
 
 ## Registrace šablony
 
@@ -71,6 +71,40 @@ Model: <!--ADD_1000_57.NAZEV-->
 Zdvih: <!--ADD_1000_57.ADD_1000_72-->
 Stavební výška: <!--ADD_1000_57.ADD_1000_73-->
 ```
+
+### YALE CZ – nasazení kupní smlouvy PNY/PNO
+
+**CONTACT Web u YALE běží na vzdáleném serveru.** Uložení DOCX do sdílené projektové složky samo o sobě neaktualizuje tiskovou šablonu na serveru. Při změně existující smlouvy postupujte takto (ověřeno 17. 12. 2026).
+
+1. Zálohujte předchozí verzi a připravte `Kupni_smlouva_PNY_PNO.docx`. Zachovejte název souboru bez mezer a diakritiky.
+2. V CONTACT Web otevřete **Správce systému → Nastavení profilu → Prodej – zakázky → Tiskové šablony**. Jde o blok `01_OBCHODNIPRIPADY`.
+3. Otevřete existující řádek **Kupní smlouva**. Přes **Vyberte soubor** vložte DOCX, ponechte zobrazovaný název i skupiny akcí a zvolte **Uložit**. Nevytvářejte druhou položku stejného názvu.
+4. Vraťte se na stejnou prodejní zakázku a zvolte **Akce → Kupní smlouva**. V nově staženém souboru porovnejte částku a měnu s kartou **Info zákazník**. Zkontrolujte měnu v článku II i III, údaje stroje, adresu místa provozu, podpisy a záruční přílohu.
+5. Pokud se změna neprojeví, ověřte blok, nahranou verzi a nově stažený výstup. Při návratu ke starší verzi nahrajte zálohu do stejné položky a zopakujte tisk.
+
+Při testu po změně souboru pouze ve sdílené složce zůstala měna prázdná. Po nahrání přes profil se na stejné zakázce objevila na obou místech hodnota CZK. Údaje zakázky se při testu neměnily.
+
+#### Pole kupní smlouvy YALE
+
+| Údaj | Značka pro přímý tisk | Zjištění |
+|---|---|---|
+| Částka smlouvy | `<!--ADD_26001_11-->` | Přenos ověřen. Měnu doplňuje samostatná značka. |
+| Měna smlouvy | `<!--ADD_1000_223-->` | Ověřeno v obou článcích. `1000_10` je jiné pole „Měna“. |
+| Číslo nabídky ze dne | `<!--ADD_1000_226-->` | Použít jedinou značku za „dle nabídky č.“. Nepřidávat `1000_69` ani další „ze dne“. Při testu bylo pole prázdné i na kartě. |
+| Spisová značka kupujícího | `<!--CUSTOMER.ADD_1000_225-->` | Dodatek firmy. Může obsahovat i název soudu. Před doplněním samostatného soudu ověřte obsah. |
+| Výrobce a model | `<!--ADD_1000_57.ADD_1000_6-->`, `<!--ADD_1000_57.NAZEV-->` | Ověřeno na zakázce s navázaným strojem. Samotné výrobní číslo v `1000_28` nenahrazuje vazbu `1000_57`. |
+| Pohon a nosnost | `<!--ADD_1000_57.ADD_1000_79-->`, `<!--ADD_1000_57.ADD_1000_171-->` | Ve zkušebním výstupu prázdné. Ověřit na kartě navázaného stroje. |
+| Místo provozu | `ADD_1000_33` s vlastnostmi `FIRMA`, `PFORMA`, `ULICE`, `PSC`, `MISTO` | Přenos ověřen. Sídlo kupujícího se čte přes `CUSTOMER` a může se lišit. |
+| Kontaktní osoba pod místem provozu | `ADD_1000_20` s vlastnostmi `FTITUL`, `FNAME`, `SNAME`, `MOBIL`, `EMAIL` | Ve zkušebním výstupu prázdné. Ověřit s vyplněnou vazbou na osobu. |
+
+Značka `<!--ADD_1000_136-->` patří v YALE k poli **Smluvní nájezd mth** u nájemní zakázky. Do této kupní smlouvy se nevkládá.
+
+#### Když se generování v LibreOffice zastaví
+
+- Vyzkoušejte na stejné zakázce funkční **Výstupní kontrolu**. Ověřte, že záznam má vyplněné potřebné vazby. Rozlišujte nedokončené generování, nenahrazenou značku a prázdnou hodnotu.
+- V jednoduchém DOCX otestujte značky v tabulce. Pokud se tisk zastaví, zkoušejte samostatně kupujícího, spisovou značku, stroj, nabídku s cenou a měnou, provozovnu a kontaktní osobu. Ve skupině, která selže, testujte po jedné značce.
+- U YALE pomohlo sestavit smlouvu ze základu fungující výstupní kontroly. Číslo smlouvy je v těle dokumentu, číslování článků je běžný text. Použity jsou jednoduché tabulky a vložené obrázky bez plovoucího ukotvení. Dokument nemá záhlaví, zápatí, formulářové prvky Wordu, vazby na vlastní XML ani komentáře. Tiskové značky ve tvaru `<!--…-->` musí zůstat viditelným textem.
+- Přesnou příčinu původního zastavení se nepodařilo izolovat. Samotné odstranění komentářů a polí nestačilo. Lokální převod do PDF ověří rozložení, ale nenahradí test generování přes **Akce** na vzdáleném serveru.
 
 ## 3. Uživatelské tabulky (ID = 7)
 

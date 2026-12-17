@@ -1,4 +1,4 @@
-# Tisk a PDF – rejstřík značek z 11 šablon
+# Tisk a PDF – rejstřík značek ze 13 šablon
 
 [Konfigurace a výklad značek](12_tisk_pdf.md)
 
@@ -185,6 +185,61 @@ Každý přehled uvádí unikátní zápisy z jedné šablony včetně mezer a v
 <!--CUSTOMER.ULICE -->
 <!--NAZEV-->
 <!--SUBJECT1-->
+```
+
+### YALE CZ – Kupní smlouva PNY/PNO
+
+`Kupni_smlouva_PNY_PNO.docx`
+
+```text
+<!-- IDENT -->
+<!--ADD_1000_20.EMAIL-->
+<!--ADD_1000_20.FNAME-->
+<!--ADD_1000_20.FTITUL-->
+<!--ADD_1000_20.MOBIL-->
+<!--ADD_1000_20.SNAME-->
+<!--ADD_1000_223-->
+<!--ADD_1000_226-->
+<!--ADD_1000_33.FIRMA-->
+<!--ADD_1000_33.MISTO-->
+<!--ADD_1000_33.PFORMA-->
+<!--ADD_1000_33.PSC-->
+<!--ADD_1000_33.ULICE-->
+<!--ADD_1000_57.ADD_1000_171-->
+<!--ADD_1000_57.ADD_1000_6-->
+<!--ADD_1000_57.ADD_1000_79-->
+<!--ADD_1000_57.NAZEV-->
+<!--ADD_26001_11-->
+<!--CUSTOMER.ADD_1000_225-->
+<!--CUSTOMER.ICO-->
+<!--CUSTOMER.MISTO-->
+<!--CUSTOMER.PSC-->
+<!--CUSTOMER.ULICE-->
+<!--SUBJECT1-->
+```
+
+### YALE CZ – Výstupní kontrola nového VZV
+
+`Vystupni_kontrola_VZV_NOVY.docx`
+
+```text
+<!-- COLUMN_6060_2_TABDATA_1000_165 -->
+<!-- COLUMN_6060_2_TEXT1 -->
+<!-- COLUMN_6060_2_TEXT2_w320-->
+<!-- IDENT -->
+<!--ADD_1000_25-->
+<!--ADD_1000_28-->
+<!--ADD_1000_33.MISTO-->
+<!--ADD_1000_33.PSC-->
+<!--ADD_1000_33.ULICE-->
+<!--ADD_1000_61-->
+<!--ADD_1000_7-->
+<!--ADD_1070_2-->
+<!--ADD_1070_5-->
+<!--MEMOOWNER.FULLNAME-->
+<!--NAZEV-->
+<!--SUBJECT1-->
+<!--TABLE_6060_2_V3 -->
 ```
 
 ## Tabulky uživatelů (ID = 7)
