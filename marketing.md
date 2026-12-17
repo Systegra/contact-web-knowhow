@@ -47,7 +47,7 @@ Ověřeno na záznamu **DEMO – Prosincový servisní přehled z HTML**. Stejn�
 
 Pro založení samostatného newsletteru podle staršího e-mailu otevřete přehled **Marketing → Emaily** a na řádku předlohy zvolte **Kopírovat**. Kopie předvyplní předmět a tělo. Pro změnu již uloženého konceptu otevřete jeho detail a zvolte **Opravit → Email**. V režimu **Soubor** použijte **Vyberte soubor**, načtěte aktualizované HTML v UTF-8 a uložte. V úzkém okně se k akcím dostanete přes tlačítko se třemi tečkami vlevo nahoře, které otevře postranní panel.
 
-Po novém načtení detailu ověřte v panelu **Tělo**, že se HTML vykresluje, tlačítko má správnou cílovou adresu a patička obsahuje odhlášení i obrázek pro trasování. Pokud má tlačítko samostatnou variantu VML pro Outlook, upravte adresu a text v HTML odkazu i ve variantě VML.
+Po novém načtení detailu ověřte v panelu **Tělo**, že se HTML vykresluje, tlačítko má správnou cílovou adresu a patička obsahuje odhlašovací odkaz. Počet trasovacích obrázků zkontrolujte v doručeném e-mailu. Pokud má tlačítko samostatnou variantu VML pro Outlook, upravte adresu a text v HTML odkazu i ve variantě VML.
 
 Při jednom založení šablony přes API se v náhledu zobrazily řetězce jako `?003C` místo vykresleného HTML, i když server vrátil ID záznamu. Nahrání původního souboru v režimu **Soubor** do stejného záznamu problém odstranilo. Uložení ověřte otevřením náhledu.
 
@@ -63,13 +63,29 @@ Dne 11. 12. 2026 jsem v provozním profilu ověřil test na jedinou adresu. Po p
 
 ## Trasování otevření a odhlášení z HTML
 
-V ručním editoru **Přidat odkaz na odhlášení newsletteru** vloží odkaz s nastaveným zobrazovaným textem. V ukázce **Ukázka 1** jsem ověřil i systémový obrázek pro trasování otevření o velikosti 1 × 1 px.
+### Příprava šablony
 
-Při přípravě externího HTML použijte prvky z daného profilu. Odhlašovací odkaz vede na `newsletter.contactweb.cz/unsubscribe`, obrázek pro trasování na `track.contactweb.cz/email`. Oba používají zástupné hodnoty `<!--MailSource.ID-->` a `<!--MailSource.TEMPLATE_ID-->` a identifikátor profilu. V atributu HTML se znaky `<` a `>` zapisují jako `&lt;` a `&gt;` a oddělovače parametrů jako `&amp;`, stejně jako ve zdroji ručního editoru.
+- **Odhlášení** vložte do patičky. V editoru použijte **Přidat odkaz na odhlášení newsletteru**. Do vlastního HTML převezměte odkaz z editoru stejného profilu. Pro `newsletter.contactweb.cz/unsubscribe` zachovejte parametry `uid`, `campaignid`, `campaignName` a `firmId`. Do `campaignName` vložte předmět aktuální šablony zakódovaný pro URL. Identifikátor profilu nepřebírejte od jiné firmy.
+- **Trasovací obrázek** o velikosti 1 × 1 px v ověřeném provozním profilu doplňuje CRM při odesílání automaticky. Do importovaného HTML jej proto ručně nepřidávejte. V doručené zprávě má být právě jeden obrázek z `track.contactweb.cz/email` s parametry `uid`, `campaignid` a `firmid`. Pozor na rozdíl mezi `firmId` u odhlášení a `firmid` u trasování.
 
-Při importu v provozním profilu jsem ověřil rozdílné názvy parametrů identifikátoru profilu. Odhlašovací odkaz z editoru obsahoval `uid`, `campaignid`, `campaignName` a `firmId`. Obrázek pro trasování obsahoval `uid`, `campaignid` a `firmid`. U odhlašovacího odkazu použijte hodnotu `campaignName` odpovídající předmětu nové šablony a při vložení do URL ji zakódujte. Po uložení a novém načtení jsem v náhledu ověřil přítomnost obou prvků.
+### Testovací a ostré odeslání
 
-Oba prvky jsem vložil do patičky e-mailu **DEMO – Prosincový servisní přehled z HTML** a po uložení a novém načtení ověřil jejich zachování. V DEMO jsem ověřil import a uložení HTML. Vyhodnocení otevření a změna odběru při skutečné rozesílce se tímto testem neověřovaly. [Nový e-mail v manuálu](https://docs.contactweb.cz/marketing/nov-e-mail) · [Načítání obrázků u příjemce](https://docs.contactweb.cz/marketing/co-vidi-pijemce).
+Při volbě **Odeslat testovací email** zůstávají v obou adresách zástupné značky. Je to očekávané chování. Podle upřesnění správce se hodnoty z tabulky `MailSource` dosazují až při ostré rozesílce. Značky v šabloně ponechte, konkrétní ID nevyplňujte ručně.
+
+| Parametr | Značka po načtení HTML | Význam při ostré rozesílce |
+| --- | --- | --- |
+| `uid` | `<!--MailSource.ID-->` | ID záznamu příjemce v tabulce `MailSource` |
+| `campaignid` | `<!--MailSource.TEMPLATE_ID-->` | ID šablony kampaně |
+
+Ve zdroji HTML zapište začátek parametrů jako `?uid=&lt;!--MailSource.ID--&gt;&amp;campaignid=&lt;!--MailSource.TEMPLATE_ID--&gt;`. V tabulce `MailSource` slouží pole `ZOBRAZENO` a `ODHLASENO` typu `DateTime` k evidenci času zobrazení a odhlášení. Testovací e-mail umožňuje ověřit podobu odkazů a počet obrázků. Zápis do těchto polí jím nelze potvrdit.
+
+### Kontrola doručené zprávy v Outlooku
+
+Dne 17. 12. 2026 obsahoval první test s ručně vloženým obrázkem dvě adresy pro trasování. Po odstranění obrázku ze zdrojového HTML obsahoval druhý test právě jednu. V obou testech zůstaly značky v odhlašovacím odkazu i trasování. Dřívější zkouška v DEMO ověřila pouze zachování ručně vložených prvků po importu.
+
+Při kontrole rozlišujte zařazení do fronty, vyplnění sloupce **Odesláno** a doručení do cílové schránky. V Outlooku pro Mac se externí obrázky zobrazily po volbě **Stáhnout externí obrázky** u dané zprávy. Porovnejte i předmět s CRM. Při tomto testu dorazila místo pomlčky `–` znak podtržítka `_`.
+
+[Nový e-mail v manuálu](https://docs.contactweb.cz/marketing/nov-e-mail) · [Načítání obrázků u příjemce](https://docs.contactweb.cz/marketing/co-vidi-pijemce).
 
 ## Oznámení o pluginu pro ChatGPT
 
