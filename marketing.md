@@ -1,6 +1,6 @@
 # Marketing v CONTACT Web
 
-Základní postupy byly ověřeny 10. 12. 2026 v profilu **DEMO Obchod**. Úprava newsletteru a testovací doručení do Outlooku byly ověřeny 11. 12. 2026 v provozním profilu. Na úvodní stránce **Marketing** jsou odkazy na **Emailové seznamy** a **Emaily** a přehledy naposledy navštívených seznamů a šablon. Levé menu dále obsahuje **Galerii** a **Automatické šablony**.
+Základní postupy byly ověřeny 10. 12. 2026 v profilu **DEMO Obchod**. Úprava newsletteru a testovací doručení do Outlooku byly ověřeny 11. 12. 2026 v provozním profilu. Na úvodní stránce **Marketing** jsou odkazy na **Emailové seznamy** a **Emaily** a přehledy naposledy navštívených seznamů a šablon. Levé menu dále obsahuje **Galerii**, **Soubory** a **Automatické šablony**.
 
 ## Emailové seznamy
 
@@ -28,6 +28,18 @@ Základní postupy byly ověřeny 10. 12. 2026 v profilu **DEMO Obchod**. Úprav
 - **Vyberte soubor** otevře výběr souboru. Galerie nabízí také plochu pro přetažení. Zkušební PNG se po nahrání zobrazilo jako miniatura. **Obnovit** znovu načte obsah. Tlačítka **Zpět** a **Další** byla při jediné stránce neaktivní.
 - Nabídka **⋮** na obrázku zobrazila **Nastavit jako hlavní** a **Smazat**. Obě položky byly zkontrolovány v nabídce. Hlavní obrázek jsem během zkoušky nepřepínal a mazání nepotvrzoval.
 - V editoru e-mailu jsem přes **Přidat obrázek** vybral zkušební PNG. V náhledu formuláře se načetl obrázek o šířce 48 px. Úpravu zkušebního e-mailu s obrázkem jsem zavřel bez uložení.
+
+## Soubory (Files) – PDF v hromadném e-mailu
+
+Hromadná rozesílka nepodporuje klasické přílohy. PDF stačí uložit jednou do cloudového úložiště **Marketing → Soubory**. Každý příjemce dostane v e-mailu odkaz na dokument.
+
+1. V **Souborech** zvolte **Vyberte soubor** nebo přetáhněte PDF do vyznačené oblasti. Rozhraní uvádí limit **5 MiB** na soubor. Nahrávání je dostupné i přímo z editoru.
+2. V těle zprávy umístěte kurzor na požadované místo. Na liště **Editoru** klikněte na **Soubory** a vyberte dokument podle názvu. Editor vloží název souboru jako odkaz. Podobně pojmenovaná volba **Soubor** slouží k načtení HTML těla zprávy.
+3. Koncept uložte a znovu otevřete. V těle zkontrolujte název odkazu a ověřte, že se otevře správné PDF.
+
+**Kdy se měří přístup k PDF?** V konceptu vede odkaz přímo na `files.contactweb.cz` a neobsahuje identifikaci příjemce. CRM jej přepíše pro konkrétního příjemce až při **ostrém odeslání**. Identifikátory do odkazu ručně nedoplňujte. Po rozesílce otevřete u daného e-mailu záložku **Příjemci**, kde najdete statistiku otevření či stažení PDF podle příjemců. Údaj **Zobrazeno** u samotného e-mailu neprokazuje otevření dokumentu.
+
+Dne 18. 12. 2026 bylo bez odeslání ověřeno vložení existujícího PDF, zachování odkazu po uložení a stažení dokumentu z odkazu. Přepis při ostré rozesílce a umístění statistiky potvrdil provozovatel CRM. Měření přístupu konkrétního příjemce nebylo součástí tohoto testu.
 
 ## Automatické a hromadné šablony
 
