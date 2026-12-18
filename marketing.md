@@ -85,6 +85,15 @@ Dne 17. 12. 2026 obsahoval první test s ručně vloženým obrázkem dvě adres
 
 Při kontrole rozlišujte zařazení do fronty, vyplnění sloupce **Odesláno** a doručení do cílové schránky. V Outlooku pro Mac se externí obrázky zobrazily po volbě **Stáhnout externí obrázky** u dané zprávy. Porovnejte i předmět s CRM. Při tomto testu dorazila místo pomlčky `–` znak podtržítka `_`.
 
+### Ověření ostré rozesílky v CRM a Outlooku
+
+Při kontrole 18. 12. 2026 se v ostré zprávě správně doplnilo oslovení i identifikátory příjemce a kampaně. Běžný spojovník `-` v předmětu zůstal zachován. Doručená zpráva obsahovala jediný trasovací obrázek. Po úplném obnovení údajů v CRM se u kontrolního příjemce zobrazil čas otevření.
+
+1. Porovnejte odesílatele, předmět a oslovení v doručené zprávě se šablonou. U každého odkazu `mailto:` ověřte po dekódování adresáta, předmět a text odpovědi včetně zvoleného termínu. Odpověď kvůli kontrole neodesílejte.
+2. Počet odkazů ověřujte ve zdrojovém HTML i v Outlooku. Outlook pro Mac může z telefonu a e-mailové adresy v podpisu automaticky vytvořit odkazy `tel:` a `mailto:`, i když jsou ve zdroji prostým textem. Odkaz pro odhlášení počítejte odděleně od odkazů v textu pozvánky.
+3. Ve zdroji doručené zprávy ověřte jediný trasovací obrázek. V jeho adrese i v odhlašovacím odkazu musí být shodné hodnoty `uid` a `campaignid` odpovídající záznamu příjemce a šabloně. Zkontrolujte také identifikátor firmy a v odhlašovacím odkazu název kampaně. Odkaz příjemce neotevírejte. Kontrola parametrů sama nepotvrzuje zápis do `ODHLASENO`.
+4. V seznamu příjemců kampaně v agendě **Marketing** použijte u volby **Obnovit informace o zobrazení a odhlášení emailů** tlačítko **Vše**. Potvrďte **Ano** a vyčkejte na hlášení o dokončení. U kontrolního příjemce ověřte čas ve sloupci **Zobrazeno** (`MailSource.ZOBRAZENO`). Zaznamenejte zvlášť čas odeslání, doručení a zobrazení. Souhrnné počty uvádějte ke chvíli kontroly. Zobrazení dokládá načtení obrázku, samo o sobě nedokládá přečtení textu.
+
 [Nový e-mail v manuálu](https://docs.contactweb.cz/marketing/nov-e-mail) · [Načítání obrázků u příjemce](https://docs.contactweb.cz/marketing/co-vidi-pijemce).
 
 ## Oznámení o pluginu pro ChatGPT
