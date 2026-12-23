@@ -92,3 +92,43 @@ Ověřeno 10. 12. 2026 v profilu DEMO na kartě firmy **Práce Liberec**. Na exi
 ## 6. Přepočet součtu u vlastníka po uložení řádku
 
 V `TABSET.BASE_SET` lze v sekci `[BASE]` nastavit `WEB_AfterPost`. Pro součet za zakázku omezte `TABROW` podle `ID, CPCT, CT, CPCX, CX`. Sloupec s vyplněným `TABDEF.FIELDNAME` může ležet přímo v `TABROW`. Hodnoty z `TABDATA` připojte přes `CPCR, CR` a vyberte správný dodatek. [Příklad zápisu do rozpočtu zakázky](priklady/procedury/Fce_DEMO_SubdodavkyDPH.md) ukazuje obě větve zápisu do `ADDITION`.
+
+## 7. Nastavení tabulek pro web a kontrola prvního uložení
+
+V `TABSET.BASE_SET` se nastavuje chování celé tabulky. V `TABDEF.BASE_SET` se nastavuje jednotlivé pole. Při úpravě doplňte klíče do existující sekce `[BASE]` a zachovejte ostatní sekce včetně podmínek podle barvy.
+
+### Ověřeno v CONTACT Web v261125 na kopii profilu půjčovny 22. 12. 2026
+
+| Příznak | Co zkontrolovat |
+|---|---|
+| Katalog vrací množství na nulu | V obou podtabulkách nabídky bez kontroly zásob se použily `ProductCount=0` a `GoBellowStock=1` spolu s `ShowLines=1` a `ParentDelete=1`. Zápis `GoBellowStock` je záměrný. Povoluje výdej do záporu. U tabulek se skutečnými skladovými pohyby nejprve ověřte pravidla skladu. |
+| Hlavička je jeden dlouhý formulář | U souvisejících polí v `TABDEF` nastavte stejnou hodnotu, např. `Skupina=Celkem`. Podmínky viditelnosti podle typu nebo barvy zůstávají samostatné. |
+| Po zadání 10 % se sleva počítá jako 0,1 % | Zkontrolujte `TABDEF.TYP` i skutečnou hodnotu v `TABDATA`. V testu pole typu celé číslo (`20`) uložilo `0.1`. Po přepnutí na procenta (`30`) a novém zadání uložilo `10`. Prověřte dřívější hodnoty odděleně. Změna definice sama staré řádky nepřepočítala. |
+| Sazba DPH se zobrazí jako 2100 % nebo je částka DPH stále 21 | Rozlište procentní sazbu a peněžní částku. U sazby ověřte typ Procenta a výchozí hodnotu. Pevnou sazbu neukládejte jako výchozí částku daně. V testu při základu 400 a sazbě 21 % vyšla DPH 84. |
+| Uloží se pouze hlavička s názvem PDF | Prověřte výsledek přenosu souboru, skutečnou cestu po dosazení značek a zápis podřízených řádků. V testu přenos do neexistující podsložky skončil HTTP 400, ačkoli v `TABFILES` již byl odkaz. Před opakováním zkontrolujte existující hlavičku. |
+
+[Postup od založení projektu po společné uložení přílohy a dvou podtabulek](Pujcovna/nabidky.md) zahrnuje také kontrolu částek v CP6.
+
+### Další volby podle dodané konfigurace
+
+Následující volby pocházejí z podkladů ke konfiguraci webu. V uvedeném testu nabídek se jednotlivě neověřovaly. Jména polí, číselné klíče a katalogová čísla v příkladech nahraďte hodnotami příslušného profilu.
+
+| `TABSET.BASE_SET` • sekce `[BASE]` | Použití |
+|---|---|
+| `TimelineChart=1` | Graf vytíženosti uživatelů z polí `DATE1`, `DATE2` a `SUBJECT1` u uživatelské tabulky. |
+| `OffersGroup=TABDATA_12345_335` | Cílové pole pro verzi objednávky při výběru produktů. |
+| `Columns=MNOZSTVI,PRODEJ_CENA_CZK` | Sloupce zobrazené při výběru produktů. |
+| `Currency=1` | Převzetí měny pro Excel z pole typu Produkt.Měna v nadřízené tabulce. |
+| `DefaultProducts` | Katalogová čísla výchozích položek podtabulky oddělená středníkem. |
+| `ShowColorbar=1` | Tlačítka barev v horní liště. |
+| `ShowPrintButton=1`, `PrintTitle=Výplatní páska` | Tlačítko tisku a nadpis tabulky při tisku. Každý klíč patří na vlastní řádek. |
+| `Username=EmailFromName` | V uživatelské tabulce zobrazit jméno z `EmailFromName` místo `FULLNAME`. |
+| `FormType=2` | Formulář dotazníku. |
+| `ItemsFromTable=1_12345_16` | Seznam hodnot čerpaný z tabulky. |
+| `LoginCheck=1` | Potvrzení hesla při editaci. |
+
+| `TABDEF.BASE_SET` • sekce `[BASE]` | Použití |
+|---|---|
+| `Layout=H` | Vodorovné zobrazení pole typu Seznam-nový. |
+| `ExportName=Množ.` | Vlastní název sloupce při exportu do Excelu. |
+| `Html=1` | Dlouhá poznámka v `TABMEMO` ve formátu HTML. |
