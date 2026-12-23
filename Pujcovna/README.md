@@ -1,10 +1,11 @@
 # Půjčovna
 
-Půjčovna je konfigurovatelné řešení pro pronájem strojů, zařízení a příslušenství v Databox CONTACT. Zákaznické profily se liší podle vybavení, způsobu předávání, měření a účtování. Tato dokumentace zachycuje postupy z referenčního profilu pro vysoušení budov k 14. 12. 2026.
+Půjčovna je konfigurovatelné řešení pro pronájem strojů, zařízení a příslušenství v Databox CONTACT. Zákaznické profily se liší podle vybavení, způsobu předávání, měření a účtování. Tato dokumentace zachycuje postupy z referenčního profilu pro vysoušení budov k 14. 12. 2026. Kapitola o nabídkách doplňuje výsledky zkoušek na kopii profilu z 22. 12. 2026.
 
 | Kde začít | Obsah |
 |---|---|
 | [Profil a datový model](profil.md) | Agendy, karty, vazby na zákazníka a stroj, klíče tabulek, původní vzorce. |
+| [Nabídky v CONTACT Web](nabidky.md) | Založení projektu a dokladu, číslování verzí, výběr z katalogu, přílohy, sleva a DPH. Postup při uložení samotné hlavičky. |
 | [Doklady a účtování](doklady.md) | Provozní pravidla a testy, 23 akcí CP6, 17 sekcí SQL, stavové kódy, přiřazení po uložení a tiskové šablony. |
 | [Migrace CP6 do CONTACT Web](migrace.md) | Akce bloků, práce s původními skripty, jejich závislosti a návrh přenosu do NexusDB. |
 
