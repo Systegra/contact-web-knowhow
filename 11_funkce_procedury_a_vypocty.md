@@ -129,6 +129,19 @@ Funkce s `MODIFIES SQL DATA` uloží výsledek do `ADDITION.VALUE`. Vyhledejte d
 
 [Ověřený příklad pro DEMO včetně SQL a testu](priklady/procedury/Fce_DEMO_SubdodavkyDPH.md)
 
+### První vložení hodnoty a čítače v NexusDB
+
+Při přímém zápisu z funkce ověřte, odkud klient bere další číslo. Kontrola musí zahrnovat i **následující uložení z webu**. V [testu nabídek](Pujcovna/nabidky.md) z 22. 12. 2026 se přepočtená částka uložila, ale při dalším založení projektu zůstal formulář v načítání a jeden dodatek chyběl. Čítač zaostával za posledním uloženým klíčem o jednu hodnotu.
+
+| Cílová tabulka | Jak porovnat čítač s uloženými klíči v testovaném profilu |
+|---|---|
+| `TABDATA` | `LASTCX.LASTCX` pro `TABLENAME='TABDATA'` a příslušné `CPCX` porovnat s `MAX(TABDATA.CD)` pro odpovídající `CPCD`. |
+| `ADDITION` | `SITESET.LASTCD` pro dané `PROFIL_CP` porovnat s `MAX(ADDITION.CD)` pro odpovídající `CPCD`. |
+
+Při přenosu SQL příkladu s `MAX(CD)+1` zkontrolujte také systémový čítač. Vyšší hodnotu čítače nesnižujte. Při vkládání rezervujte nové číslo a uložte řádek v rámci téže transakce. Při aktualizaci existujícího dodatku zachovejte jeho klíč. V různých profilech se může lišit způsob přidělování čísel. Souběžné zápisy je nutné vyzkoušet zvlášť.
+
+Po opravě se osvědčila kontrola ve třech krocích. Nejprve vložte chybějící dodatek funkcí, poté změňte zdrojový řádek a nakonec vytvořte z webu další záznam s dodatky. Zkontrolujte úplnost údajů, čítače a neměnnost částek při opakovaném uložení stejných vstupů.
+
 ## Ruční spuštění procedury tlačítkem Akce
 
 Žluté tlačítko **Akce** na kartě projektu otevře nabídku, ze které může uživatel spustit proceduru. Webové akce se nastavují v INI konfiguraci databázového bloku v `NOTEBLOCK`.
