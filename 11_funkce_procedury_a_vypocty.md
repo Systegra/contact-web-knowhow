@@ -32,15 +32,15 @@ Při deklaraci parametrů funkce se používají značky polí z Databox CONTACT
 
 | Oblast | Značky |
 |---|---|
-| Firmy (`FIRM`) | `FIRM_CPCF`, `FIRM_CF`, `FIRM_FIRMA`, `FIRM_PFORMA`, `FIRM_ULICE`, `FIRM_ULICE2`, `FIRM_MISTO`, `FIRM_PSC`, `FIRM_REGIOn`, `FIRM_STAT`, `FIRM_CS`, `FIRM_ICO`, `FIRM_SKUPINA`, `FIRM_X`, `FIRM_Y` |
+| Firmy (`FIRM`) | `FIRM_CPCF`, `FIRM_CF`, `FIRM_FIRMA`, `FIRM_PFORMA`, `FIRM_ULICE`, `FIRM_ULICE2`, `FIRM_MISTO`, `FIRM_PSC`, `FIRM_REGION`, `FIRM_STAT`, `FIRM_CS`, `FIRM_ICO`, `FIRM_SKUPINA`, `FIRM_X`, `FIRM_Y` |
 | Projekty (`NOTE`) | `NOTE_IDENT`, `NOTE_NAZEV`, `NOTE_SUBJECT1` |
-| Projekty při `AfterPost` | `NOTE_CPCN`, `NOTE_CN`, `NOTE_IDENT`, `NOTE_NAZEV`, `NOTE_ICONTYPE`, `NOTE_PRIORITY`, `NOTE_MEMOOWNER`, `NOTE_NOTES_OWNER`, `NOTE_ID1`, `NOTE_CPCX1`, `NOTE_C1` |
+| Projekty při `AfterPost` | `NOTE_CPCN`, `NOTE_CN`, `NOTE_IDENT`, `NOTE_NAZEV`, `NOTE_ICONTYPE`, `NOTE_PRIORITY`, `NOTE_MEMOOWNER`, `NOTE_NOTES_OWNER`, `NOTE_ID1`, `NOTE_CPCX1`, `NOTE_CX1` |
 | Standardní dodatky | `ADD_CPCM_CM` |
 | Tabulkové dodatky | `TABDATA_CPCM_CM`, `NUMBER1`, `NUMBER2`, `TEXT1`, `TEXT2`, `DATE1`, `DATE2`, `LOGGEDUSER_DOMNAME varchar(100)`, `TABLE_CPCR int`, `TABLE_CR int`, `TABLE_CPCX int`, `TABLE_CX int`, `TABLE_ID1 int`, `TABLE_CPCX1 int`, `TABLE_CX1 int` |
 
 Ve značkách `ADD_CPCM_CM` a `TABDATA_CPCM_CM` je `CPCM` číslo profilu dodatku a `CM` číslo dodatku v tomto profilu. Například `TABDATA_10_187` označuje dodatek `187` v profilu `10`.
 
-SQL ukázka `Fce_Firma_Mesto` deklaruje `NOTE_CX1`, zatímco v seznamu parametrů projektu pro `AfterPost` je uvedeno `NOTE_C1`. Přesná dostupnost obou značek v jednotlivých kontextech zbývá ověřit. Zápis `FIRM_REGIOn` je převzatý z dodaného seznamu. Samostatná ukázka `Fce_SYST_projDur` deklaruje `LINK_CPCN` a `LINK_CN` pro identifikaci projektu.
+Při `AfterPost` projektu se předávají parametry `NOTE_CPCX1` a `NOTE_CX1`. Parametr `NOTE_CX1` používá i ukázka `Fce_Firma_Mesto`. Samostatná ukázka `Fce_SYST_projDur` deklaruje `LINK_CPCN` a `LINK_CN` pro identifikaci projektu.
 
 ## Výchozí hodnota podle navázaného projektu
 

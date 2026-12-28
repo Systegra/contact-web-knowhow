@@ -82,11 +82,11 @@ Field Name	Type	Description
 
 `ID1`, `CPCX1`, `CX1`	Int16 / Int32	Primary Vazba ID 1 na hlavního klienta / firmu / osobu
 
-`NOTES_OWNER`	WideString(21)	Odpovědný vlastník / garanta (obchodník, projektant, technik)
+`NOTES_OWNER`	WideString(21)	Název databázového bloku, do kterého projekt patří (`NOTEBLOCK.BLOCKNAME`)
 
 `MEMO` / `MEMOTYPE`	BLOB Memo / Int16	Hlavní textová poznámka / detail (HTML nebo plain text)
 
-`MEMOOWNER`	WideString(21)	Vlastník textové poznámky
+`MEMOOWNER`	WideString(21)	Vlastník projektu – doménové jméno odpovědného uživatele (`USERSET.DOMNAME`)
 
 ---
 3. Vizuální identita a UX

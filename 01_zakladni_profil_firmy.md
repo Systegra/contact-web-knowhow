@@ -22,11 +22,11 @@ Konstrukce celého prostředí vychází z databázové tabulky **`PROFILSET`**,
 ### Přehled INI konfiguračních polí v `PROFILSET`:
 1. **`SET_COMMON`:**
    * `[ADDRESS]`: Identifikační a adresní údaje vlastní firmy.
-   * `[DUPLICITY_CHECK]`: Nastavení kontroly duplicit.
    * `[EMAIL]`: Konfigurace SMTP a odesílání pošty.
    * `[PROFILBAR]`: Systémové nastavení URL aplikace (`ContactWeb=...`) a modulů.
    * `[DOCUMENT]`: Globální pravidla pro práci s dokumenty.
 2. **`SET_FIRM`:** Konfigurace agendy Firem (názvosloví, cesty pro exporty, definice ikon, barev a výchozích stavů).
+   * `[DUPLICITY_CHECK]`: Nastavení kontroly duplicit.
 3. **`SET_PERSON`:** Konfigurace agendy Osob (názvosloví, pravidla přebírání adres z firem, šablony oslovení, definice rolí).
 4. **`SET_NOTE`:** Globální číselník ikon, priorit a přístupových práv pro Databázové bloky.
 5. **`SET_DIAR`:** Nastavení rychlého zadávání záznamů (`[EASYAPPEND]`) a formulářů.

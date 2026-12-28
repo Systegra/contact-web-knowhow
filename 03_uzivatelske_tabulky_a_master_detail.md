@@ -101,7 +101,7 @@ V `TABSET.BASE_SET` se nastavuje chování celé tabulky. V `TABDEF.BASE_SET` se
 
 | Příznak | Co zkontrolovat |
 |---|---|
-| Katalog vrací množství na nulu | V obou podtabulkách nabídky bez kontroly zásob se použily `ProductCount=0` a `GoBellowStock=1` spolu s `ShowLines=1` a `ParentDelete=1`. Zápis `GoBellowStock` je záměrný. Povoluje výdej do záporu. U tabulek se skutečnými skladovými pohyby nejprve ověřte pravidla skladu. |
+| Katalog vrací množství na nulu | V obou podtabulkách nabídky bez kontroly zásob se použily `ProductCount=0` a `GoBellowStock=1` spolu s `ShowLines=1` a `ParentDelete=1`. Zápis `GoBellowStock` je záměrný. `GoBellowStock=1` umožňuje vybrat libovolné množství bez ohledu na stav skladu a vypíná automatický odečet zásoby. U tabulek se skutečnými skladovými pohyby nejprve ověřte pravidla skladu. |
 | Hlavička je jeden dlouhý formulář | U souvisejících polí v `TABDEF` nastavte stejnou hodnotu, např. `Skupina=Celkem`. Podmínky viditelnosti podle typu nebo barvy zůstávají samostatné. |
 | Po zadání 10 % se sleva počítá jako 0,1 % | Zkontrolujte `TABDEF.TYP` i skutečnou hodnotu v `TABDATA`. V testu pole typu celé číslo (`20`) uložilo `0.1`. Po přepnutí na procenta (`30`) a novém zadání uložilo `10`. Prověřte dřívější hodnoty odděleně. Změna definice sama staré řádky nepřepočítala. |
 | Sazba DPH se zobrazí jako 2100 % nebo je částka DPH stále 21 | Rozlište procentní sazbu a peněžní částku. U sazby ověřte typ Procenta a výchozí hodnotu. Pevnou sazbu neukládejte jako výchozí částku daně. V testu při základu 400 a sazbě 21 % vyšla DPH 84. |

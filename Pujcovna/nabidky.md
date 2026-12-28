@@ -25,7 +25,7 @@ Při chybějícím pořadí vyhledejte nejvyšší pořadí **ostatních hlavič
 ## Nastavení tabulek a výpočtů
 
 - **Doklady zakázky 1620/2.** V `TABDEF.BASE_SET` v sekci `[BASE]` nastavte u součtových polí `Skupina=Celkem`. Další skupiny jsou Dodávka, Faktura a Přílohy. Zachovejte podmínky viditelnosti podle barvy, například pro číslo dodacího listu. Skupina určuje členění formuláře.
-- **Předmět nájmu 6060/2 a Služby 25000/1.** Pro nabídky bez kontroly skladové zásoby se osvědčilo toto nastavení `TABSET.BASE_SET` u obou podtabulek. Před přenosem zkontrolujte, které další typy dokladů tabulky sdílejí. `GoBellowStock` umožňuje jít do záporné zásoby.
+- **Předmět nájmu 6060/2 a Služby 25000/1.** Pro nabídky bez kontroly skladové zásoby se osvědčilo toto nastavení `TABSET.BASE_SET` u obou podtabulek. Před přenosem zkontrolujte, které další typy dokladů tabulky sdílejí. `GoBellowStock=1` umožňuje vybrat libovolné množství bez ohledu na stav skladu a vypíná automatický odečet zásoby.
 
 ```ini
 [BASE]

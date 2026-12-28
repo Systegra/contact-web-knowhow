@@ -9,7 +9,7 @@ Tento dokument detailně popisuje architekturu agendy **Diář** v systému **Da
 V názvosloví systému **CONTACT Web** existuje jasné funkční rozlišení mezi Diářem a Kalendářem:
 
 * **Kalendář (Zobrazení a navigace):** Slouží výhradně jako roční/měsíční vizuální mřížka a nástroj pro listování v čase.
-* **Diář (Časový zápisník a agenda):** Pracovní prostor pro vytváření, evidenci a řízení časových záznamů. Každý uživatel systému má svůj **vlastní osobní diář** (určený vlastnictvím `DIAROWNER`). Diáře lze mezi uživateli libovolně sdílet a plánovat do diářů kolegeneric.
+* **Diář (Časový zápisník a agenda):** Pracovní prostor pro vytváření, evidenci a řízení časových záznamů. Každý uživatel systému má svůj **vlastní osobní diář** (určený vlastnictvím `DIAROWNER`). Diáře lze mezi uživateli podle přidělených práv sdílet a plánovat do diářů kolegů.
 * **Hlavní entita (Událost):** Základní datovou jednotkou Diáře je **Událost**, která se dělí na dva typy:
   1. **Aktivity:** Časově ohraničené události, které začínají a končí v konkrétní čas a datum (např. schůzka od 9:00 do 10:30).
   2. **Úkoly:** Vícedenní nebo celodenní události, které nemají pevně stanovený přesný čas od–do, ale mají stanovený termín splnění.
@@ -22,14 +22,14 @@ Každá událost je v systému charakterizována dvěma základními atributy a 
 
 ### A. Klasifikace události
 1. **Ikona (`ICONTYPE`):** Určuje základní druh akce (např. *Telefonát / Call*, *Jednání / Schůzka*, *Úkol / Udělat*, *Konzultace*)[cite: 8, 9].
-2. **Kategorie / Stav (`EVENTTYPE` / `PRIORITA`):** Specifikuje charakter či způsob realizace:
+2. **Kategorie (`PRIORITA`):** Specifikuje charakter či způsob realizace:
    * **Směr / Místo:** *Příchozí*, *Odchozí*, *Mimo firmu*.
    * **Forma:** *Online*, *MS Teams* (plánované online schůzky)[cite: 9].
    * **Důležitost:** *Důležitá*, *Informativní*.
 
 ### B. Princip plnění a sledování nesplněných událostí
 * **„Události jsou od toho, aby se plnily.“** – Základní filozofie řízení agendy.
-* **Záznam minulosti:** Při zpětném vkládání proběhlého jednání se událost rovnou označuje jako **Splněno** (`DONE` = 1)[cite: 9].
+* **Záznam minulosti:** Při zpětném vkládání proběhlého jednání uživatel zaškrtne **Splněno**[cite: 9].
 * **Plánování do budoucna:** Nově naplánovaná událost zůstává nezaškrtnutá.
 * **Seznam nesplněných událostí:** Pokud má jakákoliv nezaškrtnutá událost datum konce v minulosti, systém ji automaticky propaguje do speciálního přehledu **Nesplněné události** (notifikační seznam upozorňující uživatele na skluz v agendě)[cite: 8, 11].
 
@@ -45,8 +45,8 @@ Uchovává strukturované řádkové atributy, časová razítka a stavové př�
 * **`DIAROWNER` & `EVENTOWNER`:** Identifikace vlastníka diáře a autora/vlastníka události (uživatelské doménové jméno)[cite: 10].
 * **`STARTDAY` & `STARTTIME` / `DURATION`:** Datum a přesný čas začátku události a její trvání[cite: 10].
 * **`DISPLAYFROM` & `DISPLAYTO`:** Rozsah zobrazení události v mřížce Diáře[cite: 10].
-* **`ICONTYPE` & `EVENTTYPE`:** Číselné kódy vybrané ikony a kategorie/stavu[cite: 10].
-* **`DONE`:** Stav splnění (0 = nesplněno, 1 = splněno)[cite: 10].
+* **`ICONTYPE` & `EVENTTYPE`:** Číselné kódy vybrané ikony a typu události (0 = aktivita/termín, 1 = úkol)[cite: 10]. Při zapnutí volby **Celý den** se `EVENTTYPE` nastaví na 1.
+* **`DONE`:** Stav splnění[cite: 10]. Při splnění se předává `done=100`, při zrušení splnění `done=0`. Pro výběr nesplněných událostí se používá rozsah 0–99.
 * **`PRIVATED`:** Příznak privátní události (skryté před ostatními uživateli s přístupem ke sdílenému diáři)[cite: 10].
 * **`ALARM` & `REPEATED`:** Nastavení notifikací/připomínek a opakování události[cite: 10].
 * **`CPCE`, `CE`, `CW` & `ID`:** Složené klíče a unikátní identifikátory záznamu[cite: 10].

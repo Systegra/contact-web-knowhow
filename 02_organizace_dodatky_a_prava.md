@@ -26,12 +26,12 @@ Pole vlastníka (`DOMNAME`) slouží jako primární filtr pro řízení příst
 
 ### Příklady INI konfigurace práv:
 * **`PROFILSET.SET_FIRM -> [ICON_SECURITY]`**:
-  * `Secured=2,5,3` – Zabezpečené ikony/statusy (přístup mají pouze uživatelé s nastavením v `USERSET`).
-  * `Confidential=4,6,5` – Důvěrné ikony (přístup má pouze vlastník firmy nebo člen povolené skupiny).
+  * `Secured=2,5,3` – Zabezpečené ikony/statusy (pro přístup k detailu firmy musí mít běžný uživatel danou ikonu povolenou v `USERSET.SET_FIRM.ICON_SECURITY.Secured`). U ikony 5 má `Secured` přednost před `Confidential`.
+  * `Confidential=4,6,5` – Důvěrné ikony (kontrola projde, pokud je přihlášený uživatel vlastníkem firmy, vlastník patří do skupiny povolené tomuto uživateli nebo firma nemá vlastníka).
 * **`PROFILSET.SET_FIRM -> [RIGHT]`**:
   * `Enabled=1`, `HideUnauthorized=1` – Skrytí neautorizovaných firem z přehledu.
 * **`USERSET.SET_FIRM -> [RIGHTS]`**:
-  * `BasicEdit=1` – Povoluje úpravu statusu, kategorie a poznámky i v režimu čtení.
+  * `BasicEdit=1` – Povoluje úpravu statusu, kategorie a poznámky i v režimu čtení. Pro jednotlivá pole mají přednost výslovně nastavená práva `StatusQuickEdit`, `CategoryQuickEdit` a `DescriptionQuickEdit`.
 * **`USERSET.SET_USER -> [RIGHTS]`**:
   * `HeadOfGroups=1000_3343` – Povoluje uživateli měnit vlastníka firmy, pokud stávající vlastník patří do dané skupiny.
 
