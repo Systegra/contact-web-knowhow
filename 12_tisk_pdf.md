@@ -2,7 +2,7 @@
 
 Z dat v systému lze podle šablony Wordu sestavit doklad, smlouvu, výkaz nebo podklady k tisku. Nejprve určete, odkud uživatel tisk spustí. Stejná značka `<!--IDENT-->` může označovat číslo projektu, číslo servisního výkazu nebo číslo knihy jízd.
 
-[Rejstřík značek ze všech 13 šablon](12_tisk_pdf_znacky.md)
+[Rejstřík značek z původních 13 šablon](12_tisk_pdf_znacky.md) · [Tisk nabídky do PDF](#tisk-nabídky-do-pdf) · [Podtabulky nabídky](#podtabulky-nabídky) · [ExportName v tisku nabídky](#exportname-v-tisku-nabídky)
 
 ## Registrace šablony
 
@@ -14,7 +14,7 @@ WEB_PRINT_Služební - Kniha jízd=ipc/Kniha-Jizd-Sluzebni.docx
 WEB_PRINT_Soukromé - Vyúčtování cesty=ipc/Kniha-Jizd-Soukrome.docx
 ```
 
-- `WEB_PRINT_` je příkaz. Text mezi ním a rovnítkem je název v nabídce systému. Může obsahovat mezery a diakritiku.
+- Za `WEB_PRINT_` následuje název v nabídce systému. Může obsahovat mezery a diakritiku. Volitelný příznak `ToPDF_` před názvem zapne [převod do PDF](#tisk-nabídky-do-pdf) a v menu se nezobrazí.
 - Za rovnítkem je cesta od kořenového adresáře šablon včetně názvu souboru. **Název souboru musí být bez mezer a bez diakritiky.**
 - Druhý řádek ukazuje registraci soukromých jízd. Samostatný vzor výkazu výdajů je jiný dokument.
 
@@ -48,6 +48,53 @@ V servisním výkazu je `<!-- IDENT -->` číslo výkazu, `<!-- DATE1 -->` datum
 | Přihlášený uživatel | `LOGGEDUSER.FULLNAME`, `LOGGEDUSER.MOBIL` |
 
 Vzor výkazu používá u „Vypracoval“ `<!-- LOGGEDUSER.SIGNATURE_70 -->` a u „Převzal“ `<!--SIGNATURE_70-->`.
+
+### Tisk nabídky do PDF
+
+Ověřeno 28. 12. 2026 v CONTACT Web v261125 na kopii [profilu půjčovny](Pujcovna/nabidky.md). Uživatel na **uloženém řádku** vybere **Tisk → Nabídka**. Web sestaví DOCX, ServerIS jej převede do PDF a výsledek se uloží do pole **Nabídka PDF** téže verze dokladu. Samotné uložení řádku tento tisk nespouští.
+
+#### Tři místa nastavení
+
+Před změnou zálohujte šablonu, dotčené sekce INI, původní přílohu a její záznamy v `TABDATA` a `TABFILES`. Následující příklady patří do **tří různých záznamů**. Upravte klíče v existujících sekcích, ostatní nastavení včetně šablon CP6 zachovejte. Názvy souboru a složky jsou ilustrační.
+
+**1. Registrace na hlavičce.** Soubor `Nabidka.docx` uložte do `Web\assets\templates\`. V `TABSET.BASE_SET` tabulky **Doklady zakázky** (`ID=4`, `CPCT=1620`, `CT=2`) nahraďte původní `WEB_PRINT_Nabídka=Nabidka.docx` tímto řádkem. Ponechte pouze jednu registraci stejnojmenné nabídky.
+
+```ini
+[DOCUMENT]
+WEB_PRINT_ToPDF_Nabídka=Nabidka.docx
+```
+
+**2. Viditelnost příkazu.** V `TABDEF.BASE_SET` pole **Typ dokladu** (`COLOR`, `1620_6`) zpřístupněte šablonu pro otevřenou i uzavřenou nabídku. Pokud sekci používáte, nastavte v ní každou nabízenou šablonu. Barvy v této sekci se vztahují k hlavičce. Výběr [řádků podtabulek](#podtabulky-nabídky) má vlastní filtr.
+
+```ini
+[PRINT_TEMPLATES_CONDITIONS]
+Nabídka=#FFFF00,#FCFA90
+```
+
+**3. Cílová příloha.** V `TABDEF.BASE_SET` pole **Nabídka PDF** na stejné hlavičce (Dokument, `TYP=102`, `CPCM=25000`, `CM=29`) nastavte vazbu na název příkazu.
+
+```ini
+[DOCUMENT]
+WebTemplates=Nabídka
+ExportDir=Nabidky
+ExportFile=[Číslo dokladu] - Nabídka
+CreateLink=0
+```
+
+- `WebTemplates` obsahuje přesný název z menu včetně diakritiky, bez `ToPDF_` a bez názvu souboru. Klient v261125 čte i `WebTemplate`. Více názvů oddělte čárkou bez mezer za čárkou. Klient vybere první odpovídající pole, proto jednu šablonu přiřaďte jedinému cíli.
+- `ExportDir` je zde existující podsložka v `DocumentDir` služby ServerIS. Účet služby do ní musí smět zapisovat. Do `ExportFile` dejte jednoznačné číslo verze dokladu. Příponu `.pdf` doplní systém. Při chybějící firmě zůstal v názvu souboru doslovný text `[Projekt.Subjekt1]`.
+- `CreateLink=0` zabránilo další kopii v Dokumentech projektu. Příloha na řádku zůstala dostupná. V testu už bylo nastaveno `SaveTabFiles=1`. Nutnost tohoto klíče se samostatně neověřovala.
+- Pro CP6 zůstaly zachovány `Templates` i `Extension=doc`. Převod jediné webové šablony zajistilo `ToPDF_`. Podle kódu v261125 umí převod vyvolat i `Extension=pdf` na cílovém poli. Taková změna se týká všech šablon směrovaných do pole.
+
+#### Převod na serveru a kontrola výsledku
+
+Testovaná verze ServerIS ve Windows hledala `LibreOffice\program\soffice.exe` pod `%ProgramFiles%` nebo `%ProgramW6432%`. Pomohla systémová instalace 64bitového LibreOffice přímo na počítači, kde běží ServerIS. Ruční převod na pracovní stanici funkčnost služby neověří.
+
+1. Na uložené zkušební nabídce spusťte **Tisk → Nabídka** a vyčkejte na hlášení **Nabídka PDF – Dokument byl vygenerován**. Název souboru se může objevit už během převodu.
+2. Znovu otevřete doklad. Z **Přílohy → Nabídka PDF** stáhněte a otevřete PDF. Ověřte číslo dokladu, obě tabulky, částky a existenci souboru v cílové složce.
+3. Pro dvojici `CPCR/CR` dané hlavičky a `CPCM/CM = 25000/29` porovnejte `TABDATA.VALUE` s `TABFILES.FILE_NAME`. Po opakovaném tisku v testu zůstala jedna vazba se stejnou dvojicí `CPCD/CD`. Ověřte i jinou verzi nabídky téhož projektu.
+
+**Při chybě „Nepodařilo se vygenerovat PDF“** zkontrolujte nejdřív umístění LibreOffice a oprávnění služby. V testu se při neúspěšném převodu vyprázdnilo `TABDATA.VALUE`, ačkoli původní soubor i vazba v `TABFILES` zůstaly. Před opakováním tisku nebo obnovou ze zálohy ověřte, ke kterému řádku a poli soubor patří.
 
 ## 2. Přímý tisk projektu přes Akce
 
@@ -165,6 +212,52 @@ V [klasifikaci firem](01_zakladni_profil_firmy.md) znamená X status a Y kategor
 
 Za značkou `TABLE` následují značky `COLUMN` se stejnou dvojicí CPCT a CT. Zachovejte pořadí sloupců. Příklady zachycují text značek, rozložení Wordu je třeba ověřit v šabloně.
 
+### Podtabulky nabídky
+
+V DOCX vložte `TABLE` jako text do vlastního odstavce. Do následujícího odstavce vypište `COLUMN` v pořadí, v jakém mají jít sloupce za sebou. Každou značku ponechte v jednom souvislém úseku textu se stejným formátováním. Klient vytvoří záhlaví i řádky dynamicky. Ve Wordu proto nepřipravujte pevnou tabulku s jedním vzorovým řádkem položky.
+
+**Předmět nájmu** má devět sloupců. Po názvu, dnech, množství a slevě následuje jednotková cena po slevě (`TABDATA_251_2`), základ, sazba DPH, DPH a cena s DPH.
+
+```text
+<!--TABLE_6060_2_V2_#FFFF00-->
+<!--COLUMN_6060_2_TEXT1_w300--> <!--COLUMN_6060_2_TABDATA_25_1_w55--> <!--COLUMN_6060_2_NUMBER2_w100--> <!--COLUMN_6060_2_TABDATA_6060_27_w65--> <!--COLUMN_6060_2_TABDATA_251_2_w120--> <!--COLUMN_6060_2_TABDATA_6060_26_w120--> <!--COLUMN_6060_2_TABDATA_6060_29_w78--> <!--COLUMN_6060_2_TABDATA_6060_30_w100--> <!--COLUMN_6060_2_TABDATA_6060_31_w122-->
+```
+
+**Služby** mají osm sloupců. Zde je `NUMBER1` jednotková cena služby. U nájmu je ve stejném poli ceníková cena, proto v předchozí ukázce chybí. Vynecháním `IDENT` v obou tabulkách odpadnou katalogová čísla pouze z tisku.
+
+```text
+<!--TABLE_25000_1_V2_#FFFF00-->
+<!--COLUMN_25000_1_TEXT2_w340--> <!--COLUMN_25000_1_NUMBER2_w82--> <!--COLUMN_25000_1_TABDATA_25000_16_w95--> <!--COLUMN_25000_1_NUMBER1_w125--> <!--COLUMN_25000_1_TABDATA_25000_17_w117--> <!--COLUMN_25000_1_TABDATA_25000_18_w85--> <!--COLUMN_25000_1_TABDATA_25000_19_w96--> <!--COLUMN_25000_1_TABDATA_25000_20_w120-->
+```
+
+- **Vzhled.** `V1` je bez mřížky v těle tabulky, `V2` má vodorovné čáry v záhlaví a vnější rámeček, `V3` má mřížku. Výchozí varianta bez označení je v tomto klientu `V1`. Podle popisu vzorových šablon má `V4` mřížku a šedé záhlaví. V kódu v261125 chybí pro `V4` samostatné nastavení rámečků, proto vzhled ověřte v PDF. Nabídka byla vyzkoušena s `V2`.
+- **Šířka.** Použijte malé `w`, například `_w200`. Klient v261125 násobí číslo deseti a výsledek předává ve dvacetinách bodu. `_w200` tedy odpovídá 100 bodům. Součet šířek v každé ukázce je 1 060 před přepočtem. Přizpůsobte jej šířce stránky po odečtení okrajů.
+- **Řádky.** `#FFFF00` na konci `TABLE` vybírá žluté položky podle jejich vlastní barvy. U uzavřené nabídky ověřte, jaké barvy si položky ponechaly. Klient v261125 žádá řádky podle `PORADI` vzestupně, pouze první stránku se 100 řádky na podtabulku. U delších dokladů ověřte i poslední položku a shodu se součty.
+- **Popis produktu.** U názvu produktu (`TYP=201`) může klient připojit pod název i popis (`TYP=217`, zde `251_1`). Před přidáním dalšího sloupce s popisem ověřte náhled.
+
+**Součet položek** čte uložené částky hlavičky. V korunové šabloně dejte do tří buněk za značku pevnou mezeru a text `Kč`. Při jiné měně změňte i popisek.
+
+| Bez DPH | DPH | Celkem s DPH |
+|---|---|---|
+| `<!--NUMBER2--> Kč` | `<!--TABDATA_25000_43--> Kč` | `<!--TABDATA_25000_35--> Kč` |
+
+### ExportName v tisku nabídky
+
+**Od ověřené verze v261229** používá klient `ExportName` přímo při sestavení záhlaví dynamických tabulek v `printToDocx`. Popisek se tak přenáší i do PDF vytvořeného z DOCX. V kódu zkontrolovaném 29. 12. 2026 není tato volba omezená na nabídku ani na konkrétní pole přílohy.
+
+V `TABDEF.BASE_SET` pole **Množství** (`6060_20`, `NUMBER2`) v tabulce **Předmět nájmu** (`6060_2`) doplňte klíč do existující sekce.
+
+```ini
+[BASE]
+ExportName=Množ.
+```
+
+Klient použije `ExportName`, pokud je vyplněný, jinak původní popisek. Vyhněte se hodnotě složené pouze z mezer. Název pole ve formuláři ponechte **Množství**. Nastavení se uplatní také při exportu do Excelu.
+
+**Starší verze v261125.** Původní klient používal `ExportName` pro Excel. Záhlaví **Množ.** v PDF bylo tehdy ověřeno s místní úpravou omezenou na Doklady zakázky (`ID=4`, `1620_2`) a pole Nabídka PDF (`25000_29`). Do v261229 tuto úpravu nepřenášejte.
+
+**Kontrola po aktualizaci.** Ověřte **Množství** ve formuláři, **Množ.** v DOCX i PDF a původní **Počet** u služby bez vlastního popisku. Zkontrolujte i další tisk, který sdílí stejné pole. U v261229 byla ověřena implementace v klientu, nový tisk přes ServerIS nebyl součástí této kontroly.
+
 ### Karta osoby bez přípony
 
 ```text
@@ -202,4 +295,4 @@ Za značkou `TABLE` následují značky `COLUMN` se stejnou dvojicí CPCT a CT. 
 2. Použijte zkušební záznam s odlišným číslem projektu a řádku, vyplněnými vazbami a více položkami. Porovnejte údaje v dokumentu se zdrojem. Opakujte s prázdnou vazbou.
 3. Zkontrolujte pořadí sloupců, zalomení stránek, diakritiku, jednotky, obrázky, podpisy a případné nenahrazené značky také ve výsledném PDF.
 
-**Meze příkladů.** Ze samotných šablon nelze určit rozdíly mezi zápisem bez přípony a variantami `_V2`, `_V3`, `_V4`, pravidla opakování řádků, význam a jednotky `_w320`, `_70` a `_150`, způsob výběru `USER`, oddělovače více spojení ani pravidla pro mezery. Způsob převodu do PDF nebyl testován. Starší servisní protokol DOC obsahuje také `<zak_Adresa>` a `<zak_ICO>`. Podpora tohoto formátu a obou odlišných značek ve webové verzi není ověřena.
+**Meze příkladů.** Zkouška převodu do PDF se týkala uložené nabídky v CONTACT Web v261125. U původních 13 šablon zbývá ověřit výchozí vzhled bez přípony, význam přípon `_70` a `_150` u obrázků a podpisů, způsob výběru `USER`, oddělovače více spojení a pravidla pro mezery. Starší servisní protokol DOC obsahuje také `<zak_Adresa>` a `<zak_ICO>`. Podpora tohoto formátu a obou odlišných značek ve webové verzi není ověřena.

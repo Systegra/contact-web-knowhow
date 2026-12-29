@@ -19,6 +19,22 @@ Podle kapitoly [Funkce, procedury a výpočty](../11_funkce_procedury_a_vypocty.
 
 Tyto vazby platí pro blok projektu. U dokladu se v CP6 používá [COLOR pole Typ dokladu v TABDEF](doklady.md). U řádku tabulky zvlášť ověřit dostupný kontext, zdroj předchozí hodnoty a pořadí spouštění.
 
+### Načtení položek nabídky do dokladu
+
+Pro rozpracovaný řádek **Dokladů zakázky** (`1620_2`) lze ve v261229 využít [akci tabulky](../03_uzivatelske_tabulky_a_master_detail.md#8-akce-v-editačním-formuláři-tabulky). Následuje návrh pro první přenos do prázdného dokladu. Názvy funkcí jsou pracovní. Přenos na databázi půjčovny dosud nebyl ověřen.
+
+```ini
+[ACTION_Načíst z nabídky]
+LoadFields=WEB_NacistHlavickuNabidky
+LoadRows=6060_2;WEB_NacistNajemNabidky;OnlyEmpty
+LoadRows=25000_1;WEB_NacistSluzbyNabidky;OnlyEmpty
+```
+
+1. Všem třem [funkcím](../11_funkce_procedury_a_vypocty.md#loadfields-a-loadrows) předejte výběr stejné zdrojové verze nabídky. Projekt `TABLE_CPCX/TABLE_CX` může mít několik nabídek. `TABLE_CPCR/TABLE_CR` patří editovanému cíli. Položky načítejte přes `PARENT_CPCR/PARENT_CR` vybrané zdrojové hlavičky a ověřte její příslušnost k projektu.
+2. V hlavičce přeneste jen požadovaná pole. Zachovejte klíče, číslo a přílohy cíle. U nájmu vracejte název jako `TEXT1`, u služeb jako `TEXT2`. Množství patří v obou případech do `NUMBER2`. `NUMBER1` je ceníková cena nájmu nebo jednotková cena služby.
+3. `OnlyEmpty` vyhodnocuje každou podtabulku zvlášť. Při dalším kliknutí může `LoadFields` znovu přepsat hlavičku, i když se položky přeskočí. Pokud už cíl obsahuje položky jiné nabídky, hrozí smíchání verzí. `Missing;IDENT.KATALOG` vynechá druhý termín téhož artiklu. Pro doplňování jednotlivých pozic použijte stabilní klíč zdrojové položky dostupný i v cíli.
+4. Na kopii vyzkoušejte dvě verze nabídky, opakované kliknutí, chybu při načítání služeb a zrušení bez uložení. Po chybě zkontrolujte předchozí změny ve formuláři. Po uložení porovnejte obě podtabulky, termíny, ceny a DPH.
+
 ## NOTEBLOCK • pět bloků s příznakem PUBLIC
 
 ### Nabídky — 01_OBCHODNIPRIPADY / OP
