@@ -156,6 +156,52 @@ Při aktualizaci klienta přeneste úpravu do nové verze a zopakujte tisk. V m�
 - **26-0002-2** obsahoval dva kusy EK2000 a službu D1. Datum 22. 12. 2026 se vytisklo u přístroje, služby i předání.
 - Obě PDF se vešla na jednu A4. V `TABFILES` byla ověřena vazba přes `CPCR/CR` hlavičky a `CPCM=25000`, `CM=30`. Příloha Nabídky zůstala v `25000_29`. Při kontrole ověřte i samotný soubor na disku a jeho obsah.
 
+## WEB Vratka v ATP
+
+Ověřeno na místním zrcadle ATP v prohlížeči a v databázi. Jde o běžnou **Vratku**. Samostatná akce CP6 **Vratka P** pracuje s položkami označenými technikem (12566463). U těch musí zůstat skutečný den převzetí technikem, i když kancelář vystaví doklad později.
+
+### Částečné vrácení předmětů nájmu
+
+1. V **Nájemních zakázkách → Doklady zakázky** založte přes **+** nový doklad typu **Nájem** (394758) a zvolte **WEB Vratka**.
+2. Zkontrolujte **Termín dodávky** (`25000_24`). Na běžné vratce znamená den vrácení. Předvyplní se dnešní datum.
+3. Na kartě **Předmět nájmu** ponechte jen skutečně vrácené kusy. U stejného typu stroje je rozlišujte podle evidenčního čísla. Ze **Služeb** odeberte vše, co se nyní nedodává.
+4. Uložte doklad. Až při uložení se přesunou vybrané původní řádky. Odebrání z rozpracovaného výběru ponechá řádek u původního dokladu. Při další vratce se znovu nabídnou dosud dodané předměty.
+5. Ověřte datum konce, počet dnů, součty a karty vrácených přístrojů.
+
+Částečné vrácení funguje po **celých řádcích**. Rozdělení množství jednoho řádku není implementováno. V CP6 je sice definována akce `Vratka-AfterPost`, ale v kontrolovaném nastavení není přiřazena ke stavu Vratka. Načtené řádky slouží k výběru. Přesun vychází z uložených hodnot původního řádku. Odečty, ceny a množství upravujte samostatně na položce.
+
+### Načtení a přesun původních řádků
+
+V `TABSET.BASE_SET` tabulky `1620_2` je akce dostupná přes `ColorActions_394758`. Výřez nastavení pro načtení hlavičky a obou podtabulek
+
+```ini
+[ACTION_WEB Vratka]
+LoadFields=ATP_VR_Hlavicka
+LoadRows=6060_2;ATP_DL_VRPredmet;OnlyEmpty
+LoadRows=25000_1;ATP_DL_VRSluzby;OnlyEmpty
+```
+
+| Podtabulka | Co se načítá ze stejné zakázky | Co se změní při uložení |
+|---|---|---|
+| Předmět nájmu `6060_2` | Všechny dodané řádky (16711680) napříč dodacími listy | Rodič přejde na vratku, stav na vráceno (8421504), `DATE2` na termín vrácení. Zůstává `DATE1` i původní číslo DL `25000_32`. |
+| Služby `25000_1` | Nabídka (65535) a navýšení (13229215) | Rodič přejde na vratku, stav na dodáno (16711680). Doplní se datum dodání a číslo vratky do `25000_31`. |
+
+Samotné `OnlyEmpty` brání opětovnému načtení do neprázdné podtabulky. Přesun zajišťuje místní úprava klienta, která rozpozná `ATP_DL_SOURCE` s předponou `VR@` a předá vybrané klíče funkci `ATP_VR_Move`. Ta před zápisem ověří příslušnost k zakázce a stav řádků. Zachová `CPCR/CR` a změní `PARENT_CPCR/PARENT_CR`. Při testu dávky s již vráceným a dosud dodaným řádkem vrátila 0 bez přesunu. Po aktualizaci klienta ověřte i [WEB Dodák](#web-dodák-v-atp).
+
+### Uvolnění přístrojů a výpočet spotřeby
+
+- U vybraného přístroje se kontroluje vazba na zákazníka a existence jiného aktivního dodaného řádku. Pokud přístroj není dál dodán a zákazník odpovídá nebo je karta už volná, nastaví se ikona 43 a vyčistí se vazba `ID1/CPCX1/CX1`. Karty vynechaných kusů se nemění. Při nesouladu karty a řádku zkontrolujte obě evidence.
+- V `WEB_AfterPost` hlavičky i obou podtabulek následuje po `ATP_DL_Post` funkce `ATP_VR_Post` a poté `ATP_WEB_Finance`. Dny zahrnují začátek i konec nájmu. Konečné ceny a DPH ověřte po uložení. Do **Celkem vratky** (`6060_58`) vstupuje `NUMBER2` bez DPH.
+- **Spotřeba** v hlavičce (`251_13`) sčítá hodnoty `251_11` pouze u položek s vyplněným koncovým stavem `251_10`. Chybějící řádek, NULL, prázdný text i samotné mezery se vynechají. Výslovně zadaná **0 je platný odečet**. Filtr nemění uloženou hodnotu na položce. Při chybějícím odečtu proto může položka stále ukazovat zápornou hodnotu, která do součtu nevstoupí.
+
+### Ověření částečné vratky v ATP
+
+Na zakázce **P26 0168** se 29. 12. 2026 uložila vratka **P26 0168-3**. Ze čtyř předmětů se vrátily VE4 č. 852 a OST5, ze služeb se dodala D1. Přibyla pouze hlavička. Přístroj č. 852 se uvolnil, č. 603 zůstal přiřazený. Karta č. 777 byla volná již před testem navzdory dodanému řádku a zůstala beze změny.
+
+Nájem činil 18 500 Kč, služby 400 Kč, DPH 3 969 Kč a celkem s DPH 22 869 Kč. VE4 č. 852 měl počáteční stav 164 bez koncového odečtu. Po přepočtu klesla spotřeba hlavičky z −180,4 na 0 kWh beze změny cen. Na dočasných datech prošel vyplněný i nulový odečet, chybějící a prázdný se vynechaly.
+
+Další vratka nabídla pouze VE4 č. 603, TTK125 č. 777 a služby P1, P12 a P4. Druhý doklad byl po kontrole výběru zrušen.
+
 ## Finance na kartě zakázky v ATP
 
 V místním zrcadle ATP přepočítává `ATP_WEB_Finance` po uložení dokladu nebo položky osm dodatků ve skupině **Finance**. Vychází z výrazů `ADDSET.BASE_SET` v CP6 pro `ID=44`. Při každém spuštění sečte aktuální data celé zakázky. Opakované uložení téhož Dodáku tak částky nezdvojí.
