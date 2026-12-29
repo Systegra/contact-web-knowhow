@@ -80,6 +80,82 @@ LoadRows=25000_1;ATP_DL_SluzbyMove;OnlyEmpty
 
 U starších testů s kopírováním bylo nutné po záloze ručně spárovat čtyři kopie služeb s originály. Nová funkce staré duplicity automaticky neopravuje. Samotná shoda katalogového čísla k takové opravě nestačí.
 
+## Tisk dodacího listu v CONTACT Web
+
+Na zrcadle ATP ověřeno 29. 12. 2026. V **Dokladech zakázky** otevřete uložený dodací list, zvolte **Tisk → Dodací list** a vyčkejte na hlášení „Dodací list PDF - Dokument byl vygenerován“. PDF se uloží do dodatku **Dodací list PDF** (`25000_30`) dané hlavičky. Převod se spouští volbou tisku, nikoli samotným uložením akce WEB Dodák.
+
+### Nastavení tisku a přílohy
+
+Webová šablona `ATP-Dodaci-list.docx` vychází z původní `ATP-Dodací list.dot` z CP6. Patří do `Web/assets/templates` na serveru. Následující výřezy patří do tří různých záznamů pro `ID=4`, `CPCT=1620`, `CT=2`. Při doplnění zachovejte ostatní klíče, zejména tisk Nabídky.
+
+**1. TABSET.BASE_SET — Doklady zakázky**
+
+```ini
+[DOCUMENT]
+WEB_PRINT_ToPDF_Dodací list=ATP-Dodaci-list.docx
+```
+
+**2. TABDEF.BASE_SET — Typ dokladu `1620_6`**
+
+```ini
+[PRINT_TEMPLATES_CONDITIONS]
+Dodací list=#0000FF,#9DB7E8
+```
+
+Barvy odpovídají otevřenému (16711680) a uzavřenému (15251357) dodacímu listu. Podmínka nabídky tisku je oddělená od podmínky zobrazení pole přílohy v editoru. Pole `25000_30` zůstalo v editoru viditelné jen pro otevřený dodací list. **Tisk uzavřeného dodacího listu je nastavený, prakticky zatím neověřený.**
+
+**3. TABDEF.BASE_SET — Dodací list PDF `25000_30`**
+
+```ini
+[DOCUMENT]
+WebTemplates=Dodací list
+Templates=25000_3
+ExportDir=ATP-Dodaci-listy
+ExportFile=[Číslo dokladu] - Dodací list
+Extension=pdf
+CreateLink=0
+SaveTabFiles=1
+```
+
+Název **Dodací list** musí souhlasit ve všech třech záznamech. `Templates=25000_3` zachovává vazbu pro CP6. Nastavení exportu je sdílené s CP6. Před nasazením zálohujte původní hodnoty a ověřte cesty pro oba klienty. Na zrcadle používá ServerIS k převodu LibreOffice a soubory ukládá do `C:\ATP-Dodaci-listy`. Ověřte instalaci LibreOffice, existenci složky a práva účtu služby k zápisu. Jednoduchá cesta a název podle čísla dokladu fungují i při nevyplněném odběrateli.
+
+### Značky DOCX a podpisové sloupce
+
+Číslo dokladu v titulku i záhlaví používá `<!--IDENT-->`, číslo zakázky `<!--SUBJEKT.IDENT-->` a termín předání `<!--TABDATA_25000_24-->`. Údaje odběratele se čtou z `SUBJEKT.CUSTOMER`, místo zápůjčky z názvu a dodatků zakázky. Před tiskem zkontrolujte odběratele, kontakt a termín.
+
+Obě tabulky vytváří web dynamicky. Značku `TABLE` vložte do vlastního odstavce a příslušné značky `COLUMN` do následujícího odstavce. `V4` zapíná šedé záhlaví a mřížku. V ověřeném sestavení určuje šířku přípona `_w` s číslem. Řádky se načítají podle rodičovských klíčů konkrétního dokladu, v pořadí `PORADI`, bez filtru barvy položky. To je důležité u částečných dodávek.
+
+**Předmět nájmu**
+
+```text
+<!--TABLE_6060_2_V4-->
+<!--COLUMN_6060_2_DATE1_w115--> <!--COLUMN_6060_2_IDENT_w88--> <!--COLUMN_6060_2_TEXT1_w270--> <!--COLUMN_6060_2_NUMBER2_w70--> <!--COLUMN_6060_2_SUBJEKT1_w113--> <!--COLUMN_6060_2_DL_PREDANO_w135--> <!--COLUMN_6060_2_DL_DATUM_w117--> <!--COLUMN_6060_2_DL_VRACENO_w138-->
+```
+
+**Služby**
+
+```text
+<!--TABLE_25000_1_V4-->
+<!--COLUMN_25000_1_DATE1_w125--> <!--COLUMN_25000_1_IDENT_w100--> <!--COLUMN_25000_1_TEXT2_w455--> <!--COLUMN_25000_1_NUMBER2_w85--> <!--COLUMN_25000_1_TABDATA_25000_16_w110--> <!--COLUMN_25000_1_DL_POTVRZENI_w171-->
+```
+
+| Tiskové pole | Účel na papíře |
+|---|---|
+| `DL_PREDANO` | Potvrzení dodání konkrétního předmětu |
+| `DL_DATUM` | Ručně vyplněné datum vrácení |
+| `DL_VRACENO` | Potvrzení vrácení konkrétního předmětu |
+| `DL_POTVRZENI` | Potvrzení provedení služby |
+
+**Podpisové sloupce vyžadují místní rozšíření tiskového modulu.** Jde o prázdné buňky pro ruční vyplnění, bez zápisu do databáze. Samotné přenesení DOCX a INI na jinou instalaci nestačí. Rozšíření v `printToDocx` se aktivuje pro hlavičku `1620_2`, pokud daná tabulka obsahuje `DL_PREDANO` nebo `DL_POTVRZENI`. Používá kopii definic sloupců s tiskovými názvy v `ExportName`, ponechává prostor pro podpis, opakuje záhlaví a omezuje dělení řádků mezi stránky. Při chybějícím `DATE1` nebo hodnotě 30. 12. 1899 použije termín dodávky z hlavičky. Pokud chybí i ten, zůstane datum prázdné.
+
+Při aktualizaci klienta přeneste úpravu do nové verze a zopakujte tisk. V místním projektu ATP jsou podklady `dodak-sablona.py`, `dodak-tisk.cjs`, `dodak-tisk.sql` a záloha `output/zalohy/dodak-tisk-261229`. Zálohy nastavení v zrcadle mají názvy `ATP_DLTiskS29` a `ATP_DLTiskD29`.
+
+### Ověření výstupu v prohlížeči a ATP
+
+- **P26 0171-3** obsahoval tři řádky nájmu a tři služby. Výtisk zachoval prázdná místa pro potvrzení a nevyplněná data.
+- **26-0002-2** obsahoval dva kusy EK2000 a službu D1. Datum 22. 12. 2026 se vytisklo u přístroje, služby i předání.
+- Obě PDF se vešla na jednu A4. V `TABFILES` byla ověřena vazba přes `CPCR/CR` hlavičky a `CPCM=25000`, `CM=30`. Příloha Nabídky zůstala v `25000_29`. Při kontrole ověřte i samotný soubor na disku a jeho obsah.
+
 ## Finance na kartě zakázky v ATP
 
 V místním zrcadle ATP přepočítává `ATP_WEB_Finance` po uložení dokladu nebo položky osm dodatků ve skupině **Finance**. Vychází z výrazů `ADDSET.BASE_SET` v CP6 pro `ID=44`. Při každém spuštění sečte aktuální data celé zakázky. Opakované uložení téhož Dodáku tak částky nezdvojí.
@@ -225,4 +301,4 @@ Dotazy 11–16 vybírají podle projektu, tabulky a **obou nulových rodičovsk�
 | Vyúčtování | 251_1, 251_4 |
 | Uzavřený DL | prázdné přiřazení |
 
-Šablony jsou odkazy z konfigurace. Obsah a výstup konkrétních souborů nebyl porovnán.
+Tabulka zachycuje původní vazby CP6. Nastavení a zkoušky webové šablony popisuje oddíl [Tisk dodacího listu v CONTACT Web](#tisk-dodacího-listu-v-contact-web).
