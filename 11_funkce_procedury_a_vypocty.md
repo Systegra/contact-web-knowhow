@@ -142,6 +142,38 @@ Při přenosu SQL příkladu s `MAX(CD)+1` zkontrolujte také systémový číta
 
 Po opravě se osvědčila kontrola ve třech krocích. Nejprve vložte chybějící dodatek funkcí, poté změňte zdrojový řádek a nakonec vytvořte z webu další záznam s dodatky. Zkontrolujte úplnost údajů, čítače a neměnnost částek při opakovaném uložení stejných vstupů.
 
+## LoadFields a LoadRows
+
+V klientu **v261229** mohou [akce v editačním formuláři tabulky](03_uzivatelske_tabulky_a_master_detail.md#8-akce-v-editačním-formuláři-tabulky) volat funkce NexusDB s výsledkem `RETURNS TABLE READS SQL DATA`. Parametry klient čte z deklarace funkce a hodnoty doplňuje z právě editované hlavičky, a to i při načítání do podtabulky. Funkce dostane i změny provedené předchozími příkazy, pokud pro ně deklaruje parametry.
+
+| Parametry | Zdroj |
+|---|---|
+| `TABLE_CPCT`, `TABLE_CT` | Definice editované tabulky |
+| `TABLE_CPCR`, `TABLE_CR` | Editovaný řádek. U nového řádku počítejte i s nulami. |
+| `TABLE_CPCX`, `TABLE_CX` | Vlastník řádku, například projekt |
+| `TABLE_ID1`, `TABLE_CPCX1`, `TABLE_CX1` | Typ a klíče navázaného subjektu |
+| `IDENT`, `COLOR`, `USERDOMNAME` | Katalogové číslo, pokud ho `IDENT` obsahuje, číselná barva a `USER.DOMNAME` z řádku |
+
+**LoadFields** přijímá pouze název funkce. Výsledek musí mít **právě jeden řádek**. Nula i více řádků v izolovaném testu vyvolaly chybu. Klient přiřadí vrácená pole hlavičce. Vracejte jen sloupce, které chcete změnit. Příklad výsledku funkce `WEB_NacistHlavickuObjednavky` používá ilustrační zdroj `#temp_table`.
+
+```sql
+RETURN SELECT TOP 1 'Servisní zakázka' AS TEXT1,
+       1500 AS NUMBER1, 5 AS TABDATA_1964_25
+FROM #temp_table;
+```
+
+`TOP 1` nezajistí výsledek pro prázdný zdroj. Při výběru konkrétní objednávky použijte jednoznačný klíč.
+
+**LoadRows** přijímá identifikaci cílové podtabulky, název funkce a případně [režim načtení a klíč](03_uzivatelske_tabulky_a_master_detail.md#režimy-loadrows). Příklad těla funkce `WEB_NacistPolozkyObjednavky(TABLE_CPCX INTEGER, TABLE_CX INTEGER)` pro podtabulku, kde množství patří do `NUMBER1`, vybírá položky jednoho vlastníka.
+
+```sql
+RETURN SELECT KATALOG AS IDENT, MNOZSTVI AS NUMBER1, NAZEV AS TEXT1
+FROM #temp_table
+WHERE CPCX = TABLE_CPCX AND CX = TABLE_CX;
+```
+
+Nahraďte zdroj skutečnou tabulkou a aliasy přizpůsobte definici cíle. U obou příkazů musí každý vrácený řádek mít alespoň jedno rozpoznané pole. U více dokladů téhož vlastníka doplňte podmínku pro příslušný zdrojový doklad.
+
 ## Ruční spuštění procedury tlačítkem Akce
 
 Žluté tlačítko **Akce** na kartě projektu otevře nabídku, ze které může uživatel spustit proceduru. Webové akce se nastavují v INI konfiguraci databázového bloku v `NOTEBLOCK`.

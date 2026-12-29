@@ -19,7 +19,7 @@ Ověřeno 28. 12. 2026 v CONTACT Web v261125 na kopii profilu. Před prvním tes
 1. Uložte změny položek a v **Dokladech zakázky** otevřete správnou verzi podle čísla dokladu. Vyberte **Tisk → Nabídka**.
 2. Vyčkejte na potvrzení o vygenerování dokumentu. Doklad znovu otevřete a z **Přílohy → Nabídka PDF** (`25000_29`) stáhněte PDF.
 3. Porovnejte [Předmět nájmu a Služby](../12_tisk_pdf.md#podtabulky-nabídky) s položkami daného dokladu. V testu vyšel nájem 500 Kč a služba 400 Kč. PDF uvádělo **900 Kč bez DPH, 189 Kč DPH a 1 089 Kč s DPH**. Druhý tisk nevytvořil další vazbu na přílohu.
-4. V obou tabulkách chybí katalogové číslo. U nájmu se tiskne jednotková cena po slevě, ceníková cena se vynechává. Zkrácené záhlaví **Množ.** při zachování **Množství** ve formuláři vyžadovalo [místní podporu ExportName](../12_tisk_pdf.md#exportname-v-tisku-nabídky).
+4. V obou tabulkách chybí katalogové číslo. U nájmu se tiskne jednotková cena po slevě, ceníková cena se vynechává. Zkrácené záhlaví **Množ.** při zachování **Množství** ve formuláři vyžadovalo ve verzi v261125 místní úpravu. Klient v261229 už [podporuje ExportName přímo v tisku](../12_tisk_pdf.md#exportname-v-tisku-nabídky).
 
 Pokud příkaz chybí, prověřte registraci šablony a barvu dokladu. Pokud se PDF neuloží, zkontrolujte podle [návodu pro tisk do PDF](../12_tisk_pdf.md#tisk-nabídky-do-pdf) název v `WebTemplates`, instalaci LibreOffice na serveru, cílovou složku a vazbu na přílohu.
 

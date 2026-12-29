@@ -130,5 +130,41 @@ Následující volby pocházejí z podkladů ke konfiguraci webu. V uvedeném te
 | `TABDEF.BASE_SET` • sekce `[BASE]` | Použití |
 |---|---|
 | `Layout=H` | Vodorovné zobrazení pole typu Seznam-nový. |
-| `ExportName=Množ.` | Vlastní název sloupce při exportu do Excelu. Pro záhlaví DOCX a PDF nabídky ve verzi v261125 byla nutná [místní úprava tisku](12_tisk_pdf.md#exportname-v-tisku-nabídky). Název ve formuláři zůstal stejný. |
+| `ExportName=Množ.` | Vlastní název sloupce při exportu do Excelu. Klient v261229 jej používá i pro [záhlaví tabulky v DOCX a navazujícím PDF](12_tisk_pdf.md#exportname-v-tisku-nabídky). Název pole ve formuláři se nemění. |
 | `Html=1` | Dlouhá poznámka v `TABMEMO` ve formátu HTML. |
+
+## 8. Akce v editačním formuláři tabulky
+
+V CONTACT Web **v261229** se tlačítka pro editovaný řádek definují v `TABSET.BASE_SET` příslušné tabulky. Text za `ACTION_` je název tlačítka. Příklad předpokládá existenci obou [SQL funkcí pro načtení dat](11_funkce_procedury_a_vypocty.md#loadfields-a-loadrows) a podtabulky `1000_5`.
+
+```ini
+[ACTION_Načíst díly z objednávky]
+SetField=INSPECTOR.TEXT1=Servisní zakázka
+SetField=INSPECTOR.NUMBER1=100
+SetField=INSPECTOR.DATE1=0
+SetField=INSPECTOR.DATE2=7
+SetField=INSPECTOR.1964_25=5
+LoadFields=WEB_NacistHlavickuObjednavky
+LoadRows=1000_5;WEB_NacistPolozkyObjednavky;OnlyEmpty
+SetField=INSPECTOR.COLOR=6869368
+```
+
+- Zachovejte pořadí, opakované klíče, přesný zápis příkazů a konce řádků CRLF. Komentáře za hodnotou vynechte. Klient čeká na dokončení každého kroku. Jestliže `LoadFields` vrátí `NUMBER1=1500`, přepíše předchozích 100.
+- `SetField` zapisuje do formuláře. Pro datum typu `50` je hodnota posun ve dnech od dneška, tedy 0 pro dnešek a 7 pro datum za týden. U dodatku odpovídá `INSPECTOR.1964_25` poli `TABDATA_1964_25`. Barvu typu `21` zadávejte jako číslo.
+- Dostupnost lze omezit v `TABDEF.BASE_SET` pole `COLOR` v sekci `[ACTIONS]` například pomocí `ColorActions_65535=Načíst díly z objednávky`. Více názvů oddělte čárkou bez přidaných mezer. Chybějící klíč pro barvu výběr akcí neomezí.
+- Akce s načítáním vyžaduje povolené ukládání formuláře. `LoadRows` vyhledá podtabulku podle `CPCT_CT`, může otevřít její kartu a čeká na načtení řádků. Před vložením volá výpočty dodatků. Ověřte výsledek ve formuláři a po uložení znovu načtěte doklad.
+
+### Režimy LoadRows
+
+Pro jedno načtení vyberte **jednu** z následujících variant. Každý další řádek `LoadRows` v akci je další samostatný příkaz.
+
+| Příkaz | Chování |
+|---|---|
+| `LoadRows=1000_5;WEB_NacistPolozkyObjednavky` | Výchozí režim `OnlyEmpty`. |
+| `LoadRows=1000_5;WEB_NacistPolozkyObjednavky;OnlyEmpty` | Pokud už v cíli existuje řádek, klient přeskočí i volání této funkce. |
+| `LoadRows=1000_5;WEB_NacistPolozkyObjednavky;Append` | Přidá všechny vrácené položky včetně duplicit. |
+| `LoadRows=1000_5;WEB_NacistPolozkyObjednavky;Missing;IDENT.KATALOG` | Přidá jen první výskyt každého dosud chybějícího katalogového čísla. Existující řádky neaktualizuje. |
+
+`Missing` prochází cestu ke klíči v naformátovaném řádku. Zde jde o vlastnost `KATALOG` objektu `IDENT`. Chybějící klíč, `null`, prázdný řetězec nebo objekt místo hodnoty v načítané položce vyvolá chybu. Číslo a text se stejnými číslicemi jsou různé klíče.
+
+**Izolovaný test v261229 ze dne 29. 12. 2026.** Pro vstup A, A, B se dvěma různými termíny A zůstaly po dvou načteních v režimu `OnlyEmpty` tři řádky, při `Append` šest a při `Missing;IDENT.KATALOG` pouze první A a B. Test použil skutečnou obsluhu příkazů s náhradou SQL, formátování a datové tabulky. Zápis do databáze nebyl součástí testu. Viz [přenos položek nabídky](Pujcovna/migrace.md#načtení-položek-nabídky-do-dokladu).

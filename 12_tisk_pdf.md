@@ -243,24 +243,20 @@ V DOCX vložte `TABLE` jako text do vlastního odstavce. Do následujícího ods
 
 ### ExportName v tisku nabídky
 
-V původním klientu **v261125** čte `ExportName` export do Excelu. Tisk přes `printToDocx` bere pro běžná záhlaví `TABDEF.NAME`. Samotné nastavení INI tedy v této verzi ke zkrácení textu v DOCX a PDF nestačí.
+**Od ověřené verze v261229** používá klient `ExportName` přímo při sestavení záhlaví dynamických tabulek v `printToDocx`. Popisek se tak přenáší i do PDF vytvořeného z DOCX. V kódu zkontrolovaném 29. 12. 2026 není tato volba omezená na nabídku ani na konkrétní pole přílohy.
 
-Do `TABDEF.BASE_SET` pole **Množství** (`6060_20`, `NUMBER2`, `TYP=205`) v tabulce **Předmět nájmu** (`6060_2`) doplňte do existující sekce tento klíč. Název pole ve formuláři ponechte beze změny.
+V `TABDEF.BASE_SET` pole **Množství** (`6060_20`, `NUMBER2`) v tabulce **Předmět nájmu** (`6060_2`) doplňte klíč do existující sekce.
 
 ```ini
 [BASE]
 ExportName=Množ.
 ```
 
-**Místní úprava klienta** vybírá popisek už při sestavení záhlaví DOCX. Omezení je dáno současně tabulkou **Doklady zakázky** a cílovým polem **Nabídka PDF**. Proměnné `table`, `documentField` a `field` v příkladu označují definici hlavičky, cílové pole dokumentu a právě tištěný sloupec podtabulky.
+Klient použije `ExportName`, pokud je vyplněný, jinak původní popisek. Vyhněte se hodnotě složené pouze z mezer. Název pole ve formuláři ponechte **Množství**. Nastavení se uplatní také při exportu do Excelu.
 
-```js
-const nabidka = +table.ID === 4 && +table.CPCT === 1620 && +table.CT === 2
-  && +documentField?.CPCM === 25000 && +documentField?.CM === 29
-const popisek = (nabidka && field.BASE_SET?.BASE?.ExportName?.trim()) || field.NAME
-```
+**Starší verze v261125.** Původní klient používal `ExportName` pro Excel. Záhlaví **Množ.** v PDF bylo tehdy ověřeno s místní úpravou omezenou na Doklady zakázky (`ID=4`, `1620_2`) a pole Nabídka PDF (`25000_29`). Do v261229 tuto úpravu nepřenášejte.
 
-Pravidlo mění jen text záhlaví. Prázdný nebo chybějící `ExportName` vrátí původní jméno. Ve formuláři zůstává **Množství**, v nabídce se vytiskne **Množ.** a u služby zůstane **Počet**. Po aktualizaci webu ověřte, zda nová verze už umí `ExportName` přímo a zda aktualizace místní úpravu nepřepsala. Zkontrolujte formulář, PDF nabídky a tisk jiného typu dokladu.
+**Kontrola po aktualizaci.** Ověřte **Množství** ve formuláři, **Množ.** v DOCX i PDF a původní **Počet** u služby bez vlastního popisku. Zkontrolujte i další tisk, který sdílí stejné pole. U v261229 byla ověřena implementace v klientu, nový tisk přes ServerIS nebyl součástí této kontroly.
 
 ### Karta osoby bez přípony
 
