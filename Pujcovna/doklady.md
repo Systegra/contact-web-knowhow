@@ -202,6 +202,73 @@ Nájem činil 18 500 Kč, služby 400 Kč, DPH 3 969 Kč a celkem s DPH 22 869 K
 
 Další vratka nabídla pouze VE4 č. 603, TTK125 č. 777 a služby P1, P12 a P4. Druhý doklad byl po kontrole výběru zrušen.
 
+## Tisk vratného listu v CONTACT Web
+
+V **Dokladech zakázky** otevřete uloženou vratku a zvolte **Tisk → Vratka**. ServerIS převede sestavu přes LibreOffice do PDF a přiřadí ji k hlavičce stejného dokladu. Soubor najdete na kartě **Přílohy → Vratka PDF** (`25000_42`). Převod spouští volba tisku. Samotné uložení akce [WEB Vratka](#web-vratka-v-atp) PDF nevytváří.
+
+### Šablona a podpisové sloupce
+
+Šablona `ATP-Vratny-list.docx` vychází z `ATP-Vratný list.dot` z CP6. Vložte ji do `Web/assets/templates` na serveru. Číslo vratky v titulku a záhlaví používá `<!--IDENT-->`, číslo zakázky `<!--SUBJEKT.IDENT-->` a poznámka `<!--TEXT2-->`. Údaje odběratele se načítají ze `SUBJEKT.CUSTOMER`. Nevyplněné údaje o kontaktu, telefonu a objednávce zůstávají prázdné.
+
+Obě tabulky vybírají položky podle vazby na konkrétní vratku bez filtru barvy. Předměty mají stav vráceno, služby dodáno. Při částečném vrácení se tak vytisknou jen řádky přesunuté na tuto vratku. Datum vrácení je **Datum do** (`DATE2`) jednotlivého předmětu. U služby se používá **Datum dodání** (`DATE1`).
+
+Do DOCX patří značka `TABLE` do vlastního odstavce a všechny odpovídající značky `COLUMN` do následujícího skrytého odstavce. Verze `V4` zobrazuje šedé záhlaví a mřížku. Níže jsou přesné značky včetně šířek z ověřené šablony.
+
+**Vrácení**
+
+```html
+<!--TABLE_6060_2_V4-->
+<!--COLUMN_6060_2_DATE2_w144--> <!--COLUMN_6060_2_IDENT_w107--> <!--COLUMN_6060_2_TEXT1_w365--> <!--COLUMN_6060_2_NUMBER2_w85--> <!--COLUMN_6060_2_SUBJEKT1_w135--> <!--COLUMN_6060_2_DL_VRACENO_w210-->
+```
+
+**Služby**
+
+```html
+<!--TABLE_25000_1_V4-->
+<!--COLUMN_25000_1_DATE1_w144--> <!--COLUMN_25000_1_IDENT_w107--> <!--COLUMN_25000_1_TEXT2_w500--> <!--COLUMN_25000_1_NUMBER2_w85--> <!--COLUMN_25000_1_VR_POTVRZENI_w210-->
+```
+
+`DL_VRACENO` (**Potvrzení vrácení**) a `VR_POTVRZENI` (**Potvrzení služby**) jsou prázdné tiskové sloupce pro ruční podpis u každého řádku. Nevytvářejí pole v ATP. Místní úprava tiskového modulu rozpoznává obě značky, nastavuje popisek **Datum vrácení**, opakování záhlaví a minimální výšku řádků pro podpis. Při přechodu na novou verzi klienta ověřte podporu obou značek i [tisk dodacího listu](#tisk-dodacího-listu-v-contact-web). Samotná kopie DOCX tuto podporu nezajistí.
+
+### Automatické uložení do Vratka PDF
+
+V profilu ATP jde o tři samostatné záznamy pro `ID=4`, `CPCT=1620`, `CT=2`. Před změnou zálohujte původní hodnoty. Do stávajících sekcí doplňte příslušné klíče a zachovejte tisk Nabídky i Dodacího listu. Název `Vratka` musí souhlasit ve všech třech záznamech.
+
+**1. TABSET.BASE_SET — Doklady zakázky**
+
+```ini
+[DOCUMENT]
+WEB_PRINT_ToPDF_Vratka=ATP-Vratny-list.docx
+```
+
+**2. TABDEF.BASE_SET — Typ dokladu `1620_6`**
+
+```ini
+[PRINT_TEMPLATES_CONDITIONS]
+Vratka=#808080,#BFBFBF
+```
+
+**3. TABDEF.BASE_SET — Vratka PDF `25000_42`**
+
+```ini
+[DOCUMENT]
+WebTemplates=Vratka
+Templates=25000_6
+ExportDir=ATP-Vratky
+ExportFile=[Číslo dokladu] - Vratný list
+Extension=pdf
+CreateLink=0
+SaveTabFiles=1
+```
+
+`Templates=25000_6` zachovává vazbu na šablonu CP6. Nastavení exportu je společné s CP6. Na zrcadle se PDF ukládá do `C:\ATP-Vratky`. Před přenosem ověřte cílovou složku pro oba klienty, oprávnění služby k zápisu a dostupnost LibreOffice. Při diagnostice zkontrolujte soubor na disku i vazbu v `TABFILES` podle `CPCR/CR` hlavičky a `CPCM=25000, CM=42`.
+
+### Ověření tisku částečné vratky
+
+Dne 29. 12. 2026 byl na zrcadle ATP v prohlížeči vytištěn doklad **P26 0168-3** (`16990/218`). Jednostránkové PDF obsahovalo VE4 č. 852, OST5 a službu D1. Oba předměty měly datum vrácení 29. 12. 2026. Dosud dodané kusy č. 603 a 777 se nevytiskly. V obou tabulkách zůstalo místo pro podpis. Soubor `P26 0168-3 - Vratný list.pdf` byl ověřen v kartě Přílohy, v `TABFILES` i vizuální kontrolou PDF.
+
+**Rozsah testu.** Tisk je nastaven pro otevřenou (8421504) i uzavřenou (12566463) vratku. V prohlížeči byla ověřena otevřená vratka. Původní podmínka zobrazení pole `25000_42` v editoru platí pouze pro otevřenou vratku.
+
 ## Finance na kartě zakázky v ATP
 
 V místním zrcadle ATP přepočítává `ATP_WEB_Finance` po uložení dokladu nebo položky osm dodatků ve skupině **Finance**. Vychází z výrazů `ADDSET.BASE_SET` v CP6 pro `ID=44`. Při každém spuštění sečte aktuální data celé zakázky. Opakované uložení téhož Dodáku tak částky nezdvojí.
