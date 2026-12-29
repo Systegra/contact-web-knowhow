@@ -80,6 +80,59 @@ LoadRows=25000_1;ATP_DL_SluzbyMove;OnlyEmpty
 
 U starších testů s kopírováním bylo nutné po záloze ručně spárovat čtyři kopie služeb s originály. Nová funkce staré duplicity automaticky neopravuje. Samotná shoda katalogového čísla k takové opravě nestačí.
 
+## Finance na kartě zakázky v ATP
+
+V místním zrcadle ATP přepočítává `ATP_WEB_Finance` po uložení dokladu nebo položky osm dodatků ve skupině **Finance**. Vychází z výrazů `ADDSET.BASE_SET` v CP6 pro `ID=44`. Při každém spuštění sečte aktuální data celé zakázky. Opakované uložení téhož Dodáku tak částky nezdvojí.
+
+### Pořadí výpočtů
+
+V `TABSET.BASE_SET` je pro **Doklady zakázky** (`1620_2`), **Předmět nájmu** (`6060_2`) a **Služby** (`25000_1`) při `ID=4` nastaveno stejné pořadí funkcí.
+
+```ini
+[BASE]
+WEB_AfterPost=ATP_NabPost,ATP_DL_Post,ATP_WEB_Finance
+```
+
+`ATP_DL_Post` nejprve uloží součty a DPH dodacího listu. Teprve poté čte `ATP_WEB_Finance` částky z hlaviček a položek. Jde o výpočet po uložení. Při samostatné změně subdodávky nebo měsíčního výkazu se toto zapojení nespouští. Změna se projeví při příštím přepočtu zakázky.
+
+### Vzorce podle CP6
+
+Čísla dodatků odpovídají dvojici `CPCM_CM`. Pro doklady, nájem a subdodávky se vybírají řádky zakázky přes `TABROW.CPCX/CX`. Dodatky řádků v `TABDATA` se připojují přes oba klíče `CPCR/CR`. Prázdný součet má hodnotu nula.
+
+| Dodatek na kartě | Klíč | Co se sčítá |
+|---|---|---|
+| Aktuální nájem | `26001_11` | Cena bez DPH `TABDATA_6060_26` z předmětů nájmu `6060_2` ve stavu dodán (16711680). |
+| Celkem služby | `6060_52` | Celkem služby `TABDATA_25000_22` z hlaviček `1620_2` otevřených i uzavřených dodacích listů (16711680, 15251357). |
+| Celkem soupis prací | `26001_12` | Celkem CZK `NUMBER2` z hlaviček `1620_2` typu Soupis prací (6869368). |
+| Suma subdodávek | `6060_54` | Cena CZK `NUMBER1` z tabulky Subdodávky `26001_4`. Počet se znovu nenásobí. |
+| Hodiny práce z výkazů | `6060_57` | Celkem `NUMBER2` z Měsíčního výkazu `10_2`, `ID=7`. Zakázka je zde v poli Subjekt1, vazba vede přes `CPCX1/CX1`. |
+| Celkem vratky | `6060_58` | Celkem CZK `NUMBER2` z otevřených a uzavřených vratek `1620_2` (8421504, 12566463). |
+| Celkem s DPH | `25000_10` | Celkem s DPH `TABDATA_25000_35` z otevřených a uzavřených dodacích listů `1620_2` (16711680, 15251357). |
+| Zbývá na zakázce | `6060_59` | Stejný součet jako Aktuální nájem. Podle CP6 jde o cenu dosud dodaných předmětů bez DPH. Nabídková cena do vzorce nevstupuje. |
+
+**Suma práce** (`6060_55`) zůstává podle dohody beze změny. Výraz CP6 je `[Hodiny práce z výkazů]*[Sazba práce]`. V ATP chybí dodatek Sazba práce. Denní sazba nájmu `251_22` má jiný význam. Funkce hodnotu Sumy práce nezapisuje ani nenuluje.
+
+### Kontroly a uložení výsledků
+
+- Funkce přijímá `TABLE_CPCR`, `TABLE_CR`, `TABLE_CPCX`, `TABLE_CX` a `LOGGEDUSER_DOMNAME`. Ověří blok `NOTE.NOTES_OWNER='02_PROJEKTY'` a příslušnost uloženého řádku k dané zakázce a jedné ze tří zapojených tabulek. Při neshodě vrací `result=0` bez zápisu.
+- Výsledky zapisuje společně v `BEGIN ATOMIC` do `ADDITION` s `ID=34` podle `CPCX/CX` a `CPCM/CM`. Aktualizuje jen změněné hodnoty a chybějící dodatky založí. `result=8` znamená osm zpracovaných výpočtů. Počet skutečně změněných záznamů může být menší.
+- Částky se zpracovávají v `NUMERIC(18,4)` a do textového pole `VALUE` se zapisují s desetinnou čárkou. Pro nové záznamy používá místní instalace `CPCD=16990` a čítač `SITESET.LASTCD` pro `PROFIL_CP=16990`. Při přenosu do jiné instalace ověřte číslo profilu.
+
+### Ověření přepočtu
+
+Na zakázce **P26 0171** se po uložení existujícího Dodáku `P26 0171-4` ve webu automaticky obnovila otevřená karta. Položky dokladu se při testu neměnily.
+
+| Pole | Před uložením | Po uložení |
+|---|---:|---:|
+| Aktuální nájem | 0 Kč | 65 520 Kč |
+| Celkem služby | 2 750 Kč | 9 150 Kč |
+| Celkem s DPH | 3 080 Kč | 83 630,40 Kč |
+| Zbývá na zakázce | 0 Kč | 65 520 Kč |
+
+Na **P26 0169** se služby ze tří dodacích listů sečetly na 17 030 Kč, aktuální nájem na 92 700 Kč a celkem s DPH na 122 897,60 Kč. Na **26-0002** proběhl opakovaný přepočet z hlavičky i položky bez zdvojení hodnot.
+
+Na historických datech zakázky `251/51` vyšel soupis prací 273 175 Kč a vratky 290 385 Kč. Tabulky subdodávek a měsíčních výkazů byly v zrcadle prázdné. Tyto dva vzorce byly ověřeny pouze na dočasných testovacích řádcích s výsledky 1 300 Kč a 11,25 hodiny.
+
 ## Seznam ACTION
 
 K názvu v tabulce patří předpona `ACTION_`. INSPECTOR pracuje ve formuláři, VIEW nad přehledem, SYS je systémová akce. Webový formulář nabídky zpřístupnil v rozhraní názvy všech 23 akcí včetně SYS. Funkčnost procedur tím není ověřena.
