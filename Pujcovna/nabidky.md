@@ -8,9 +8,20 @@ Ověřeno 22. 12. 2026 na kopii [referenčního profilu půjčovny](profil.md) v
 
 1. V seznamu **Nabídky** klikněte na zelené **Přidat** a v rozbalené nabídce vyberte **Nabídky**. Zkontrolujte status, provozovnu, termín a plánovaný počet dnů. Uložte projekt.
 2. Na kartě projektu klikněte na **+** u **Dokladů zakázky**. V CP6 mohl první doklad otevřít příkaz **Nová** v `AfterPost` projektu. V testované konfiguraci webu ho uživatel otevírá ručně.
-3. Zkontrolujte žlutý typ **Nabídka**. Pokud pole Provozovna obsahuje text `dp.Provozovna`, vyberte skutečnou hodnotu ze seznamu. Na kartě **Přílohy** vyplňte povinné pole **Nabídka PDF** souborem s jedinečným názvem.
+3. Zkontrolujte žlutý typ **Nabídka**. Pokud pole Provozovna obsahuje text `dp.Provozovna`, vyberte skutečnou hodnotu ze seznamu. Pokud je **Nabídka PDF** při prvním uložení povinná, na kartě **Přílohy** přiložte soubor s jedinečným názvem. Takto proběhla první zkouška. [Automatický tisk](#tisk-uložené-nabídky) byl ověřen zvlášť na uloženém dokladu.
 4. V **Předmětu nájmu** zaškrtněte produkt v katalogu, zadejte množství a potvrďte výběr. V detailu řádku zkontrolujte **Dny**, ceníkovou cenu, slevu nebo individuální cenu a sazbu DPH. Stejným způsobem vložte do **Služeb** například dopravu.
 5. Uložte hlavičku jednou. Po novém načtení zkontrolujte číslo dokladu, přílohu, obě podtabulky, součty a nabídkovou cenu projektu. V tomto řešení se částky počítají po zápisu. Nuly během pořizování samy o sobě neprokazují chybu.
+
+## Tisk uložené nabídky
+
+Ověřeno 28. 12. 2026 v CONTACT Web v261125 na kopii profilu. Před prvním testem uschovejte původní PDF. Opakovaným tiskem se aktualizuje příloha téže verze.
+
+1. Uložte změny položek a v **Dokladech zakázky** otevřete správnou verzi podle čísla dokladu. Vyberte **Tisk → Nabídka**.
+2. Vyčkejte na potvrzení o vygenerování dokumentu. Doklad znovu otevřete a z **Přílohy → Nabídka PDF** (`25000_29`) stáhněte PDF.
+3. Porovnejte [Předmět nájmu a Služby](../12_tisk_pdf.md#podtabulky-nabídky) s položkami daného dokladu. V testu vyšel nájem 500 Kč a služba 400 Kč. PDF uvádělo **900 Kč bez DPH, 189 Kč DPH a 1 089 Kč s DPH**. Druhý tisk nevytvořil další vazbu na přílohu.
+4. V obou tabulkách chybí katalogové číslo. U nájmu se tiskne jednotková cena po slevě, ceníková cena se vynechává. Zkrácené záhlaví **Množ.** při zachování **Množství** ve formuláři vyžadovalo [místní podporu ExportName](../12_tisk_pdf.md#exportname-v-tisku-nabídky).
+
+Pokud příkaz chybí, prověřte registraci šablony a barvu dokladu. Pokud se PDF neuloží, zkontrolujte podle [návodu pro tisk do PDF](../12_tisk_pdf.md#tisk-nabídky-do-pdf) název v `WebTemplates`, instalaci LibreOffice na serveru, cílovou složku a vazbu na přílohu.
 
 ## Číslo projektu, číslo dokladu a barva
 
@@ -64,4 +75,4 @@ Všechny ceny v Kč, sazba 21 %, kurz 1. Částky po uložení byly porovnány n
 
 Při samostatné změně množství z 2 na 3 a zpět u nájmu za 124 Kč na jeden den s dopravou za 400 Kč se základ dokladu změnil z 648 na 772 Kč a zpět. Stejný rozdíl se promítl do ceny projektu. Ověřte také, že jiná verze nabídky zůstala beze změny.
 
-**Meze zkoušky.** PDF sloužilo jako příloha. Tisk, souběh více uživatelů, mazání řádků, zrušení již použité slevy, jiné měny a přechod na další druhy dokladů vyžadují samostatné testy. Další kroky popisuje [migrace akcí CP6](migrace.md).
+**Meze zkoušky.** První společné uložení bylo ověřeno s ručně přiloženým PDF. Tisk na uloženém řádku nepotvrzuje, že lze založit doklad s prázdnou povinnou přílohou. Souběh více uživatelů, mazání řádků, zrušení již použité slevy, jiné měny a přechod na další druhy dokladů vyžadují samostatné testy. Další kroky popisuje [migrace akcí CP6](migrace.md).

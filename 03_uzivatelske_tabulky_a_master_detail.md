@@ -107,7 +107,7 @@ V `TABSET.BASE_SET` se nastavuje chování celé tabulky. V `TABDEF.BASE_SET` se
 | Sazba DPH se zobrazí jako 2100 % nebo je částka DPH stále 21 | Rozlište procentní sazbu a peněžní částku. U sazby ověřte typ Procenta a výchozí hodnotu. Pevnou sazbu neukládejte jako výchozí částku daně. V testu při základu 400 a sazbě 21 % vyšla DPH 84. |
 | Uloží se pouze hlavička s názvem PDF | Prověřte výsledek přenosu souboru, skutečnou cestu po dosazení značek a zápis podřízených řádků. V testu přenos do neexistující podsložky skončil HTTP 400, ačkoli v `TABFILES` již byl odkaz. Před opakováním zkontrolujte existující hlavičku. |
 
-[Postup od založení projektu po společné uložení přílohy a dvou podtabulek](Pujcovna/nabidky.md) zahrnuje také kontrolu částek v CP6.
+[Postup od založení projektu po společné uložení přílohy a dvou podtabulek](Pujcovna/nabidky.md) zahrnuje také kontrolu částek v CP6. Pro již uložený doklad viz [registraci šablony, automatický převod do PDF a vazbu na pole Dokument](12_tisk_pdf.md#tisk-nabídky-do-pdf).
 
 ### Další volby podle dodané konfigurace
 
@@ -130,5 +130,5 @@ Následující volby pocházejí z podkladů ke konfiguraci webu. V uvedeném te
 | `TABDEF.BASE_SET` • sekce `[BASE]` | Použití |
 |---|---|
 | `Layout=H` | Vodorovné zobrazení pole typu Seznam-nový. |
-| `ExportName=Množ.` | Vlastní název sloupce při exportu do Excelu. |
+| `ExportName=Množ.` | Vlastní název sloupce při exportu do Excelu. Pro záhlaví DOCX a PDF nabídky ve verzi v261125 byla nutná [místní úprava tisku](12_tisk_pdf.md#exportname-v-tisku-nabídky). Název ve formuláři zůstal stejný. |
 | `Html=1` | Dlouhá poznámka v `TABMEMO` ve formátu HTML. |
