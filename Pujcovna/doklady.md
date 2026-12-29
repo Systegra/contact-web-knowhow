@@ -28,6 +28,58 @@ Upřesněno provozovatelem 14. 12. 2026. Následující pravidla určují oček�
 
 **K ověření v implementaci.** V přečteném kroku ACTION_Účtování je vidět přiřazení 8421504 a v ACTION_Soupis přiřazení 6869368. Dohledat úplnou posloupnost ukládání a vazeb mezi řádky, než se přechody převedou do NexusDB. U mobilní vratky dohledat konkrétní zdrojové pole data vrácení. Význam stavů potvrdil provozovatel, technické pořadí zápisů zatím nebylo otestováno.
 
+## WEB Dodák v ATP
+
+Ověřeno 29. 12. 2026 na místním zrcadle ATP v prohlížeči a kontrolou v databázi. Následující postup patří k místní úpravě CONTACT Web. Přehled akcí CP6 pokračuje v části [Seznam ACTION](#seznam-action).
+
+### Částečná dodávka
+
+1. V **Nájemních zakázkách → Doklady zakázky** založte přes **+** nový doklad. Pro `NOTES_OWNER=02_PROJEKTY` nastavuje `ATP_DokTyp` při založení typ **Nájem** (394758). Podle barvy se zpřístupní **WEB Dodák**.
+2. Spusťte **WEB Dodák**. Hlavička se změní na **Dodací list** (16711680). Zkontrolujte číslo, termín a obě karty **Předmět nájmu** a **Služby**.
+3. Z rozpracovaného dodacího listu odeberte celé řádky, které nyní nedodáváte. Odebrání před uložením vyřadí řádek pouze z výběru. V uzavřené nabídce zůstane ve stavu **nabídka** (65535). Volná služba zůstane u zakázky bez rodiče.
+4. Uložte doklad. Ponechané položky změní rodiče a stav na **dodán** nebo **dodáno**. Při dalším spuštění se načtou pouze zbývající způsobilé řádky. Lze vystavit i dodací list obsahující jen služby.
+
+**Jednotkou přesunu je celý původní řádek.** Pro dodání části množství z jednoho řádku není zaveden automatický rozpad. Změnou množství v náhledu nevznikne zbytek k pozdějšímu dodání. Popsané odebrání platí před uložením, nikoli pro mazání z již uloženého dokladu.
+
+### Nastavení a zápis
+
+V `TABSET.BASE_SET` hlavičky `1620_2`, `ID=4` je tato sekce.
+
+```ini
+[ACTION_WEB Dodák]
+LoadFields=ATP_DL_Hlavicka
+LoadRows=6060_2;ATP_DL_NajemMove;OnlyEmpty
+LoadRows=25000_1;ATP_DL_SluzbyMove;OnlyEmpty
+```
+
+`ATP_DL_Hlavicka` navrhne číslo z identifikace zakázky a následujícího pořadí. `OnlyEmpty` brání doplnění neprázdné podtabulky. Opakovanému dodání brání výběr podle zakázky, stavu a rodiče spolu s přesunem originálu. Dva řádky se stejným katalogovým číslem lze dodat nezávisle.
+
+| Podtabulka | Způsobilé barvy | Zdroj | Číslo DL |
+|---|---|---|---|
+| Předmět nájmu `6060_2` | 65535, 13229215, 16777215 | Uzavřená nabídka (9501436), u posledních dvou barev také navýšení (13229215) | `TABDATA_25000_32` |
+| Služby `25000_1` | 65535, 13229215 | Uzavřená nabídka, u 13229215 také navýšení. Přípustné jsou i volné služby s oběma klíči rodiče 0 | `TABDATA_25000_31` |
+
+- Funkce vracejí `DL_SRC_CPCR`, `DL_SRC_CR`, `DL_FROM_CPCR` a `DL_FROM_CR`. Klient je uchová odděleně od dočasné identity řádku formuláře. Dokud uživatel neuloží hlavičku, zdrojový řádek se nemění.
+- Po získání klíčů hlavičky předá klient vybrané řádky obou podtabulek společně do `ATP_DL_MoveAll`. Parametry jsou `TABLE_CPCR`, `TABLE_CR`, `SRC_KEYS`, `SRC_COUNT` a `LOGGEDUSER_DOMNAME`. Formát výběru je `|CPCR:CR:PARENT_CPCR:PARENT_CR|…|`. Klient vynechá běžný INSERT pro takto označené řádky.
+- Funkce kontroluje cílový dodací list, příslušnost ke stejné zakázce, původního rodiče, stav a počet řádků. Při neshodě počtu vrátí 0. Při shodě aktualizuje `PARENT_CPCR`, `PARENT_CR`, `COLOR=16711680`, pořadí v příslušné podtabulce, číslo DL a údaje o změně. Identita `CPCR/CR` i vazba na zakázku `CPCX/CX` zůstávají zachovány.
+- `ATP_DL_Post` po uložení přepočte částky a DPH dodacího listu. Původní uzavřená nabídka si ponechá uložené součty. Přesunuté řádky již pod její hlavičkou nejsou. Pro původní obsah ověřte archivovaný výstup nabídky.
+
+### Provozní omezení a diagnostika
+
+- Samotné INI a SQL nestačí. Místní klient podporuje `ATP_MOVE_OK=1`, uchování `ATP_DL_SOURCE` při editaci a přesun při ukládání. Při aktualizaci webu ověřte i čekání na dokončení načítání podtabulek v `LoadRows`. Kolekci podtabulek před `flatMap` převeďte pomocí `Array.from`. Test s běžným polem původní chybu nezachytil.
+- Hlavička se ukládá dříve než položky. Po chybě přenosu nejprve obnovte zakázku a zkontrolujte existenci hlavičky a rodiče řádků. Opakované založení může vytvořit další hlavičku. Místní klient omezuje `SRC_KEYS` na 1 500 znaků. Souběžné ukládání dvěma uživateli nebylo ověřeno.
+- CP6 používá pro začátek nájmu termín dodávky z `25000_24`. Místní web při přesunu nájmu bere `NOTE.STARTDATE` a datum konce z dodatku projektu `25000_2`. U služeb zachovává uložená data. Při chybějícím termínu se v náhledu objevilo 30. 12. 1899. DPH hlavičky ověřte po uložení, v náhledu může zůstat nulová.
+
+### Ověřené scénáře
+
+| Test v zrcadle ATP | Výsledek |
+|---|---|
+| P26 0171, dvě dodávky nájmu | První doklad převzal VE4, TTK125 a OST5. Druhý převzal druhý VE4, druhý TTK125 a OST10. Všech šest původních klíčů zůstalo zachováno. Nájem 29 680 + 35 840 = 65 520 Kč. |
+| P26 0169, společná dodávka a následně jen služby | Doklad -3 převzal osm řádků nájmu a služby P1, P5 a P12 za 8 200 Kč. Po odebrání P4 a D2 před uložením je doklad -4 načetl jako jediné dvě služby za 5 280 Kč. Další návrh měl obě karty prázdné a byl zrušen. |
+| Kontrola proti nabídce P26 0169 | Včetně dřívějšího dokladu -2 za 3 550 Kč odpovídají služby nabídce přesně 17 030 Kč bez DPH. Kontrola původních klíčů, cen a množství potvrdila, že nevznikly kopie. |
+
+U starších testů s kopírováním bylo nutné po záloze ručně spárovat čtyři kopie služeb s originály. Nová funkce staré duplicity automaticky neopravuje. Samotná shoda katalogového čísla k takové opravě nestačí.
+
 ## Seznam ACTION
 
 K názvu v tabulce patří předpona `ACTION_`. INSPECTOR pracuje ve formuláři, VIEW nad přehledem, SYS je systémová akce. Webový formulář nabídky zpřístupnil v rozhraní názvy všech 23 akcí včetně SYS. Funkčnost procedur tím není ověřena.
