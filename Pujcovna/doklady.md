@@ -361,7 +361,7 @@ LoadRows=25000_1;ATP_DL_SPSluzby;OnlyEmpty
 | `oldp, oldr` | Předchozí `PARENT_CPCR, PARENT_CR` položky |
 | `oldcolor, oldord` | Stav a pořadí položky před přesunem |
 
-Primární klíč tvoří `docp, docr, srcp, srcr`. Tabulka slouží ke kontrole původu a jako podklad pro případnou opravu. Automatické storno ani obnovení původních částek tím není zajištěno.
+Primární klíč tvoří `docp, docr, srcp, srcr`. Tabulka slouží ke kontrole původu a jako podklad pro případnou opravu. Pro obnovení vazeb a částek je potřeba také [evidence webového storna](#web-storno-v-atp).
 
 Kontrolní dotaz pro soupis `16990/224` seskupí přesunuté položky podle původního dokladu a podtabulky. Při kontrole jiného soupisu změňte oba klíče hlavičky.
 
@@ -389,6 +389,56 @@ Dne 30. 12. 2026 byl v prohlížeči na zrcadle ATP uložen **P26 0168-5** s tes
 | **Součet** | **4** | **12** | **34 740 Kč** |
 
 Nájem činil 26 340 Kč, služby 8 400 Kč, DPH 7 295,40 Kč a celkem s DPH 42 035,40 Kč. Na kartě zakázky se do `26001_12` zapsalo **34 740 Kč**. Počet řádků zakázky v `TABROW` vzrostl z 20 na 21 pouze o hlavičku. Všech 16 původních položek mělo stav 6869368 a dohledatelný zdroj. Další návrh P26 0168-6 měl obě podtabulky prázdné a byl zrušen bez uložení.
+
+## WEB Storno v ATP
+
+**Doklady se stornují od posledního navazujícího dokladu.** Pokud už položky Vratky převzal Soupis prací, nejdřív stornujte Soupis, potom Vratku. Otevřete uložený doklad, zvolte **WEB Storno**, zkontrolujte číslo dokladu a potvrďte storno. Neuložené změny ve formuláři se zahodí. Po úspěchu zvolte **Obnovit zakázku**. Tlačítko **Zrušit** pouze ukončí editaci.
+
+### Zapojení v místním webu
+
+V CP6 akce `Storno` nastaví hlavičce `COLOR=2431681`. Následné akce `SmazatPol-AfterPost` a `SmazatVed-AfterPost` označují jako smazané i vybrané řádky zakázky bez rodiče. Web tento hromadný postup nepřebírá. Vazba `0/0` může být původním stavem služby nebo pokračováním nájmu.
+
+V `TABSET.BASE_SET` tabulky Doklady zakázky (`4/1620_2`) je zápis
+
+```ini
+[ACTION_WEB Storno]
+LoadFields=ATP_STORNO_V1
+```
+
+**Samotné INI nestačí.** Značku `ATP_STORNO_V1` zachytí místní úprava klienta při provedení akce. Po potvrzení volá `ATP_WEB_Storno` s klíči dokladu a zakázky, očekávanou barvou a identitou přihlášeného uživatele. Při aktualizaci webu ověřte, že klient značku stále obsluhuje. V `TABDEF.BASE_SET` pole Typ dokladu (`1620_6`) určují dostupnost akce hodnoty `ColorActions_…` pro Nabídku (65535), Dodací list včetně Průběžky (16711680), Vratku včetně Vratky P (8421504), Vyúčtování (13627352) a Soupis prací (6869368).
+
+### Co uchovat před přesunem
+
+Funkce `ATP_DL_MoveAll`, `ATP_PR_Move`, `ATP_VR_Move`, `ATP_VP_Move`, `ATP_UCT_Move` a `ATP_SP_Move` zaznamenají po kontrole počtu vybraných řádků jejich stav před změnou. Klíčem cílového dokladu je dvojice `dp/dr`, klíčem původní položky `sp/sr`. Obě odpovídají `TABROW.CPCR/CR`. Katalogové číslo není jednoznačným klíčem.
+
+| Tabulka | Účel |
+|---|---|
+| `ATP_ST_R` | Původní rodič `op/orr`, barva `oc`, pořadí `ord0`, data `d1/d2` a subjekt `ep/er`. Při rozdělení nájmu také klíč nově vzniklého pokračování `np/nr`. |
+| `ATP_ST_D` | Původní hodnoty vybraných dodatků z `TABDATA` podle `CPCM/CM`, například dny, částky, DPH a číslo DL. |
+| `ATP_ST_E` | Stav přístroje v `NOTE` podle `CPCN/CN`. Uchovává `ICONTYPE`, `ID1` i oba klíče vazby na zákazníka `CPCX1/CX1`. |
+| `ATP_ST_Log` | Původní barva hlavičky, uživatel a čas úspěšného storna. Jedinečný klíč dokladu chrání před opakováním. |
+
+U starších dokladů s přesunutými řádky musí být původ průkazně doložen. U testovaného Soupisu se použila evidence `ATP_SP_Puvod`, pro Vratku také záloha z doby před přesunem. Samotná evidence Soupisu neobsahuje původní hodnoty všech dodatků ani stav stroje. Chybějící údaje nelze spolehlivě odvodit z posledního dodáku.
+
+### Obnova a kontroly
+
+1. Ověřit příslušnost dokladu k zakázce, aktuální barvu a shodu položek s evidencí. Pokud řádek převzal další doklad, původní rodič je stornovaný nebo přístroj mezitím získal jinou vazbu či další aktivní nájem, operaci zastavit.
+2. V jednom bloku `BEGIN ATOMIC` zapsat protokol a změnit barvu hlavičky na Storno. Hlavička s původními částkami zůstává dohledatelná. U samostatné otevřené Nabídky se vlastní nabídnuté řádky označí jako smazané (10658279).
+3. U přesunutých předmětů a služeb měnit přímo původní řádky. Obnovit `PARENT_CPCR/PARENT_CR`, `COLOR`, `PORADI`, `DATE1/DATE2` a evidované dodatky. Nevytvářet kopie. Při stornu Vyúčtování se evidované pokračování označí jako smazané pouze tehdy, je-li stále dodané bez rodiče.
+4. U Vratky obnovit stav a zákazníka podle uloženého stavu stroje. Samotné storno Soupisu vrací položky na jejich předchozí doklady a nemění přiřazení přístroje.
+5. Ve stejné transakci přepočítat [Finance](#finance-na-kartě-zakázky-v-atp) z aktuálních řádků celé zakázky. Funkce obsahuje výpočty podle `ATP_WEB_Finance`, proto při změně vzorců zkontrolujte obě funkce. Pomocnou tabulku `#fin` vytvořit před vstupem do atomického bloku. U Nabídky se přepočítá také nabídková cena `6060_47`.
+
+Výsledek `1` znamená úspěch. Při odmítnutí rozlišujte změněný nebo nepovolený doklad (`-1`), chybějící či neúplnou evidenci položek (`-2`), konflikt návaznosti nebo stavu řádku (`-3`) a konflikt přístroje (`-4`). Při nejasné odpovědi obnovte zakázku a před dalším pokusem ověřte hlavičku a protokol.
+
+### Ověření na zrcadle 30. 12. 2026
+
+- Databázový test předčasného storna Vratky vrátil `-3`. Položky v té době patřily platnému Soupisu.
+- V prohlížeči se po stornu Soupisu za 34 740 Kč obnovily čtyři vrácené předměty a dvanáct dodaných služeb. Původními doklady byly Vratka, Vyúčtování i Dodací list.
+- Po stornu Vratky se dva předměty vrátily jako dodané na původní Dodací list. Jedna služba se vrátila do stavu nabídnuto s rodičem `0/0`. U přístroje se obnovila vazba na původního zákazníka. Vyúčtování zůstalo platné.
+- Kontrola proti evidenci potvrdila rodiče, stavy, pořadí, termíny a všech 95 porovnávaných hodnot dodatků. U tří řádků dotčených oběma kroky se porovnával stav před Vratkou.
+- Na kartě zakázky byly **Aktuální nájem** a **Zbývá na zakázce** shodně 13 390 Kč, **Celkem služby** 5 260 Kč, **Celkem s DPH** 30 867,10 Kč, **Celkem soupis prací** a **Celkem vratky** po 0 Kč.
+
+V prohlížeči byly ověřeny Soupis prací a Vratka. Ostatní typy a rozdělené pokračování nájmu vyžadují samostatnou provozní zkoušku.
 
 ## Finance na kartě zakázky v ATP
 
