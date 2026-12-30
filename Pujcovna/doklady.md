@@ -80,6 +80,53 @@ LoadRows=25000_1;ATP_DL_SluzbyMove;OnlyEmpty
 
 U starších testů s kopírováním bylo nutné po záloze ručně spárovat čtyři kopie služeb s originály. Nová funkce staré duplicity automaticky neopravuje. Samotná shoda katalogového čísla k takové opravě nestačí.
 
+## WEB Uzavřít a Průběžka v ATP
+
+**Uzavřít** ukončí práci s jedním dodacím listem (DL). **Průběžka** přesune dodané předměty nájmu na společný otevřený DL a uzavře původní dodáky, na kterých už nezůstal aktivní předmět nájmu. Ani jeden krok sám o sobě neukončuje nájem ani neuvolňuje přístroje.
+
+### Ruční uzavření dodáku
+
+V CP6 nastaví `[ACTION_Uzavřít]` hodnotu `Object[doklad].COLOR=15251357` a příkazem `Program=OK` uloží a zavře formulář. V místním CONTACT Web je v `TABSET.BASE_SET` tabulky Doklady zakázky (`ID=4`, `1620_2`) tato sekce
+
+```ini
+[ACTION_WEB Uzavřít]
+LoadFields=ATP_UZAVRIT_DL_V1
+```
+
+V `TABDEF.BASE_SET` pole Typ dokladu (`1620_6`) patří do stávající sekce `[ACTIONS]` řádek
+
+```ini
+ColorActions_16711680=WEB Storno,WEB Uzavřít
+```
+
+`ATP_UZAVRIT_DL_V1` je značka pro místní úpravu webového klienta. Při přenosu konfigurace nebo aktualizaci klienta ověřte i její obsluhu. U uloženého otevřeného DL změní klient barvu z `16711680` (`#0000FF`) na `15251357` (`#9DB7E8`) a spustí běžné uložení formuláře včetně kontrol. Pokud uložení neproběhne, vrátí ve formuláři původní barvu. Po úspěchu se editor zavře. Při opětovném otevření se již nenabízejí **WEB Uzavřít** ani **WEB Storno**. Původní řádky, jejich vazby a stavy zůstávají zachované.
+
+### Kdy Průběžka uzavře původní doklady
+
+1. `ATP_PR_Hlavicka` připraví nový otevřený DL s `TEXT2='Průběžka'`. Podtabulky načítají `ATP_DL_PRPredmet` a `ATP_DL_PRSluzby`. Už dodané služby zůstávají na původních dokladech.
+2. Teprve při uložení ověří `ATP_PR_Move` zakázku, typ hlavičky, počet vybraných řádků a jejich původní rodiče. Před přesunem uloží údaje pro storno. Původním řádkům změní rodiče a číslo DL, období nájmu se tím neprodlužuje.
+3. Pokud se přenáší alespoň jeden předmět nájmu, funkce projde **všechny ostatní otevřené DL téže zakázky**. Uzavře i dodák, na kterém zůstaly pouze služby. Dodák se zbývajícím předmětem `6060_2` ve stavu `16711680`, `13229215` nebo `16777215` zůstane otevřený. Samotná nová Průběžka zůstává otevřená. Pouhé načtení návrhu ani přenos samotných služeb uzavření nespouští.
+4. V témže atomickém bloku se do `ATP_PR_Closed` uloží dvojice klíčů Průběžky `dp/dr` a každého právě uzavíraného dodáku `op/orr`. Již uzavřené doklady do této evidence nevstupují. Seznam nelze odvodit jen z původu přenesených položek, protože uzavřen mohl být i dodák obsahující pouze služby.
+
+### Finance a storno Průběžky
+
+Původní hlavičky si ponechávají historické částky. Do **Celkem služby** se nadále započítávají otevřené i uzavřené dodáky. **Aktuální nájem** a **Zbývá na zakázce** vycházejí z dodaných řádků, které po přesunu existují stále jen jednou.
+
+U **Celkem s DPH** se od součtu hlaviček odečte původní cena s DPH přesunutých předmětů (`6060_31` z `ATP_ST_D`). Vazbu mezi zdrojem a Průběžkou určuje `ATP_ST_R`. Korekce platí, jen když původní i cílový doklad patří do započítávaných DL zakázky. Tím se zachovají služby původních dodáků a nájem se nezapočte dvakrát. Stejnou korekci musí obsahovat `ATP_WEB_Finance` i přepočet uvnitř `ATP_WEB_Storno`.
+
+Při [stornu Průběžky](#web-storno-v-atp) se nejprve ověří návaznosti položek a stav všech dokladů v `ATP_PR_Closed`. Pokud některý chybí nebo už není uzavřeným DL téže zakázky, funkce vrátí `-3`. Při úspěchu znovu otevře jen evidované dodáky, obnoví původní vazby a hodnoty řádků, označí Průběžku jako Storno a přepočítá finance. Dříve ručně uzavřený dodák zůstane uzavřený.
+
+### Ověření na zrcadle 30. 12. 2026
+
+| Zkouška | Ověřený výsledek |
+|---|---|
+| Ruční uzavření v prohlížeči | Dvě služby za 5 280 Kč bez DPH zůstaly dodané na stejném dokladu. Všech šest porovnávaných údajů ve Financích zůstalo beze změny. |
+| Uložení Průběžky v prohlížeči | Osm původních řádků přešlo na jedinou otevřenou Průběžku. Dva otevřené dodáky se uzavřely, třetí byl uzavřený už předem. |
+| Kontrola součtů | Průběžka obsahovala nájem za 103 824 Kč s DPH. Na zakázce zůstalo celkem 122 897,60 Kč s DPH, služby 17 030 Kč a aktuální i zbývající nájem 92 700 Kč. |
+| Storno na oddělené databázové kopii | Obnovily se původní vazby a stavy všech osmi řádků, otevřely se přesně dva dodáky a všech šest kontrolovaných finančních údajů odpovídalo výchozímu stavu. |
+
+Ruční uzavření bylo testováno pod správcem. Zámek editace pro běžného uživatele a storno Průběžky přímo v prohlížeči zbývá ověřit.
+
 ## Tisk dodacího listu v CONTACT Web
 
 Na zrcadle ATP ověřeno 29. 12. 2026. V **Dokladech zakázky** otevřete uložený dodací list, zvolte **Tisk → Dodací list** a vyčkejte na hlášení „Dodací list PDF - Dokument byl vygenerován“. PDF se uloží do dodatku **Dodací list PDF** (`25000_30`) dané hlavičky. Převod se spouští volbou tisku, nikoli samotným uložením akce WEB Dodák.
@@ -416,6 +463,7 @@ Funkce `ATP_DL_MoveAll`, `ATP_PR_Move`, `ATP_VR_Move`, `ATP_VP_Move`, `ATP_UCT_M
 | `ATP_ST_R` | Původní rodič `op/orr`, barva `oc`, pořadí `ord0`, data `d1/d2` a subjekt `ep/er`. Při rozdělení nájmu také klíč nově vzniklého pokračování `np/nr`. |
 | `ATP_ST_D` | Původní hodnoty vybraných dodatků z `TABDATA` podle `CPCM/CM`, například dny, částky, DPH a číslo DL. |
 | `ATP_ST_E` | Stav přístroje v `NOTE` podle `CPCN/CN`. Uchovává `ICONTYPE`, `ID1` i oba klíče vazby na zákazníka `CPCX1/CX1`. |
+| `ATP_PR_Closed` | [Dodáky uzavřené konkrétní Průběžkou](#web-uzavřít-a-průběžka-v-atp). Při stornu se znovu otevřou jen tyto doklady. |
 | `ATP_ST_Log` | Původní barva hlavičky, uživatel a čas úspěšného storna. Jedinečný klíč dokladu chrání před opakováním. |
 
 U starších dokladů s přesunutými řádky musí být původ průkazně doložen. U testovaného Soupisu se použila evidence `ATP_SP_Puvod`, pro Vratku také záloha z doby před přesunem. Samotná evidence Soupisu neobsahuje původní hodnoty všech dodatků ani stav stroje. Chybějící údaje nelze spolehlivě odvodit z posledního dodáku.
@@ -467,7 +515,7 @@ Příslušná funkce podle typu dokladu nejprve uloží součty a DPH, napříkl
 | Suma subdodávek | `6060_54` | Cena CZK `NUMBER1` z tabulky Subdodávky `26001_4`. Počet se znovu nenásobí. |
 | Hodiny práce z výkazů | `6060_57` | Celkem `NUMBER2` z Měsíčního výkazu `10_2`, `ID=7`. Zakázka je zde v poli Subjekt1, vazba vede přes `CPCX1/CX1`. |
 | Celkem vratky | `6060_58` | Celkem CZK `NUMBER2` z otevřených a uzavřených vratek `1620_2` (8421504, 12566463). |
-| Celkem s DPH | `25000_10` | Celkem s DPH `TABDATA_25000_35` z otevřených a uzavřených dodacích listů `1620_2` (16711680, 15251357). |
+| Celkem s DPH | `25000_10` | Celkem s DPH `TABDATA_25000_35` z otevřených a uzavřených dodacích listů `1620_2` (16711680, 15251357) po odečtení [překryvu s Průběžkou](#finance-a-storno-průběžky). |
 | Zbývá na zakázce | `6060_59` | Stejný součet jako Aktuální nájem. Podle CP6 jde o cenu dosud dodaných předmětů bez DPH. Nabídková cena do vzorce nevstupuje. |
 
 **Suma práce** (`6060_55`) zůstává podle dohody beze změny. Výraz CP6 je `[Hodiny práce z výkazů]*[Sazba práce]`. V ATP chybí dodatek Sazba práce. Denní sazba nájmu `251_22` má jiný význam. Funkce hodnotu Sumy práce nezapisuje ani nenuluje.
