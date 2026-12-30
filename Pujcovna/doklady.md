@@ -26,7 +26,7 @@ Pravidla z 14. 12. 2026, výběr pro Účtování upřesněn 30. 12. 2026. Násl
 3. Na dvou částečně vyřízených DL zbývá po jednom dodaném kusu. Průběžka má obsahovat oba kusy právě jednou. Ověřit následné označení v mobilní aplikaci, přenos data na vratku a samostatný výstup PDF soupisu.
 4. Zapůjčení i vrácení 1. 11. při sazbě 300 Kč za den znamená 1 den za 300 Kč. Při nájmu 1.–2. 11. a vyúčtování do 1. 11. je druhý řádek 2.–2. 11., také za 300 Kč.
 
-**Stav ověření.** Rozdělení nájmu a vazby řádků ověřeny v [WEB Účtování](#web-účtování-v-atp). Zbývá ověřit navazující webový Soupis prací a zdrojové pole skutečného data vrácení u mobilní vratky.
+**Stav ověření.** Rozdělení nájmu a vazby řádků ověřeny v [WEB Účtování](#web-účtování-v-atp). Vytvoření [webového Soupisu prací](#web-soupis-prací-v-atp) a přepočet financí ověřeny 30. 12. 2026. Test nezahrnoval tisk soupisu. Zbývá ověřit zdrojové pole skutečného data vrácení u mobilní vratky.
 
 ## WEB Dodák v ATP
 
@@ -322,6 +322,74 @@ Pokud se uloží pouze hlavička a web nepotvrdí přenos, zkontrolujte nejprve 
 
 U P26 0173 původní CP6 evidoval 21 dní. Kontrolní součet webu je **16 + 6 = 22 dní** na kus a **14 960 Kč** bez DPH za oba kusy. Vynechání smazané služby a zahrnutí navýšení bylo samostatně ověřeno na kopii dat.
 
+## WEB Soupis prací v ATP
+
+V **Nájemních zakázkách → Doklady zakázky** založte přes **+** nový doklad typu **Nájem** (394758). Zvolte **WEB Soupis prací**, zkontrolujte obě podtabulky a na kartě **Faktura** vyplňte povinné **Číslo faktury**. Po uložení zkontrolujte součty včetně DPH a na kartě zakázky hodnotu **Finance → Celkem soupis prací**.
+
+### Co se do soupisu načte
+
+Výběr probíhá za celou zakázku podle `CPCX/CX`. **Zahrnuje i dosud nevyúčtované dodané služby přímo z dodacích listů.** Součet vratky a vyúčtování proto nemusí pokrýt celý soupis.
+
+| Podtabulka | Výběr podle CP6 | Stav po uložení |
+|---|---|---|
+| Předmět nájmu `6060_2` | `LoadPol-předměty-dodak` dostane stav vrácen (8421504). Dotaz připouští i navýšení (13229215) a kód 16777215 bez pojmenování v číselníku předmětů. | Vyúčtován (6869368) |
+| Služby `25000_1` | `LoadPol-nákladyF` vybírá pouze stav dodáno (16711680). | Vyúčtované (6869368) |
+
+Web vynechá řádky, které již patří pod soupis, i kdyby jim historicky zůstal původní stav. U průběžného [Účtování](#web-účtování-v-atp) se zahrne ukončený úsek. Pokračování ve stavu dodán zůstává v nájmu.
+
+### Nastavení a přesun při uložení
+
+V `TABDEF` pole Typ dokladu `1620_6` je v `ColorActions_394758` přidána volba `WEB Soupis prací`. Hlavička i vybrané řádky používají barvu `6869368` (`#78D168`). Barva je doplněna do filtrů `Sum` polí Celkem nájem (`1620_12`) a Celkem služby (`25000_22`). V `TABSET.BASE_SET` tabulky `1620_2` je tato sekce
+
+```ini
+[ACTION_WEB Soupis prací]
+LoadFields=ATP_SP_Hlavicka
+LoadRows=6060_2;ATP_DL_SPPredmet;OnlyEmpty
+LoadRows=25000_1;ATP_DL_SPSluzby;OnlyEmpty
+```
+
+`ATP_SP_Hlavicka` načte typ, číslo dokladu, datum a provozovnu pro nový soupis. `OnlyEmpty` chrání neprázdnou podtabulku před dalším načtením. Místní úprava klienta označuje původní řádky v `ATP_DL_SOURCE` předponou `SP@`. Při aktualizaci klienta ověřte, že při uložení volá `ATP_SP_Move` a vynechá běžné vkládání kopií.
+
+`ATP_SP_Move` ověří zakázku, typ hlavičky, stav položek, původního rodiče a počet vybraných řádků. Před přesunem zapíše původní vazby. U položek zachová `CPCR/CR`, nastaví `PARENT_CPCR/PARENT_CR` na hlavičku soupisu, změní stav a přidělí pořadí v každé podtabulce. Termíny, odkazy na přístroje a původní čísla DL zůstávají zachované. Po přesunu už tyto řádky nejsou v podtabulkách zdrojových dokladů.
+
+### Evidence původu v ATP_SP_Puvod
+
+| Pole | Význam |
+|---|---|
+| `docp, docr` | `CPCR, CR` hlavičky nového soupisu |
+| `srcp, srcr` | Původní a stále platné `CPCR, CR` přesunuté položky |
+| `oldp, oldr` | Předchozí `PARENT_CPCR, PARENT_CR` položky |
+| `oldcolor, oldord` | Stav a pořadí položky před přesunem |
+
+Primární klíč tvoří `docp, docr, srcp, srcr`. Tabulka slouží ke kontrole původu a jako podklad pro případnou opravu. Automatické storno ani obnovení původních částek tím není zajištěno.
+
+Kontrolní dotaz pro soupis `16990/224` seskupí přesunuté položky podle původního dokladu a podtabulky. Při kontrole jiného soupisu změňte oba klíče hlavičky.
+
+```sql
+SELECT h.IDENT, r.CPCT, r.CT, r.COLOR, COUNT(*) AS pocet
+FROM ATP_SP_Puvod p
+JOIN TABROW r ON r.CPCR=p.srcp AND r.CR=p.srcr
+LEFT JOIN TABROW h ON h.CPCR=p.oldp AND h.CR=p.oldr
+WHERE p.docp=16990 AND p.docr=224
+  AND r.PARENT_CPCR=p.docp AND r.PARENT_CR=p.docr
+GROUP BY h.IDENT, r.CPCT, r.CT, r.COLOR;
+```
+
+### Přepočet a ověření na P26 0168
+
+`ATP_SP_Post` přepočte ceny a DPH u soupisu s vazbami v `ATP_SP_Puvod`. Poté `ATP_WEB_Finance` sečte za celou zakázku `NUMBER2` z hlaviček typu 6869368 a uloží výsledek bez DPH do `26001_12`. Při kontrole porovnávejte tento dodatek se součtem všech soupisů zakázky.
+
+Dne 30. 12. 2026 byl v prohlížeči na zrcadle ATP uložen **P26 0168-5** s testovacím číslem faktury `TEST-SP-0168-5`.
+
+| Zdroj | Předměty | Služby | Bez DPH |
+|---|---:|---:|---:|
+| Dodací list P26 0168-2 | 0 | 8 | 5 260 Kč |
+| Vratka P26 0168-3 | 2 | 1 | 18 900 Kč |
+| Vyúčtování P26 0168-4 | 2 | 3 | 10 580 Kč |
+| **Součet** | **4** | **12** | **34 740 Kč** |
+
+Nájem činil 26 340 Kč, služby 8 400 Kč, DPH 7 295,40 Kč a celkem s DPH 42 035,40 Kč. Na kartě zakázky se do `26001_12` zapsalo **34 740 Kč**. Počet řádků zakázky v `TABROW` vzrostl z 20 na 21 pouze o hlavičku. Všech 16 původních položek mělo stav 6869368 a dohledatelný zdroj. Další návrh P26 0168-6 měl obě podtabulky prázdné a byl zrušen bez uložení.
+
 ## Finance na kartě zakázky v ATP
 
 V místním zrcadle ATP přepočítává `ATP_WEB_Finance` po uložení dokladu nebo položky osm dodatků ve skupině **Finance**. Vychází z výrazů `ADDSET.BASE_SET` v CP6 pro `ID=44`. Při každém spuštění sečte aktuální data celé zakázky. Opakované uložení téhož Dodáku tak částky nezdvojí.
@@ -332,10 +400,10 @@ V `TABSET.BASE_SET` je pro **Doklady zakázky** (`1620_2`), **Předmět nájmu**
 
 ```ini
 [BASE]
-WEB_AfterPost=ATP_NabPost,ATP_DL_Post,ATP_WEB_Finance
+WEB_AfterPost=ATP_NabPost,ATP_DL_Post,ATP_VR_Post,ATP_UCT_Post,ATP_SP_Post,ATP_WEB_Finance
 ```
 
-`ATP_DL_Post` nejprve uloží součty a DPH dodacího listu. Teprve poté čte `ATP_WEB_Finance` částky z hlaviček a položek. Jde o výpočet po uložení. Při samostatné změně subdodávky nebo měsíčního výkazu se toto zapojení nespouští. Změna se projeví při příštím přepočtu zakázky.
+Příslušná funkce podle typu dokladu nejprve uloží součty a DPH, například `ATP_DL_Post` pro dodací list nebo `ATP_SP_Post` pro soupis prací. Teprve poté čte `ATP_WEB_Finance` částky z hlaviček a položek. Jde o výpočet po uložení. Při samostatné změně subdodávky nebo měsíčního výkazu se toto zapojení nespouští. Změna se projeví při příštím přepočtu zakázky.
 
 ### Vzorce podle CP6
 
