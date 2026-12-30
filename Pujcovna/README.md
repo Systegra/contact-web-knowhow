@@ -7,6 +7,7 @@ Půjčovna je konfigurovatelné řešení pro pronájem strojů, zařízení a p
 | [Profil a datový model](profil.md) | Agendy, karty, vazby na zákazníka a stroj, klíče tabulek, původní vzorce. |
 | [Nabídky v CONTACT Web](nabidky.md) | Založení projektu a dokladu, číslování verzí, výběr z katalogu, přílohy, sleva a DPH. Postup při uložení samotné hlavičky. |
 | [Doklady a účtování](doklady.md) | Provozní pravidla a testy, 23 akcí CP6, 17 sekcí SQL, stavové kódy, přiřazení po uložení a tiskové šablony. |
+| [Pohledy VIEWS z CP6 do CONTACT Web](pohledy.md) | Mapování polí, šířky sloupců, filtry, řazení, úpravy klienta a kontrola výsledků. |
 | [Migrace CP6 do CONTACT Web](migrace.md) | Akce bloků, práce s původními skripty, jejich závislosti a návrh přenosu do NexusDB. |
 
 ## Jak sledovat nájem
