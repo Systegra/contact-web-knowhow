@@ -96,8 +96,51 @@ Filtr vložený do SQL omezuje už výsledek dotazu. Vymazání filtru v mříž
 
 - **Čísla.** Při čtení přes TableToFile se v tomto prostředí některé převody na `NUMERIC(18,4)` zobrazily prázdné. Pro výstup pohledů se osvědčilo `CAST(NULLIF(StringReplace(TRIM(d."VALUE"),',','.'),'') AS DOUBLE PRECISION)`. Kontrolní řádek zobrazil 30 dní × 390 Kč = 11 700 Kč. Jde o zobrazení hodnot, účetní výpočty se nemění.
 - **Poznámky.** U starých polí `MEMO` a `POZN` pomohl textový náhled prvních 1 500 znaků. Místní klient převede RTF včetně českých znaků na první čitelný řádek. Původní poznámku ponechte celou.
-- **Rozsah.** Ze 47 záznamů se rozšířilo 15 pojmenovaných pohledů. U všech 47 zůstaly zachované původní definice, klíče, názvy a příznaky viditelnosti. Dalších 32 záznamů zůstalo beze změny včetně dvou dříve funkčních webových pohledů. Individuální výchozí volby uživatelů se na web nepřeváděly.
+- **Rozsah.** Ze 47 záznamů se rozšířilo 15 pojmenovaných pohledů. U všech 47 zůstaly zachované původní definice, klíče, názvy a příznaky viditelnosti. Dalších 32 záznamů zůstalo beze změny včetně dvou dříve funkčních webových pohledů. Výchozí volby uživatelů se převáděly samostatně v dalším kroku (oddíl 6).
 - **Výsledky.** Všech 15 dotazů bylo spuštěno v databázi. Přehled dokladů vrátil 5 838 řádků, dodané předměty 254, nájmy 37, nabídky v bloku projektů 43, zařízení 379 a archiv nabídek 140. Počty platí pro testovací kopii k datu ověření.
 - **Prohlížeč.** Ověřeny byly vybrané pohledy včetně nájmů, dokladů, dodaných předmětů, obecných projektů a prázdných starších nabídek. Porovnejte i konkrétní hodnoty, viditelnost sloupců a jejich šířky. Samotný počet řádků neodhalí prázdné číselné dodatky.
+
+## 6. Výchozí pohledy jednotlivých uživatelů
+
+**V ATP vyžaduje otevření výchozího pohledu úpravu webového klienta.** Klíče `CP6Default_…` jsou místní rozšíření. Převod zachycuje volby CP6 v okamžiku migrace. Pozdější změny v CP6 se automaticky nepřenášejí.
+
+### Jak přiřadit pohled účtu
+
+1. V záznamech `VIEWS` bez názvu vyhledejte v poli `VIEW` sekce `[<DOMNAME>]` s řádkem `View=…`. Agendu určuje `VIEWNAME` téhož záznamu. Sekce `[OVERVIEW]` vynechte.
+2. Vyžadujte přesnou shodu s `USERSET.DOMNAME`. Neznámé účty vypište zvlášť. Nepřiřazujte jejich volby podle podobného jména.
+3. Pro pojmenovanou volbu najděte právě jednu definici se stejným `VIEWNAME` a přesným `NAZEV` včetně předpony. V ATP musela mít `PUBLIC=1` a sekci `[WEB.SQL]`. Při chybějící nebo nejednoznačné shodě zápis zastavte. Ověřte také dostupnost pohledu pro daný účet.
+4. Do sekce `[LISTS]` v `USERSET.SET_NOTE` vložte klíč `CP6Default_<VIEWNAME>`. Hodnotou je `CPCEX_CEX` cílového pohledu. Pro výslovnou volbu `<Výchozí>` zapište `DEFAULT`. Chybějící klíč ponechává původní chování klienta. Pole `USERSET.VIEWS` ani původní předvolby CP6 se při tomto převodu nemění.
+
+Výřez nastavení správce v ATP
+
+```ini
+[LISTS]
+CP6Default_FIRMVIEWER=6060_1
+CP6Default_NOTEVIEW_01_OBCHODNIPRIPADY=25000_8
+CP6Default_NOTEVIEW_02_PROJEKTY=6060_6
+CP6Default_NOTEVIEW_04_STROJEAZARIZENI=1620_4
+CP6Default_TABLEVIEWER_1620_2=1620_2
+CP6Default_TABLEVIEWER_6060_2=25000_7
+CP6Default_TABLEVIEWER_25000_1=DEFAULT
+CP6Default_PRODUCTVIEWER=16990_9
+```
+
+U Předmětu nájmu označuje `6060_2` tabulku a `25000_7` její pohled. U Dokladů zakázky se oba klíče shodují jen náhodou. Hodnotu vždy přečtěte z definice pohledu.
+
+### Jak klient otevírá agendy
+
+- Při spuštění může přihlášená relace obsahovat staré předvolby. V ATP se proto při inicializaci načte aktuální nastavení přes `getExtendedUserset` pro přihlášené `DOMNAME`. Po kontrole identity klient obnoví pouze klíče s předponou `CP6Default_` a znovu sestaví nabídku pomocí `buildNavigationItems()`.
+- V hlavní nabídce klient upraví odkaz i akci kliknutí pro firmy, projektové bloky a sklady. K základní cestě přidá `/view/<CPCEX>/<CEX>` pro platnou dvojici kladných čísel. Například Nájemní zakázky správce vedou na `#/noteblocks/02_PROJEKTY/view/6060/6`. Při `DEFAULT` vede odkaz na základní seznam.
+- Samostatně ošetřete boční nabídku projektových bloků a přehledy tabulek přes `goToNotesTableOverview` a `goToFirmsTableOverview`. U projektové tabulky musí být znám také blok. Bez pojmenované volby se použije běžné otevření přehledu. Ruční výběr jiného pohledu a přímé odkazy na detail ponechte funkční.
+
+### Ověření a návrat změn
+
+Na zrcadle ATP bylo ze 44 voleb šesti profilů převedeno **28 voleb dvou existujících účtů**. Správce měl 12 pojmenovaných a 4 standardní volby, druhý účet jednu pojmenovanou a 11 standardních. Zbylých 16 voleb čtyř profilů bez odpovídajícího účtu zůstalo v CP6.
+
+- Po zápisu znovu načtěte `SET_NOTE`. V ATP kontrola všech 28 voleb proti CP6 potvrdila i zachování ostatního obsahu. Automatický test porovnal cíle odkazů a kliknutí v hlavní nabídce pro oba účty.
+- V prohlížeči otevřete agendu z nabídky bez ručního výběru pohledu. Zkontrolujte adresu, nadpis a po dokončení načítání také sloupce a data. Pod správcem byly ověřeny Firmy, Nabídky, Nájemní zakázky, Přístroje a zařízení, Sklady a z boční nabídky Doklady zakázky a Předmět nájmu. Po návratu ze Skladů se znovu otevřel Přehled nájmů.
+- Druhý účet nebyl ověřen přihlášením v prohlížeči. Pro kontrolu rozdílů má u Nájemních zakázek otevřít standardní seznam a u Přístrojů a zařízení stejný pohled `1620_4` jako správce.
+
+Před zápisem zálohujte `DOMNAME` a `SET_NOTE` dotčených účtů (v ATP `ATP_VIEW_DEFAULTS_BAK`) i aktuální klientský soubor `main.*.js` včetně předchozí úpravy šířek. Při zápisu i návratu ověřte shodu celého `SET_NOTE` s očekávanou verzí, aby nepřišly o změny provedené mezitím. Při opakování nevkládejte duplicitní klíče. V místní složce `output/zalohy/views-cp6/` jsou pro tuto instalaci `defaults-apply.sql`, `defaults-undo.sql` a `before-defaults.js`. Po aktualizaci webu přeneste úpravu do nové verze klienta a zopakujte test nabídky i šířek sloupců.
 
 Související kapitoly najdete v [přehledu Půjčovny](README.md) a v [dokumentaci uživatelských tabulek](../03_uzivatelske_tabulky_a_master_detail.md).
