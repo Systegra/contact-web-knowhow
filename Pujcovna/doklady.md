@@ -6,7 +6,7 @@ V pořadí INI je zde **23 sekcí ACTION a 17 sekcí ACTIONSQL**. Výpis shrnuje
 
 ## Předmět nájmu 6060/2 • potvrzená pravidla referenčního profilu
 
-Upřesněno provozovatelem 14. 12. 2026. Následující pravidla určují očekávaný výsledek pro web. Výpis kódu níže zachycuje jednotlivé kroky CP6, které se od výsledného stavu mohou lišit.
+Pravidla z 14. 12. 2026, výběr pro Účtování upřesněn 30. 12. 2026. Následující pravidla určují očekávaný výsledek pro web. Výpis kódu níže zachycuje jednotlivé kroky CP6, které se od výsledného stavu mohou lišit.
 
 **Pravidlo referenčního profilu pro web.** Počítají se oba krajní kalendářní dny. Pro platné období platí `Dny = Datum do − Datum od + 1`. Při průběžném vyúčtování patří poslední účtovaný den do uzavřeného úseku. Pokračování začíná `Vyúčtování do + 1 kalendářní den` a vzniká jen tehdy, když nájem dále trvá.
 
@@ -14,8 +14,8 @@ Upřesněno provozovatelem 14. 12. 2026. Následující pravidla určují oček�
 |---|---|
 | Technik přebírá artikl | V mobilní aplikaci označí konkrétní artikl na DL nebo průběžném DL jako vrácený. Stav **vrácen P** (12566463) znamená **průběžně vrácen**. |
 | Kancelář vystavuje vratku po označení technikem | Převzít skutečný den vrácení daného artiklu ze zdrojového dokladu. Pozdější vystavení vratky nesmí prodloužit nájem. |
-| Účtování vráceného artiklu | Akce **Účtování** převede vrácenou položku do vyúčtování. Původní datum vrácení zůstává koncem nájmu. Nevzniká pokračující řádek. |
-| Průběžné účtování dosud dodaného artiklu | Jen pokud je stále dodán, bez vratky a Datum do přesahuje Vyúčtování do. Stávající řádek ukončit jako vyúčtovaný k Vyúčtování do. Založit nový řádek **dodán** od následujícího kalendářního dne do konce nájmu. Zachovat identitu kusu a návaznost na původní dodávku. |
+| Již vrácený artikl | [WEB Účtování](#web-účtování-v-atp) ho vynechá. Zůstává na vratce se skutečným datem vrácení pro Soupis prací. |
+| Průběžné účtování dosud dodaného artiklu | Jen pokud je stále dodán, bez vratky a Datum do přesahuje Vyúčtování do. Stávající řádek uzavřít ke dni Vyúčtování do ve stavu vrácen (8421504). Založit nový řádek **dodán** od následujícího kalendářního dne do konce nájmu. Zachovat identitu kusu a návaznost na původní dodávku. |
 | Soupis | Pro zákazníka, pojišťovnu nebo stavební firmu vytvořit PDF s úplným rozpisem zařízení vrácených k danému okamžiku. |
 | Průběžka | Pracovní dodací list s poznámkou Průběžka. Navázat všechny dosud dodané artikly ze všech částečně vyřízených DL téže zakázky. Technik je v mobilní aplikaci najde na jednom dokladu. Samotné seskupení nezakládá nové účtované období. |
 
@@ -26,7 +26,7 @@ Upřesněno provozovatelem 14. 12. 2026. Následující pravidla určují oček�
 3. Na dvou částečně vyřízených DL zbývá po jednom dodaném kusu. Průběžka má obsahovat oba kusy právě jednou. Ověřit následné označení v mobilní aplikaci, přenos data na vratku a samostatný výstup PDF soupisu.
 4. Zapůjčení i vrácení 1. 11. při sazbě 300 Kč za den znamená 1 den za 300 Kč. Při nájmu 1.–2. 11. a vyúčtování do 1. 11. je druhý řádek 2.–2. 11., také za 300 Kč.
 
-**K ověření v implementaci.** V přečteném kroku ACTION_Účtování je vidět přiřazení 8421504 a v ACTION_Soupis přiřazení 6869368. Dohledat úplnou posloupnost ukládání a vazeb mezi řádky, než se přechody převedou do NexusDB. U mobilní vratky dohledat konkrétní zdrojové pole data vrácení. Význam stavů potvrdil provozovatel, technické pořadí zápisů zatím nebylo otestováno.
+**Stav ověření.** Rozdělení nájmu a vazby řádků ověřeny v [WEB Účtování](#web-účtování-v-atp). Zbývá ověřit navazující webový Soupis prací a zdrojové pole skutečného data vrácení u mobilní vratky.
 
 ## WEB Dodák v ATP
 
@@ -268,6 +268,59 @@ SaveTabFiles=1
 Dne 29. 12. 2026 byl na zrcadle ATP v prohlížeči vytištěn doklad **P26 0168-3** (`16990/218`). Jednostránkové PDF obsahovalo VE4 č. 852, OST5 a službu D1. Oba předměty měly datum vrácení 29. 12. 2026. Dosud dodané kusy č. 603 a 777 se nevytiskly. V obou tabulkách zůstalo místo pro podpis. Soubor `P26 0168-3 - Vratný list.pdf` byl ověřen v kartě Přílohy, v `TABFILES` i vizuální kontrolou PDF.
 
 **Rozsah testu.** Tisk je nastaven pro otevřenou (8421504) i uzavřenou (12566463) vratku. V prohlížeči byla ověřena otevřená vratka. Původní podmínka zobrazení pole `25000_42` v editoru platí pouze pro otevřenou vratku.
+
+## WEB Účtování v ATP
+
+V **Nájemních zakázkách → Doklady zakázky** založte přes **+** nový doklad typu **Nájem** (394758). Pokud chcete účtovat k jinému dni, vyplňte na kartě **Faktura** pole **Vyúčtování do** před spuštěním akce. Zvolte **WEB Účtování**, zkontrolujte období, předměty a služby, vyplňte povinné **Číslo faktury** a uložte. Vznikne doklad **Vyúčtování** (13627352).
+
+### Výběr položek
+
+- **Předmět nájmu** (`6060_2`) zahrnuje pouze stav **dodán** (16711680) na dané zakázce s platným začátkem nejpozději k účtovanému dni. Načítá i pokračování bez rodiče. Již vrácené kusy zůstávají na vratce pro **Soupis prací**.
+- **Služby** (`25000_1`) zahrnují pouze **nabídku** (65535) a **navýšení** (13229215). CP6 předává do výběru také stav **smazaný** (10658279). Web ho záměrně vynechává. Vybraná služba se přesune pod vyúčtování, dostane stav **dodáno** (16711680), číslo dokladu do `25000_31` a datum služby podle termínu dodávky. Další účtování ji znovu nenabídne.
+
+### Průběžné vyúčtování a zbývající dny
+
+Počítejte každý kus samostatně. **Začátek** je `DATE1` položky. **Konec** je její původní `DATE2`, při chybějící hodnotě se při uložení použije **Konec nájmu** z hlavičky (`1620_11`). Hlavička přebírá datum konce ze zakázky (`ADD_25000_2`). **Mez** je **Vyúčtování do** (`25000_4`). Bez ruční volby se použije dnešek, nejvýše však datum konce zakázky, pokud je vyplněné.
+
+Pro platné období se začátkem nejpozději k mezi platí následující výpočet v kalendářních dnech.
+
+| Výsledek | Výpočet |
+|---|---|
+| Poslední účtovaný den | `min(konec, mez)` |
+| Účtované dny | `poslední účtovaný den − začátek + 1` |
+| Zbývající dny | `max(0, konec − mez)` |
+| Pokračování při kladném zbytku | od `mez + 1 den` do původního konce včetně |
+
+Při uložení se původní řádek přesune pod vyúčtování se stejným `CPCR/CR`. Dostane konec účtovaného úseku a stav **vrácen** (8421504). Jde o uzavření účtovaného úseku. Akce neuvolňuje kartu přístroje. Stav **vyúčtován** (6869368) přiřazuje v CP6 až akce **Soupis**.
+
+Pokud zbývají dny, vznikne právě jeden nový řádek **dodán** s `PARENT_CPCR=0` a `PARENT_CR=0`. Zachová vazbu na přístroj, číslo původního DL (`25000_32`), množství a sazbu. Dny, cenu a DPH dostane jen za zbývající období. Při shodě meze s koncem nebo při pozdější mezi další řádek nevzniká. Součet dní obou úseků musí odpovídat délce původního období včetně obou krajních dní.
+
+**Rozdíl proti CP6.** Původní `Ucto-AfterPost` odečítá novou hodnotu dní od staré (`25_1`) a začátek pokračování nastavuje přímo na mez. Staré záznamy mohou mít uložené dny bez započtení jednoho krajního dne. Web počítá z dat. Odečtení od historického počtu dní by mohlo jeden den ubrat a opakování meze by jeden den započítalo dvakrát.
+
+### Nasazení a kontrola zápisu
+
+V `TABDEF` typu dokladu `1620_6` je v `ColorActions_394758` položka `WEB Účtování`. V `TABSET.BASE_SET` hlavičky `1620_2` je nastaveno
+
+```ini
+[ACTION_WEB Účtování]
+LoadFields=ATP_UCT_Hlavicka
+LoadRows=6060_2;ATP_DL_UCTPredmet;OnlyEmpty
+LoadRows=25000_1;ATP_DL_UCTSluzby;OnlyEmpty
+```
+
+Místní úprava klienta předává funkci pro předměty den jako `UCT_DEN` a označuje zdrojové klíče v `ATP_DL_SOURCE` předponou `UC@`. Při uložení volá `ATP_UCT_Move`, která kontroluje zakázku, stav, původního rodiče a počet vybraných řádků. V tomto kroku se nájem rozdělí. Opakované přepočítání hlavičky samo pokračování nezakládá. V `WEB_AfterPost` hlavičky a obou podtabulek běží `ATP_UCT_Post` po `ATP_VR_Post` a před `ATP_WEB_Finance`. Výsledné součty a DPH ověřte po uložení.
+
+Pokud se uloží pouze hlavička a web nepotvrdí přenos, zkontrolujte nejprve její položky a hodnotu `TABDATA` pro `25000_4`. ATP očekává číselné pořadí dne, například `46386` pro 30. 12. 2026. Dlouhý text data s časovým pásmem při prvním pokusu zabránil přesunu. Po opravě formátu proběhl zápis úspěšně. Při aktualizaci klienta ověřte převod data i obsluhu `UC@`.
+
+### Ověřeno na zrcadle ATP 30. 12. 2026
+
+| Doklad | Výsledek v prohlížeči a ATP |
+|---|---|
+| **P26 0173-3** | TTK125 a TFV30, sazby 290 a 390 Kč za den. Od 15. do 30. 12. včetně připadlo na každý kus 16 dní. Nájem 10 880 Kč, DPH 2 284,80 Kč, celkem 13 164,80 Kč. |
+| **Pokračování P26 0173** | Oba kusy od 31. 12. 2026 do 5. 1. 2027, každý 6 dní. Zbývá 1 740 + 2 340 = 4 080 Kč. Zachována vazba na DL P26 0173-2. Při stejné mezi se znovu nenabídl žádný kus. Náhled do 5. 1. nabídl jen obě pokračování a byl zrušen bez uložení. |
+| **P26 0168-4** | K 23. 12. skončily oba dodané řádky bez pokračování. Nájem 7 840 Kč, služby P1, P12 a P4 za 2 740 Kč, DPH 2 221,80 Kč, celkem 12 801,80 Kč. Na vratce P26 0168-3 zůstaly oba dříve vrácené kusy i služba D1. |
+
+U P26 0173 původní CP6 evidoval 21 dní. Kontrolní součet webu je **16 + 6 = 22 dní** na kus a **14 960 Kč** bez DPH za oba kusy. Vynechání smazané služby a zahrnutí navýšení bylo samostatně ověřeno na kopii dat.
 
 ## Finance na kartě zakázky v ATP
 
